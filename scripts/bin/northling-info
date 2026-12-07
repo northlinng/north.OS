@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-# Строки для экрана блокировки: northling-info date|weather|player
-exec python3 "$HOME/.local/share/northling/widgets/nl_info.py" "$@"
