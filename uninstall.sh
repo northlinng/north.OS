@@ -81,7 +81,8 @@ if [ "$DRY_RUN" != 1 ]; then
   rmdir "$NL_CONF" 2>/dev/null || true
 fi
 
-[ "$DRY_RUN" = 1 ] || pkill -f northling_widgets.py 2>/dev/null || true
+[ "$DRY_RUN" = 1 ] || rm -f "$NL_STATE/shell.rev"
+pacman -Qq northling-shell >/dev/null 2>&1 && info "Пакет оболочки остался. Удалить:  sudo pacman -Rns northling-shell"
 # shellcheck disable=SC1091
 . "$NL_ROOT/installer/sddm.sh"; sddm_remove
 

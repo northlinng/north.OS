@@ -7,7 +7,7 @@
 # Флаги (необязательно):
 #   -n, --dry-run     пробный запуск: показать, что будет сделано, ничего не менять
 #   -y, --yes         не задавать вопросы, брать ответы по умолчанию
-#       --only=А,Б    выполнить только этапы: packages,dotfiles,theme,shell,vscode,wallpapers,verify
+#       --only=А,Б    выполнить только этапы: packages,desktop,dotfiles,theme,shell,vscode,wallpapers,verify
 #       --no-upgrade  не делать полное обновление системы (pacman -Syu)
 #       --in-session  разрешить запуск из графической сессии (по умолчанию — только из TTY)
 #       --reinstall   не предлагать обновление, если проект уже установлен
@@ -37,13 +37,13 @@ done
 export DRY_RUN ASSUME_YES IN_SESSION_OK
 
 # shellcheck disable=SC1091
-for m in lib checks packages nvidia backup dotfiles shell vscode wallpapers widgets sddm verify; do . "$NL_ROOT/installer/$m.sh"; done
+for m in lib checks packages nvidia backup dotfiles desktop-shell shell vscode wallpapers sddm verify; do . "$NL_ROOT/installer/$m.sh"; done
 trap nl_cleanup EXIT
 
 stage_on() { [ -z "$ONLY" ] || [[ ",$ONLY," == *",$1,"* ]]; }
 if [ "$UPDATE_MODE" = 1 ] && [ -z "$ONLY" ]; then
-  if [ "$FAST" = 1 ]; then ONLY="dotfiles,theme,widgets,vscode,wallpapers,sddm,verify"
-  else ONLY="packages,dotfiles,theme,widgets,vscode,wallpapers,sddm,verify"; fi
+  if [ "$FAST" = 1 ]; then ONLY="dotfiles,theme,vscode,wallpapers,sddm,verify"
+  else ONLY="packages,desktop,dotfiles,theme,vscode,wallpapers,sddm,verify"; fi
 fi
 
 nl_log_init install
@@ -74,7 +74,6 @@ if [ "$UPDATE_MODE" != 1 ]; then
   ask "Официальный Visual Studio Code (из AUR) и тема Northling Midnight?" y && WITH_VSCODE=1 || WITH_VSCODE=0
   ask "Zsh + Oh My Zsh + Powerlevel10k и терминальные утилиты (fzf, zoxide, eza, bat, ripgrep, btop, fastfetch)?" y && WITH_ZSH=1 || WITH_ZSH=0
   ask "Docker?" n && WITH_DOCKER=1 || WITH_DOCKER=0
-  ask "Виджеты рабочего стола (часы, календарь, погода, плеер, нагрузка, сеть)?" y && WITH_WIDGETS=1 || WITH_WIDGETS=0
   ask "Тема экрана входа SDDM «Northling Midnight»? (включение спросим отдельно, с проверкой)" y && WITH_SDDM=1 || WITH_SDDM=0
   ask "Центр управления, снимки системы (Timeshift), KDE Connect, ночной режим?" y && WITH_EXTRAS=1 || WITH_EXTRAS=0
   ask "Игры: Steam, MangoHud, GameMode (нужен включённый multilib)?" n && WITH_GAMING=1 || WITH_GAMING=0
@@ -95,8 +94,9 @@ if [ "$UPDATE_MODE" != 1 ]; then
     [ "$NO_UPGRADE" = 1 ] || info "Полное обновление системы (sudo pacman -Syu) — обязательно перед установкой пакетов в Arch"
     info "Установка пакетов: ${#P_NEW[@]} новых (уже стоит: ${#P_HAVE[@]})"
   }
+  stage_on desktop && info "Оболочка: сборка northling-shell из исходников (долго при первом разе)"
   [ "$WITH_VSCODE" = 1 ] && info "VS Code: официальный (AUR visual-studio-code-bin) или Code - OSS из репозитория — спрошу на своём этапе"
-  stage_on dotfiles && info "Конфиги: Hyprland (Lua), Waybar, Rofi, Kitty, SwayNC, Hyprlock/Hypridle, GTK/Qt, fastfetch, команда northling"
+  stage_on dotfiles && info "Конфиги: Hyprland (Lua), Northling Shell, Kitty, GTK/Qt, fastfetch, команда northling"
   [ "$WITH_ZSH" = 1 ] && info "Zsh: Oh My Zsh и Powerlevel10k в твой домашний каталог, тема Northling Midnight"
   info "Обои: 3 стандартных + 2 фурри → ~/Pictures/Wallpapers/Northling (твои файлы не перезаписываются)"
   info "Перед заменой любого файла — копия в ~/.local/share/northling/backups/"
@@ -122,28 +122,32 @@ if stage_on packages; then
   if [ ${#P_MISS[@]} -gt 0 ] && ! ask "Продолжить, пропустив отсутствующие пакеты?" y; then die "Остановлено: поправим имена пакетов и повторим."; fi
   pkg_install_new || die "Установка пакетов не удалась (см. сообщения pacman выше). Ничего из конфигов ещё не менялось."
   pkg_docker_setup
-  # старый mako (если был) мешает SwayNC — закрываем процесс, пакет не удаляем
-  have pkill && [ "$DRY_RUN" != 1 ] && pkill -x mako 2>/dev/null
+fi
+
+# ── Оболочка ────────────────────────────────────────────────────────────────
+if stage_on desktop; then
+  step 6 "Сборка Northling Shell"
+  shell_build || die "Оболочка не собралась (см. ошибки выше). Твои конфиги НЕ менялись, система осталась как была."
 fi
 
 # ── 6. Конфиги ──────────────────────────────────────────────────────────────
 if stage_on dotfiles; then
-  step 6 "Установка конфигураций"
+  step 7 "Установка конфигураций"
+  if [ "$DRY_RUN" != 1 ] && ! shell_installed; then
+    die "Northling Shell не установлена, поэтому конфиги не трогаю. Запусти из TTY:  northling update --full"
+  fi
+  retire_old_files
   dotfiles_install
   dotfiles_summary
 fi
 
 # ── 7. Тема ─────────────────────────────────────────────────────────────────
 if stage_on theme; then
-  step 7 "Установка темы Northling Midnight"
+  step 8 "Установка темы Northling Midnight"
   theme_apply
   ok "Тема применена (палитра: ~/.config/northling/colors.env)"
 fi
 if stage_on sddm; then sddm_install; fi
-
-# ── 8. Виджеты ──────────────────────────────────────────────────────────────
-step 8 "Виджеты рабочего стола"
-if stage_on widgets; then widgets_install; fi
 
 # ── 9–11. Zsh, VS Code, обои ────────────────────────────────────────────────
 if stage_on shell;      then step 9  "Настройка Zsh";       shell_install; fi
@@ -153,21 +157,12 @@ if stage_on wallpapers; then step 11 "Настройка обоев";     wall_i
 # ── 12. Применение и проверка ───────────────────────────────────────────────
 if stage_on verify; then
   step 12 "Проверка результата"
-  restart_bg() { # имя команда…
-    local n="$1"; shift
-    if [ "$DRY_RUN" = 1 ]; then printf '  %s[пробный запуск]%s перезапуск %s\n' "$C_SKY" "$C_RESET" "$n"; return 0; fi
-    pkill -x "$n" 2>/dev/null; sleep 0.3
-    have "$1" && setsid -f "$@" >/dev/null 2>&1 </dev/null
-  }
   if [ "$IN_HYPRLAND" = 1 ]; then
     info "Применяю конфиги в живой сессии…"
+    stop_old_processes
     run hyprctl reload
-    restart_bg swaync swaync
-    restart_bg waybar waybar
-    [ "${WITH_WIDGETS:-1}" = 1 ] && [ -x "$HOME/.local/bin/northling-widgets" ] && { [ "$DRY_RUN" = 1 ] || "$HOME/.local/bin/northling-widgets" restart >/dev/null 2>&1; }
-    [ -e "$WALL_LINK" ] && restart_bg swaybg swaybg -i "$WALL_LINK" -m fill
-    restart_bg hypridle hypridle
     if [ "$DRY_RUN" != 1 ]; then
+      "$HOME/.local/bin/northling-shell" restart >/dev/null 2>&1
       pgrep -f 'wl-paste --type text' >/dev/null || setsid -f wl-paste --type text  --watch cliphist store >/dev/null 2>&1 </dev/null
       pgrep -f 'wl-paste --type image' >/dev/null || setsid -f wl-paste --type image --watch cliphist store >/dev/null 2>&1 </dev/null
       sleep 1.5
@@ -192,8 +187,8 @@ else
   [ "${WITH_ZSH:-0}" = 1 ] && info "Zsh станет основным после перезахода. При первом запуске p10k может предложить мастер настройки — можно отказаться, тема уже задана."
   say ""
   say "${C_B}Горячие клавиши${C_RESET}"
-  say "  Super+Q терминал · Super+E файлы · Super+R поиск приложений · Super+C закрыть окно"
-  say "  Super+L блокировка · Super+V история буфера · Super+1…0 рабочие столы · Print скриншот"
+  say "  Super+Q терминал · Super+E файлы · Super+R лаунчер · Super+C закрыть окно"
+  say "  Super+A дашборд · Super+N уведомления · Super+L блокировка · Super+V история буфера · Super+1…0 рабочие столы · Print скриншот"
   say "  Alt+Shift раскладка RU/EN · Super+M выход из сессии"
   say ""
   say "${C_B}Если что-то пошло не так${C_RESET}"

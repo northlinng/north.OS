@@ -108,9 +108,9 @@ sec_packages() {
   echo "-- Ядро и NVIDIA"
   pkgs linux linux-headers nvidia-open nvidia-open-dkms nvidia nvidia-dkms nvidia-utils egl-wayland libva-nvidia-driver nvidia-settings
   echo "-- Hyprland и экосистема"
-  pkgs hyprland hyprlock hypridle hyprpolkitagent xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprutils hyprlang
+  pkgs hyprland hyprpolkitagent xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprutils hyprlang
   echo "-- Панель, уведомления, лаунчер"
-  pkgs waybar swaync rofi rofi-wayland swaybg libnotify
+  pkgs northling-shell caelestia-cli quickshell-git libnotify fuzzel
   echo "-- Приложения"
   pkgs firefox dolphin kitty code visual-studio-code-bin vlc mpv ark
   echo "-- Системное"
@@ -252,7 +252,7 @@ sec_shell() {
 sec_existing_configs() {
   hr "9. Уже существующие конфиги (будут бэкапиться перед заменой)"
   local c
-  for c in hypr waybar rofi kitty swaync gtk-3.0 gtk-4.0 fastfetch btop; do
+  for c in hypr caelestia kitty gtk-3.0 gtk-4.0 fastfetch btop; do
     if [ -e "$HOME/.config/$c" ]; then
       printf '  ~/.config/%-12s есть  (%s файлов)\n' "$c" "$(find "$HOME/.config/$c" -type f 2>/dev/null | wc -l)"
     else

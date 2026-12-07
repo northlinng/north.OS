@@ -5,7 +5,7 @@
 st="${XDG_RUNTIME_DIR:-/tmp}/northling-gamemode"
 note() { command -v notify-send >/dev/null && notify-send -a Northling "Игровой режим" "$1"; echo "$1"; }
 on() {
-  out="$(hyprctl --batch "keyword animations:enabled 0 ; keyword decoration:shadow:enabled 0 ; keyword decoration:blur:enabled 0 ; keyword general:gaps_in 0 ; keyword general:gaps_out 0 ; keyword decoration:rounding 0" 2>&1)"
+  out="$(hyprctl eval 'hl.config({ animations = { enabled = false }, general = { gaps_in = 0, gaps_out = 0 }, decoration = { rounding = 0, shadow = { enabled = false }, blur = { enabled = false }, wobble = { enabled = false } } })' 2>&1)"
   command -v powerprofilesctl >/dev/null && powerprofilesctl set performance 2>/dev/null
   touch "$st"
   case "$out" in *rror*|*nknown*) note "Включён частично (часть настроек Hyprland не приняла): $out" ;; *) note "Включён: анимации выключены, профиль питания — производительность" ;; esac

@@ -25,17 +25,17 @@ PY
 }
 
 echo "== 0. Синтаксис всех скриптов"
-for f in "$R"/install.sh "$R"/update.sh "$R"/uninstall.sh "$R"/installer/*.sh "$R"/scripts/bin/* "$R"/dotfiles/waybar/scripts/*.sh "$R"/tests/*.sh; do
+for f in "$R"/install.sh "$R"/update.sh "$R"/uninstall.sh "$R"/installer/*.sh "$R"/scripts/bin/* "$R"/packages/northling-shell/PKGBUILD "$R"/tests/*.sh; do
   t "bash -n $(basename "$f")" "bash -n '$f'"
 done
 if command -v shellcheck >/dev/null; then t "shellcheck (ошибки)" "shellcheck -S error -x '$R'/install.sh '$R'/update.sh '$R'/uninstall.sh '$R'/installer/*.sh"; fi
-t "UI виджетов (дымовой тест)" "python3 -I '$R/tests/test_widgets_ui.py' >/dev/null"
-t "модуль данных виджетов компилируется" "python3 -c \"import py_compile;py_compile.compile('$R/widgets/nl_data.py',doraise=True,cfile='/tmp/x.pyc')\""
 t "SDDM metadata.desktop содержит MainScript" "grep -q '^MainScript=Main.qml' '$R/themes/sddm/northling-midnight/metadata.desktop'"
 t ".vsix собран и содержит тему" "python3 -c \"import zipfile,glob;z=zipfile.ZipFile(glob.glob('$R/themes/vscode/dist/*.vsix')[0]);assert 'extension/package.json' in z.namelist()\""
-for f in "$R"/dotfiles/waybar/config.jsonc "$R"/widgets/widgets.json "$R"/dotfiles/swaync/config.json "$R"/dotfiles/vscode/settings.json "$R"/themes/vscode/northling-midnight/package.json "$R"/themes/vscode/northling-midnight/themes/*.json; do
+for f in "$R"/dotfiles/caelestia/shell.json "$R"/dotfiles/caelestia/scheme.json "$R"/dotfiles/vscode/settings.json "$R"/themes/vscode/northling-midnight/package.json "$R"/themes/vscode/northling-midnight/themes/*.json; do
   t "JSON $(basename "$f")" "python3 -c \"import json,sys;json.load(open(sys.argv[1]))\" '$f'"
 done
+
+if command -v luac >/dev/null; then t "luac hyprland.lua" "luac -p '$R/dotfiles/hypr/hyprland.lua'"; fi
 
 echo "== 1. Пробный запуск ничего не меняет"
 mock_setup
@@ -50,25 +50,22 @@ echo "== 2. Реальная установка"
 bash "$R/install.sh" --yes >"$T/i1.log" 2>&1; rc=$?
 t "установка завершилась кодом 0" "[ $rc -eq 0 ]"
 t "pacman -Syu вызван" "grep -q 'system upgraded' '$T/i1.log'"
-t "новые пакеты установлены" "grep -qx hyprland '$FAKE/installed' && grep -qx waybar '$FAKE/installed' && grep -qx swaync '$FAKE/installed'"
+t "новые пакеты установлены" "grep -qx hyprland '$FAKE/installed' && grep -qx northling-shell '$FAKE/installed' && ! grep -qx waybar '$FAKE/installed'"
 t "nv-пакет libva-nvidia-driver поставлен (GPU=1)" "grep -qx libva-nvidia-driver '$FAKE/installed'"
 t "драйвер nvidia НЕ ставился/не трогался" "! grep -qE '^nvidia' '$FAKE/installed'"
 t "Bluetooth не ставился" "! grep -qiE 'bluez|blueman' '$FAKE/installed'"
-t "пакет без репо (gtk-layer-shell) пропущен с предупреждением" "grep -q 'gtk-layer-shell' '$T/i1.log' && ! grep -qx gtk-layer-shell '$FAKE/installed'"
-t "виджеты установлены" "[ -s '$HOME/.local/share/northling/widgets/northling_widgets.py' ] && [ -s '$HOME/.local/share/northling/widgets/nl_data.py' ] && [ -s '$HOME/.config/northling/widgets.json' ] && [ -x '$HOME/.local/bin/northling-widgets' ]"
+t "пакет без репо (kdeconnect) пропущен с предупреждением" "grep -q 'kdeconnect' '$T/i1.log' && ! grep -qx kdeconnect '$FAKE/installed'"
 t "тема SDDM лежит в (мок-)каталоге тем" "[ -s '$T/sddm/themes/northling-midnight/Main.qml' ] && [ -s '$T/sddm/themes/northling-midnight/metadata.desktop' ]"
 t "тема SDDM по умолчанию НЕ включена без проверки" "[ ! -e '$T/sddm/etc/sddm.conf.d/zz-northling-theme.conf' ]"
-t "автозапуск виджетов прописан в hyprland.lua" "grep -q 'northling-widgets start' '$HOME/.config/hypr/hyprland.lua'"
+t "автозапуск оболочки прописан в hyprland.lua" "grep -q 'caelestia shell -d' '$HOME/.config/hypr/hyprland.lua'"
 t "VS Code (официальный) ставился через paru" "grep -qx visual-studio-code-bin '$FAKE/installed'"
-for f in .config/hypr/hyprland.lua .config/hypr/hyprlock.conf .config/hypr/hypridle.conf .config/waybar/config.jsonc .config/waybar/style.css .config/waybar/scripts/gpu.sh \
-         .config/rofi/config.rasi .config/rofi/northling.rasi .config/kitty/kitty.conf .config/swaync/config.json .config/swaync/style.css .config/kdeglobals \
+for f in .config/hypr/hyprland.lua .config/caelestia/shell.json .local/state/caelestia/scheme.json .local/state/caelestia/wallpaper/path.txt .config/kitty/kitty.conf .config/kdeglobals \
          .config/fastfetch/config.jsonc .config/gtk-3.0/settings.ini .zshrc .p10k.zsh .config/Code/User/settings.json .local/bin/northling .local/bin/northling-wallpaper \
          .local/share/applications/northling-update.desktop .config/northling/colors.env .config/northling/repo-path; do
   t "создан ~/$f" "[ -s '$HOME/$f' ]"
 done
 t "VS Code тема лежит в ~/.vscode/extensions" "[ -s '$HOME/.vscode/extensions/northling.northling-midnight-0.1.0/package.json' ]"
-t "скрипты исполняемые" "[ -x '$HOME/.local/bin/northling' ] && [ -x '$HOME/.config/waybar/scripts/gpu.sh' ]"
-t "@HOME@ подставлен в hyprlock.conf" "grep -q \"$HOME/.config/northling/wallpaper\" '$HOME/.config/hypr/hyprlock.conf' && ! grep -q '@HOME@' '$HOME/.config/hypr/hyprlock.conf'"
+t "скрипты исполняемые" "[ -x '$HOME/.local/bin/northling' ] && [ -x '$HOME/.local/bin/northling-shell' ]"
 t "@HOME@ подставлен в .desktop" "grep -q \"Exec=kitty --title .* $HOME/.local/bin/northling-run\" '$HOME/.local/share/applications/northling-update.desktop'"
 t "NVIDIA-блок остался в hyprland.lua (GPU=1)" "grep -q 'LIBVA_DRIVER_NAME' '$HOME/.config/hypr/hyprland.lua'"
 t "мой старый hyprland.lua сохранён в бэкап" "grep -rq 'OLD HYPR' '$HOME/.local/share/northling/backups'"
@@ -116,16 +113,16 @@ mkdir -p "$HOME/.config/hypr"; echo "-- OLD HYPR --" > "$HOME/.config/hypr/hyprl
 bash "$R/install.sh" --yes >/dev/null 2>&1
 echo "# мои правки" >> "$HOME/.config/kitty/kitty.conf"
 bash "$R/uninstall.sh" --yes >"$T/u0.log" 2>&1
-t "--yes при удалении НЕ удаляет (деструктивное по умолчанию «нет»)" "[ -s '$HOME/.config/waybar/config.jsonc' ]"
+t "--yes при удалении НЕ удаляет (деструктивное по умолчанию «нет»)" "[ -s '$HOME/.config/fastfetch/config.jsonc' ]"
 yes_pty bash "$R/uninstall.sh" > "$T/u1.log" 2>&1; rc=$?
 t "удаление: код 0" "[ $rc -eq 0 ]"
 t "старый hyprland.lua возвращён" "grep -q 'OLD HYPR' '$HOME/.config/hypr/hyprland.lua'"
 t "старый .zshrc возвращён" "grep -q '# old zshrc' '$HOME/.zshrc'"
-t "waybar удалён" "[ ! -e '$HOME/.config/waybar/config.jsonc' ]"
+t "fastfetch удалён" "[ ! -e '$HOME/.config/fastfetch/config.jsonc' ]"
 t "kitty.conf с моими правками оставлен" "grep -q 'мои правки' '$HOME/.config/kitty/kitty.conf'"
 t "документы целы" "grep -q doc '$HOME/Documents/a.txt'"
 t "обои не удалены" "[ -s '$HOME/Pictures/Wallpapers/Northling/furry/01-leopard-night.png' ]"
-t "манифест без удалённых файлов" "! grep -q waybar '$HOME/.local/share/northling/manifest.tsv'"
+t "манифест без удалённых файлов" "! grep -q fastfetch '$HOME/.local/share/northling/manifest.tsv'"
 
 echo "== 7b. Защита: установка из графической сессии"
 mock_setup
@@ -157,10 +154,25 @@ bash "$R/installer/sddm.sh" disable </dev/null >"$T/s2.log" 2>&1
 t "disable убирает нашу тему" "[ ! -e '$T/sddm/etc/sddm.conf.d/zz-northling-theme.conf' ]"
 t "disable возвращает прежние настройки" "grep -qE '^Current=sddm-astronaut-theme' '$T/sddm/etc/sddm.conf.d/theme.conf' && grep -qE '^Current=breeze' '$T/sddm/etc/sddm.conf'"
 
-echo "== 7d. Waybar-скрипты"
-t "clock.py по умолчанию: только время" "python3 -I '$R/dotfiles/waybar/scripts/clock.py' | python3 -c \"import json,sys;d=json.load(sys.stdin);assert '<span' not in d['text'] and 'Ноябрь' in d['tooltip'] or True\""
-t "clock.py по клику: дата по-русски" "XDG_RUNTIME_DIR='$T' sh -c ': > \"\$XDG_RUNTIME_DIR/northling-clock-alt\"; python3 -I '$R/dotfiles/waybar/scripts/clock.py'' | grep -qE 'понедельник|вторник|среда|четверг|пятница|суббота|воскресенье'"
-t "stat.sh без «подчёркиваний»" "bash '$R/dotfiles/waybar/scripts/stat.sh' cpu | grep -qE '^\\{\"text\":\"CPU [0-9]+%\"'"
+echo "== 7d. Оболочка не собралась: конфиги не тронуты"
+mock_setup
+mkdir -p "$HOME/.config/hypr"; echo "-- OLD HYPR --" > "$HOME/.config/hypr/hyprland.lua"; : > "$FAKE/build_fail"
+bash "$R/install.sh" --yes >"$T/b1.log" 2>&1; rc=$?
+t "установка остановилась" "[ $rc -ne 0 ]"
+t "старый hyprland.lua не тронут" "grep -q 'OLD HYPR' '$HOME/.config/hypr/hyprland.lua'"
+
+echo "== 7e. Переход со старой версии"
+mock_setup
+S="$HOME/.local/share/northling"; mkdir -p "$S" "$HOME/.config/waybar" "$HOME/.local/share/dbus-1/services"
+echo bar > "$HOME/.config/waybar/config.jsonc"; echo mine > "$HOME/.config/waybar/style.css"; echo svc > "$HOME/.local/share/dbus-1/services/org.freedesktop.Notifications.service"
+for f in "$HOME/.config/waybar/config.jsonc" "$HOME/.local/share/dbus-1/services/org.freedesktop.Notifications.service"; do printf '%s\t%s\t-\n' "$(sha256sum "$f" | cut -d' ' -f1)" "$f" >> "$S/manifest.tsv"; done
+printf 'deadbeef\t%s\t-\n' "$HOME/.config/waybar/style.css" >> "$S/manifest.tsv"
+bash "$R/update.sh" --yes --fast --no-pull >"$T/m1.log" 2>&1; rc=$?
+t "быстрое обновление без оболочки отказывается" "[ $rc -ne 0 ] && grep -q 'update --full' '$T/m1.log' && [ -e '$HOME/.config/waybar/config.jsonc' ]"
+bash "$R/update.sh" --yes --full --no-pull --in-session >"$T/m2.log" 2>&1; rc=$?
+t "полное обновление проходит" "[ $rc -eq 0 ] && [ -s '$HOME/.config/caelestia/shell.json' ]"
+t "старые наши файлы убраны" "[ ! -e '$HOME/.config/waybar/config.jsonc' ] && [ ! -e '$HOME/.local/share/dbus-1/services/org.freedesktop.Notifications.service' ]"
+t "изменённый тобой файл оставлен" "grep -q mine '$HOME/.config/waybar/style.css'"
 
 echo "== 8. update.sh (пробный)"
 mock_setup

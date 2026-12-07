@@ -22,7 +22,7 @@ for a in "$@"; do
 done
 export DRY_RUN ASSUME_YES IN_SESSION_OK
 # shellcheck disable=SC1091
-. "$NL_ROOT/installer/lib.sh"; . "$NL_ROOT/installer/backup.sh"; . "$NL_ROOT/installer/packages.sh"; . "$NL_ROOT/installer/checks.sh"
+. "$NL_ROOT/installer/lib.sh"; . "$NL_ROOT/installer/backup.sh"; . "$NL_ROOT/installer/packages.sh"; . "$NL_ROOT/installer/checks.sh"; . "$NL_ROOT/installer/desktop-shell.sh"
 nl_log_init update
 banner
 choices_load
@@ -54,6 +54,16 @@ if [ "${NL_UPDATED:-0}" != 1 ] && [ "$NO_PULL" != 1 ] && [ -d "$NL_ROOT/.git" ] 
       warn "git pull не прошёл (в папке проекта есть локальные правки?). Продолжаю с текущей версией; напиши мне вывод ошибки."
     fi
   fi
+fi
+
+# Новая версия оболочки требует сборки, а это возможно только в полном режиме
+if [ "$MODE" != full ] && [ "$DRY_RUN" != 1 ]; then
+  if ! shell_installed; then
+    warn "Это переход на новую оболочку: нужен полный режим из TTY (Ctrl+Alt+F3):  northling update --full"
+    warn "Пока ничего не меняю. Прежняя версия проекта лежит в ветке old."
+    exit 1
+  fi
+  shell_current || warn "Исходники оболочки изменились. Пересобрать:  northling shell rebuild"
 fi
 
 # 2. Снимок

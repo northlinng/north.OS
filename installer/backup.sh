@@ -53,7 +53,7 @@ manifest_del() {
 nl_snapshot() {
   local out="$NL_BACKUPS/pre-update-$(date +%Y%m%d-%H%M%S).tar.gz"
   local stage p
-  local cfg=(hypr waybar rofi kitty swaync fastfetch gtk-3.0 gtk-4.0 northling kdeglobals)
+  local cfg=(hypr waybar rofi kitty swaync caelestia fastfetch gtk-3.0 gtk-4.0 northling kdeglobals)
   local home=(.zshrc .zshrc.local .p10k.zsh .p10k.northling.zsh)
   local found=0
 

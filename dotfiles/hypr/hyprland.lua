@@ -13,21 +13,8 @@ local HOME = os.getenv("HOME")
 -- ── A. Программы ─────────────────────────────────────────────────────────────
 local terminal    = "kitty"
 local fileManager = "dolphin"
-local menu        = "~/.local/bin/northling-start"
-local lock        = "pidof hyprlock || hyprlock"
 local shot        = HOME .. "/.local/bin/northling-screenshot"
 local mainMod     = "SUPER"
-
--- Режим оболочки: «classic» (Waybar + SwayNC + виджеты + док) или «caelestia» (Quickshell).
--- Переключается командой `northling shell enable|disable`, пишет файл ~/.config/northling/shell-mode.
--- Нет файла или в нём что-то другое — значит classic (ничего не ломается).
-local function shellMode()
-    local f = io.open(HOME .. "/.config/northling/shell-mode", "r")
-    if not f then return "classic" end
-    local m = f:read("*l"); f:close()
-    return (m == "caelestia") and "caelestia" or "classic"
-end
-local CAEL = (shellMode() == "caelestia")
 
 -- ── B. Окружение ─────────────────────────────────────────────────────────────
 hl.env("XCURSOR_SIZE", "24")
@@ -95,6 +82,20 @@ hl.config({
     },
 })
 
+-- Желейные окна при перетаскивании и ресайзе (Hyprland 0.57+).
+-- Сильнее колышется: intensity больше, damping меньше. Выключить: enabled = false.
+hl.config({
+    decoration = {
+        wobble = {
+            enabled   = true,
+            stiffness = 200,
+            damping   = 14,
+            mass      = 1,
+            intensity = 0.25,
+        },
+    },
+})
+
 hl.config({ dwindle = { preserve_split = true } })
 
 hl.config({
@@ -116,55 +117,44 @@ hl.config({
     },
 })
 
--- Анимации Northling: «как в macOS» — быстрый старт, долгое мягкое затухание, почти без перелёта.
---   ios    — стандартный iOS ease-out (0.32, 0.72, 0, 1): основа всего
---   settle — лёгкий демпфированный перелёт для появления окон
---   out    — ускорение на выходе: закрытие быстрее открытия
-hl.curve("ios",    { type = "bezier", points = { {0.32, 0.72}, {0.00, 1.00} } })
-hl.curve("settle", { type = "bezier", points = { {0.34, 1.12}, {0.64, 1.00} } })
-hl.curve("out",    { type = "bezier", points = { {0.40, 0.00}, {0.80, 0.30} } })
-hl.curve("linear", { type = "bezier", points = { {0.00, 0.00}, {1.00, 1.00} } })
-hl.animation({ leaf = "windowsIn",    enabled = true, speed = 5.0, bezier = "settle", style = "popin 88%" })
-hl.animation({ leaf = "windowsOut",   enabled = true, speed = 3.6, bezier = "out",    style = "popin 90%" })
-hl.animation({ leaf = "windowsMove",  enabled = true, speed = 5.0, bezier = "ios" })
-hl.animation({ leaf = "fade",         enabled = true, speed = 4.0, bezier = "ios" })
-hl.animation({ leaf = "border",       enabled = true, speed = 6.0, bezier = "ios" })
-hl.animation({ leaf = "borderangle",  enabled = true, speed = 60,  bezier = "linear", style = "loop" })
-hl.animation({ leaf = "layersIn",     enabled = true, speed = 4.6, bezier = "ios",    style = "popin 94%" })
-hl.animation({ leaf = "layersOut",    enabled = true, speed = 3.2, bezier = "out",    style = "popin 96%" })
-hl.animation({ leaf = "fadeLayers",   enabled = true, speed = 4.0, bezier = "ios" })
-hl.animation({ leaf = "workspaces",   enabled = true, speed = 5.5, bezier = "ios",    style = "slidefade 12%" })
+-- ── Анимации: настоящие пружины ─────────────────────────────────────────────
+-- Больше stiffness — быстрее. Меньше damping — больше отскок.
+hl.curve("bouncy", { type = "spring", mass = 1, stiffness = 170, damping = 17 })   -- появление окон
+hl.curve("smooth", { type = "spring", mass = 1, stiffness = 190, damping = 25 })   -- перемещение, столы
+hl.curve("fadein", { type = "bezier", points = { {0.05, 0.7}, {0.1, 1.0} } })
+hl.curve("out",    { type = "bezier", points = { {0.3, 0.0}, {0.8, 0.15} } })
+hl.curve("linear", { type = "bezier", points = { {0.0, 0.0}, {1.0, 1.0} } })
+hl.animation({ leaf = "windowsIn",   enabled = true, speed = 5,  spring = "bouncy", style = "popin 80%" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 3,  bezier = "out",    style = "popin 85%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 5,  spring = "smooth" })
+hl.animation({ leaf = "workspaces",  enabled = true, speed = 5,  spring = "smooth", style = "slidefade 18%" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5, spring = "bouncy", style = "slidefadevert 15%" })
+hl.animation({ leaf = "fade",        enabled = true, speed = 4,  bezier = "fadein" })
+hl.animation({ leaf = "border",      enabled = true, speed = 6,  bezier = "fadein" })
+hl.animation({ leaf = "borderangle", enabled = true, speed = 60, bezier = "linear", style = "loop" })
+hl.animation({ leaf = "layersIn",    enabled = true, speed = 5,  bezier = "fadein", style = "fade" })
+hl.animation({ leaf = "layersOut",   enabled = true, speed = 3,  bezier = "out",    style = "fade" })
+hl.animation({ leaf = "fadeLayers",  enabled = true, speed = 4,  bezier = "fadein" })
 
--- Стекло: размытие за нашими панелями (бар, Пуск, центр управления, док, виджеты)
-hl.layer_rule({ match = { namespace = "waybar" },                       blur = true, ignore_alpha = 0.2 })
-hl.layer_rule({ match = { namespace = "northling-(start|control)" },    blur = true, ignore_alpha = 0.2 })
-hl.layer_rule({ match = { namespace = "northling-(dock|widgets)" },     blur = true, ignore_alpha = 0.2 })
--- Пуск и центр управления: проявление без «прыжка» — анимацию выезда карточки делает сам виджет
-hl.layer_rule({ match = { namespace = "northling-(start|control)" },    animation = "fade" })
+-- Панели оболочки анимирует она сама (желе внутри Quickshell), Hyprland только проявляет
+hl.layer_rule({ match = { namespace = "caelestia-(border-exclusion|area-picker)" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "caelestia-(drawers|background)" }, animation = "fade" })
 
 -- ── F. Горячие клавиши ───────────────────────────────────────────────────────
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))                  -- терминал
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))               -- файлы
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("rofi -show drun"))   -- запасной лаунчер (rofi)
 hl.bind(mainMod .. " + C", hl.dsp.window.close())                      -- закрыть окно
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(HOME .. "/.local/bin/northling-start clip"))   -- буфер обмена
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("pkill fuzzel || caelestia clipboard"))     -- буфер обмена
 
-if CAEL then
-    -- Caelestia: все панели открываются глобальными шорткатами Quickshell
-    hl.bind(mainMod .. " + R", hl.dsp.global("caelestia:launcher"))    -- лаунчер (> — действия, @ — спец-команды)
-    hl.bind(mainMod .. " + A", hl.dsp.global("caelestia:dashboard"))   -- дашборд: погода, плеер, нагрузка
-    hl.bind(mainMod .. " + N", hl.dsp.global("caelestia:sidebar"))     -- боковая панель: уведомления
-    hl.bind(mainMod .. " + K", hl.dsp.global("caelestia:showall"))     -- показать/скрыть все панели
-    hl.bind(mainMod .. " + U", hl.dsp.global("caelestia:utilities"))   -- быстрые утилиты (запись, VPN…)
-    hl.bind(mainMod .. " + L", hl.dsp.global("caelestia:lock"))        -- блокировка
-    hl.bind("CTRL + ALT + Delete", hl.dsp.global("caelestia:session")) -- меню выключения
-    hl.bind("CTRL + ALT + C", hl.dsp.global("caelestia:clearNotifs"), { locked = true })
-    hl.bind("CTRL + SUPER + ALT + R", hl.dsp.exec_cmd("caelestia shell -r -d"), { release = true })  -- перезапуск оболочки
-else
-    hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))                  -- «Пуск» Northling
-    hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lock))                  -- блокировка
-    hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(HOME .. "/.local/bin/northling-control"))      -- центр управления
-end
+hl.bind(mainMod .. " + R", hl.dsp.global("caelestia:launcher"))       -- лаунчер (> действия)
+hl.bind(mainMod .. " + A", hl.dsp.global("caelestia:dashboard"))      -- дашборд: погода, плеер, нагрузка
+hl.bind(mainMod .. " + N", hl.dsp.global("caelestia:sidebar"))        -- уведомления
+hl.bind(mainMod .. " + K", hl.dsp.global("caelestia:showall"))        -- все панели
+hl.bind(mainMod .. " + U", hl.dsp.global("caelestia:utilities"))      -- быстрые утилиты
+hl.bind(mainMod .. " + L", hl.dsp.global("caelestia:lock"))           -- блокировка
+hl.bind("CTRL + ALT + Delete", hl.dsp.global("caelestia:session"))    -- меню выключения
+hl.bind("CTRL + ALT + C", hl.dsp.global("caelestia:clearNotifs"), { locked = true })
+hl.bind("CTRL + SUPER + ALT + R", hl.dsp.exec_cmd(HOME .. "/.local/bin/northling-shell restart"), { release = true })
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(HOME .. "/.local/bin/northling-gamemode toggle")) -- игровой режим
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
@@ -237,31 +227,12 @@ hl.window_rule({
     float = true,
 })
 
--- ── G2. Слои Caelestia ───────────────────────────────────────────────────────
--- Размытие самих панелей Caelestia включает сама оболочка (правило caelestia-drawers).
--- Здесь только анимации — как в её собственных дотфайлах.
-if CAEL then
-    hl.layer_rule({ match = { namespace = "caelestia-(border-exclusion|area-picker)" }, no_anim = true })
-    hl.layer_rule({ match = { namespace = "caelestia-(drawers|background)" }, animation = "fade" })
-end
-
 -- ── H. Автозапуск ────────────────────────────────────────────────────────────
--- classic: обои — swaybg читает симлинк ~/.config/northling/wallpaper (меняй командой northling-wallpaper).
--- caelestia: обои, панель, уведомления, блокировка и простой — всё делает сама оболочка.
+-- Панель, уведомления, обои, блокировку и простой ведёт одна оболочка.
 hl.on("hyprland.start", function()
-    if CAEL then
-        hl.exec_cmd("sh -c 'pkill -x mako; pkill -x dunst; pkill -x swaync; sleep 0.3; caelestia shell -d'")
-    else
-        hl.exec_cmd("swaybg -i " .. HOME .. "/.config/northling/wallpaper -m fill")
-        hl.exec_cmd("sh -c 'pkill -x mako; pkill -x dunst; sleep 0.4; swaync'")   -- mako/dunst/другие демоны занимают имя уведомлений и ломают swaync
-        hl.exec_cmd("waybar")
-        hl.exec_cmd(HOME .. "/.local/bin/northling-widgets start")
-        hl.exec_cmd(HOME .. "/.local/bin/northling-dock start")
-        hl.exec_cmd("hypridle")
-    end
+    hl.exec_cmd("caelestia shell -d")
     hl.exec_cmd("sh -c 'command -v kdeconnect-indicator >/dev/null && kdeconnect-indicator'")
-    hl.exec_cmd("nm-applet --indicator")
-    hl.exec_cmd("sh -c 'sleep 2; ~/.local/bin/northling-sound login'")   -- приветственный звук (выключить: northling sound off)
+    hl.exec_cmd("sh -c 'sleep 2; ~/.local/bin/northling-sound login'")   -- выключить: northling sound off
     hl.exec_cmd("wl-paste --type text  --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
 end)

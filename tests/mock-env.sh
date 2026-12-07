@@ -10,7 +10,7 @@ mock_setup() {
   : > "$FAKE/installed"
   # «репозиторий»: всё, кроме двух пакетов (проверяем ветку «нет в репо»)
   ( cd "$(dirname "${BASH_SOURCE[0]}")/../packages" && cat *.txt ) | sed -e 's/#.*//' -e 's/nv://' | tr -s ' \t|' '\n' | grep -v '^$' \
-    | grep -vx -e gtk-layer-shell -e rofi-wayland > "$FAKE/repo"
+    | grep -vx -e kdeconnect > "$FAKE/repo"
   cat > "$T/bin/pacman" <<'P'
 #!/usr/bin/env bash
 state="$FAKE/installed"; repo="$FAKE/repo"
@@ -31,6 +31,7 @@ exec "$@"
 P
   cat > "$T/bin/paru" <<'P'
 #!/usr/bin/env bash
+if [ "$1" = -Bi ]; then [ -f "$FAKE/build_fail" ] && exit 1; echo northling-shell >> "$FAKE/installed"; echo "[mock paru] built northling-shell"; fi
 if [ "$1" = -S ]; then for a in "$@"; do case "$a" in -*) ;; *) echo "$a" >> "$FAKE/installed"; echo "[mock paru] $a";
   { [ "$a" = code ] || [ "$a" = visual-studio-code-bin ]; } && printf '#!/bin/sh\necho 1.99.0\n' > "$FAKE/../bin/code" && chmod +x "$FAKE/../bin/code" ;; esac; done; fi
 exit 0
@@ -56,7 +57,7 @@ P
 #!/usr/bin/env bash
 exit 0
 P
-  for c in chsh fc-cache gsettings kbuildsycoca6 update-desktop-database hyprland hyprlock hypridle waybar swaync swaync-client kitty dolphin \
+  for c in chsh fc-cache gsettings kbuildsycoca6 update-desktop-database hyprland caelestia qs fuzzel kitty dolphin \
            firefox vlc mpv ark swaybg grim slurp wl-copy wl-paste cliphist playerctl wpctl nmcli rofi zsh fastfetch fzf zoxide eza bat rg btop gh node npm notify-send; do
     printf '#!/bin/sh\nexit 0\n' > "$T/bin/$c"
   done

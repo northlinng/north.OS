@@ -39,7 +39,7 @@ check_system() {
 
   # Файлы проекта целы
   local f bad=0
-  for f in packages/core.txt packages/desktop.txt dotfiles/hypr/hyprland.lua dotfiles/waybar/config.jsonc wallpapers/default; do
+  for f in packages/core.txt packages/desktop.txt dotfiles/hypr/hyprland.lua shell/shell.qml packages/northling-shell/PKGBUILD wallpapers/default; do
     [ -e "$NL_ROOT/$f" ] || { check_fail "В репозитории нет $f — похоже, он скачан не полностью."; bad=1; }
   done
   [ $bad = 0 ] && ok "Файлы проекта целы"

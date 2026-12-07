@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # northling-wallpaper — сменить обои, не трогая системные конфиги.
-#   northling-wallpaper              выбрать из списка (rofi)
+#   northling-wallpaper              выбрать из списка в терминале (или Super+R → >wallpaper)
 #   northling-wallpaper --random     случайные из ~/Pictures/Wallpapers
 #   northling-wallpaper --loop [МИН]  менять обои каждые МИН минут (по умолчанию 30), крутится в фоне
 #   northling-wallpaper --stop        остановить смену по таймеру
 #   northling-wallpaper /путь/к.png  конкретный файл
+# Цвета из обоев вместо Midnight:  touch ~/.config/northling/dynamic-colors
 # Твои обои: просто положи картинку в ~/Pictures/Wallpapers/ — она появится в списке.
 set -u
 conf="${XDG_CONFIG_HOME:-$HOME/.config}/northling"
@@ -28,8 +29,8 @@ list() { find "$dir" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jp
 
 case "$arg" in
   --menu)
-    command -v rofi >/dev/null 2>&1 || { notify "Не найден rofi"; exit 1; }
-    choice="$(list | sed "s|^$dir/||" | rofi -dmenu -i -p "Обои")" || exit 0
+    command -v fzf >/dev/null 2>&1 || { notify "Нужен fzf. Или выбери обои в лаунчере: Super+R → >wallpaper"; exit 1; }
+    choice="$(list | sed "s|^$dir/||" | fzf --prompt "Обои> ")" || exit 0
     [ -n "$choice" ] || exit 0
     file="$dir/$choice" ;;
   --random)
@@ -42,15 +43,12 @@ esac
 mkdir -p "$conf"
 ln -sfn "$(readlink -f "$file")" "$link"
 
-# Режим Caelestia: обои рисует сама оболочка (swaybg не нужен)
-if [ "$(cat "$conf/shell-mode" 2>/dev/null)" = caelestia ] && command -v caelestia >/dev/null 2>&1; then
-  "$(dirname "$(readlink -f "$0")")/northling-shell" wall "$(readlink -f "$file")" && notify "Обои: ${file##*/}"
-  exit 0
-fi
+command -v caelestia >/dev/null 2>&1 || { notify "Оболочка не установлена: northling shell rebuild"; exit 1; }
+caelestia wallpaper -f "$(readlink -f "$file")" >/dev/null 2>&1 || { notify "Не вышло поставить обои (оболочка запущена?)"; exit 1; }
 
-# запускаем новый swaybg и только потом гасим старый — без мигания
-old="$(pgrep -x swaybg || true)"
-setsid -f swaybg -i "$link" -m fill >/dev/null 2>&1 </dev/null
-sleep 0.4
-[ -n "$old" ] && kill $old 2>/dev/null
+# Смена обоев перекрашивает оболочку под картинку. Возвращаем Midnight, если не выбрано «dynamic»
+if [ ! -e "$conf/dynamic-colors" ]; then
+  sleep 0.6
+  "$(dirname "$(readlink -f "$0")")/northling-shell" midnight >/dev/null 2>&1
+fi
 notify "Обои: ${file##*/}"

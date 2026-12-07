@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# northling-shell — управление оболочкой.
+#   northling shell restart     перезапустить
+#   northling shell rebuild     пересобрать (после обновления Qt или правок в shell/)
+#   northling shell log         показать журнал
+#   northling shell midnight    вернуть фирменную палитру
+set -u
+conf="${XDG_CONFIG_HOME:-$HOME/.config}/northling"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia"
+repo="$(cat "$conf/repo-path" 2>/dev/null)"
+
+case "${1:-}" in
+  restart)
+    command -v caelestia >/dev/null || { echo "caelestia не установлена: northling shell rebuild" >&2; exit 1; }
+    caelestia shell -k >/dev/null 2>&1
+    sleep 0.5
+    caelestia shell -d >/dev/null 2>&1 && echo "Оболочка перезапущена." ;;
+  rebuild)
+    [ -d "$repo" ] || { echo "Не найдена папка проекта." >&2; exit 1; }
+    NL_ROOT="$repo"; export NL_ROOT
+    DRY_RUN=0; ASSUME_YES=0
+    # shellcheck disable=SC1091
+    . "$repo/installer/lib.sh"; . "$repo/installer/packages.sh"; . "$repo/installer/desktop-shell.sh"
+    shell_build force || exit 1
+    echo "Готово. Применить:  northling shell restart" ;;
+  log)
+    exec caelestia shell -l ;;
+  midnight)
+    mkdir -p "$state"
+    cp "$repo/dotfiles/caelestia/scheme.json" "$state/scheme.json" && echo "Палитра Northling Midnight возвращена." ;;
+  *)
+    sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//' ;;
+esac

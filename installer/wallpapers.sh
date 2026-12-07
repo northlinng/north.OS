@@ -24,8 +24,7 @@ wall_install() {
     return 0
   fi
 
-  local opts=() paths=() p
-  for p in "$WALL_ROOT"/Northling/default/*.png "$NL_ROOT"/wallpapers/default/*.png; do :; done
+  local opts=() paths=()
   for f in "$NL_ROOT"/wallpapers/default/* "$NL_ROOT"/wallpapers/furry/*; do
     [ -f "$f" ] || continue
     sub="$(basename "$(dirname "$f")")"
@@ -39,5 +38,10 @@ wall_install() {
   run mkdir -p "$NL_CONF"
   run ln -sfn "${paths[$((CHOICE-1))]}" "$WALL_LINK"
   ok "активные обои: ${opts[$((CHOICE-1))]}"
+  # оболочка читает путь отсюда
+  local cstate="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/wallpaper"
+  if [ "$DRY_RUN" != 1 ] && [ ! -s "$cstate/path.txt" ]; then
+    mkdir -p "$cstate"; printf '%s\n' "${paths[$((CHOICE-1))]}" > "$cstate/path.txt"
+  fi
   return 0
 }

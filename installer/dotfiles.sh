@@ -75,7 +75,7 @@ nl_install_tree() {
 
 dotfiles_install() {
   local d="$NL_ROOT/dotfiles" c
-  for c in hypr waybar rofi kitty swaync fastfetch; do
+  for c in hypr kitty fastfetch; do
     nl_install_tree "$d/$c" "$XDG_CONFIG/$c" own
   done
   nl_install_tree "$d/gtk-3.0" "$XDG_CONFIG/gtk-3.0" seed
@@ -83,10 +83,9 @@ dotfiles_install() {
   nl_put "$d/qt/kdeglobals" "$XDG_CONFIG/kdeglobals" 644 seed
 
   nl_install_tree "$NL_ROOT/scripts/bin"      "$HOME/.local/bin"                own
-  nl_install_tree "$NL_ROOT/assets/north" "$NL_STATE/north" own
   nl_install_tree "$NL_ROOT/assets/sounds" "$NL_STATE/sounds" own
-  [ -e "$NL_CONF/mascot.png" ] || { run mkdir -p "$NL_CONF"; run ln -sfn "$NL_STATE/north/thumbs.png" "$NL_CONF/mascot.png"; }
-  nl_install_tree "$NL_ROOT/share/dbus-1/services" "$HOME/.local/share/dbus-1/services" own   # swaync — единственный демон уведомлений (иначе mako/dunst занимают имя)
+  nl_put "$d/caelestia/shell.json"  "$XDG_CONFIG/caelestia/shell.json" 644 seed
+  nl_put "$d/caelestia/scheme.json" "${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/scheme.json" 644 seed
   nl_install_tree "$NL_ROOT/share/applications" "$HOME/.local/share/applications" own
   nl_put "$NL_ROOT/themes/northling-midnight/colors.env" "$NL_CONF/colors.env" 644 own
 

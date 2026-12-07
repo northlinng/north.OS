@@ -1,2 +1,10 @@
 __pycache__/
 *.pyc
+
+# секреты и личное
+notes.txt
+northling-diag-*.txt
+# сборка пакета оболочки
+packages/northling-shell/src/
+packages/northling-shell/pkg/
+packages/northling-shell/*.pkg.tar.*

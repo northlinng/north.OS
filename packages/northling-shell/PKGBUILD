@@ -1,0 +1,36 @@
+# Northling Shell: наш форк caelestia-shell, собирается из папки shell/ этого репозитория.
+# Сборка и установка:  northling shell rebuild   (внутри: paru -Bi packages/northling-shell)
+# Зависимости взяты из README апстрима (shell/README.md, «Manual installation»).
+pkgname=northling-shell
+pkgver=2.5.0
+pkgrel=1
+_upstream_rev=d999d4878ee4cec134168e60d913714566a8cfa6
+pkgdesc="Northling desktop shell (Quickshell, форк caelestia-shell)"
+arch=('x86_64')
+url="https://github.com/northlinng/nyarch"
+license=('GPL-3.0-only')
+depends=('caelestia-cli' 'quickshell-git' 'glibc' 'gcc-libs' 'ddcutil' 'brightnessctl' 'libcava'
+         'networkmanager' 'lm_sensors' 'aubio' 'libpipewire' 'libqalculate' 'power-profiles-daemon'
+         'ttf-material-symbols-variable' 'ttf-rubik-vf' 'ttf-cascadia-code-nerd' 'qt6-base'
+         'qt6-declarative' 'qt6-imageformats' 'qt6-m3shapes-git' 'swappy' 'fish' 'bash')
+makedepends=('cmake' 'ninja' 'qt6-shadertools')
+provides=("caelestia-shell=$pkgver")
+conflicts=('caelestia-shell' 'caelestia-shell-git')
+options=('!debug')
+
+build() {
+  cmake -S "$startdir/../../shell" -B "$srcdir/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/ \
+    -DVERSION="$pkgver" \
+    -DGIT_REVISION="$_upstream_rev" \
+    -DDISTRIBUTOR=northling \
+    -DINSTALL_LIBDIR=usr/lib/caelestia \
+    -DINSTALL_QMLDIR=usr/lib/qt6/qml \
+    -DINSTALL_QSCONFDIR=etc/xdg/quickshell/caelestia
+  cmake --build "$srcdir/build"
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

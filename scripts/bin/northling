@@ -1,15 +1,11 @@
 #!/usr/bin/env bash
 # northling — единая команда управления Northling Arch.
 #   northling update      обновить дизайн и конфиги (быстро; --full — ещё система, из TTY)
-#   northling shell       оболочка: enable (Caelestia) | disable (классика) | install | scheme
+#   northling shell       оболочка: restart | rebuild | log | midnight
 #   northling boot        без чёрных экранов при загрузке: early-kms | sddm-wayland
 #   northling sound       системные звуки: on | off | test
-#   northling widgets     виджеты рабочего стола: start|stop|restart|config
 #   northling snapshot    снимки системы (Timeshift)
 #   northling gamemode    игровой режим on|off
-#   northling control     центр управления (Super+A)
-#   northling mascot      Норт: сменить стикер на столе и экране блокировки
-#   northling start       «Пуск»: поиск, бинды, настройки (Super+R)
 #   northling sddm        тема экрана входа: test|enable|disable
 #   northling doctor      проверить, что всё работает
 #   northling wallpaper   выбрать обои
@@ -35,16 +31,11 @@ case "$cmd" in
   shell)             exec "$here/northling-shell" "$@" ;;
   boot)              exec "$here/northling-boot" "$@" ;;
   sound)             exec "$here/northling-sound" "$@" ;;
-  widgets)           exec "$here/northling-widgets" "$@" ;;
-  start)             exec "$here/northling-start" "$@" ;;
   snapshot|snap)     exec "$here/northling-snapshot" "$@" ;;
   gamemode|game)     exec "$here/northling-gamemode" "$@" ;;
-  control|cc)        exec "$here/northling-control" "$@" ;;
-  mascot|north)      exec "$here/northling-mascot" "$@" ;;
-  dock)              exec "$here/northling-dock" "$@" ;;
   sddm)              exec bash "$repo/installer/sddm.sh" "$@" ;;
   diag)              exec bash "$here/northling-diag" "$@" ;;
   version|-v)        echo "Northling Arch $(cat "$repo/VERSION")" ;;
   path)              echo "$repo" ;;
-  *)                 sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *)                 sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

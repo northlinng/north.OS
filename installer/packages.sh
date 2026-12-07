@@ -28,7 +28,6 @@ pkg_lists() {
   [ "${WITH_ZSH:-1}"    = 1 ] && echo "$NL_ROOT/packages/shell.txt"
   [ "${WITH_DEV:-1}"    = 1 ] && echo "$NL_ROOT/packages/development.txt"
   [ "${WITH_DOCKER:-0}" = 1 ] && echo "$NL_ROOT/packages/optional.txt"
-  [ "${WITH_WIDGETS:-1}" = 1 ] && echo "$NL_ROOT/packages/widgets.txt"
   [ "${WITH_SDDM:-1}"    = 1 ] && echo "$NL_ROOT/packages/sddm.txt"
   [ "${WITH_EXTRAS:-1}"  = 1 ] && echo "$NL_ROOT/packages/extras.txt"
   [ "${WITH_GAMING:-0}"  = 1 ] && echo "$NL_ROOT/packages/gaming.txt"
@@ -94,8 +93,8 @@ pkg_install_new() {
 # ── AUR (только paru, только от обычного пользователя) ──────────────────────
 aur_ready() {
   have paru && return 0
-  warn "paru не найден. Он нужен только для официального VS Code (AUR)."
-  if ask "Собрать и поставить paru из AUR (сборка идёт от твоего пользователя, не от root)?" n; then
+  warn "paru не найден. Он нужен для сборки оболочки и пакетов из AUR."
+  if ask "Собрать и поставить paru из AUR (сборка идёт от твоего пользователя, не от root)?" y; then
     local tmp; tmp="$(mktemp -d)"
     run sudo pacman -S --needed $(pkg_noconfirm) base-devel git || return 1
     run git clone --depth=1 https://aur.archlinux.org/paru-bin.git "$tmp/paru-bin" || return 1

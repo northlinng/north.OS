@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Генератор цветовой схемы Northling Midnight для caelestia-shell.
 
-Пишет shell/caelestia/scheme.json в формате ~/.local/state/caelestia/scheme.json.
+Пишет dotfiles/caelestia/scheme.json в формате ~/.local/state/caelestia/scheme.json.
 Ключи взяты из схемы caelestia (default/dark), значения — из палитры Northling
 (themes/northling-midnight/colors.env). Запуск:  python3 scripts/dev/gen-caelestia-scheme.py
 """
@@ -94,7 +94,7 @@ out = {
     "variant": "tonalspot",
     "colours": {k: v.lower() for k, v in C.items()},
 }
-dst = ROOT / "shell" / "caelestia" / "scheme.json"
+dst = ROOT / "dotfiles" / "caelestia" / "scheme.json"
 dst.parent.mkdir(parents=True, exist_ok=True)
 dst.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(f"записано: {dst.relative_to(ROOT)} ({len(C)} цветов)")
