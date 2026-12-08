@@ -1,4 +1,5 @@
-// Сама полоса дока (отдельно от окна, чтобы её можно было проверить и переиспользовать).
+// Значки приложений в центре панели: закреплённые и запущенные.
+// Клик — открыть/переключиться, средняя кнопка — новое окно, правая — закрепить/открепить.
 pragma ComponentBehavior: Bound
 
 import QtQuick
@@ -16,7 +17,7 @@ Item {
 
     property ScreenState screenState
 
-    readonly property int iconSize: 46
+    readonly property int iconSize: 36
     readonly property int step: iconSize + 12
     property real pointer: -1000
 
@@ -61,7 +62,7 @@ Item {
         if (pointer < 0)
             return 1;
         const d = (pointer - (index * step + step / 2)) / (step * 1.15);
-        return 1 + 0.42 * Math.exp(-d * d);
+        return 1 + 0.3 * Math.exp(-d * d);
     }
 
     function togglePin(app: var): void {
@@ -73,22 +74,10 @@ Item {
         NorthConfig.setPinned(ids);
     }
 
-    implicitWidth: row.width + 20
+    implicitWidth: row.width
     implicitHeight: iconSize + 24
     width: implicitWidth
     height: implicitHeight
-
-    Rectangle {
-        anchors.fill: parent
-        radius: Tokens.rounding.extraLarge
-        color: Qt.alpha(Colours.palette.m3surfaceContainer, 0.9)
-        border.width: 1
-        border.color: Qt.alpha(Colours.palette.m3primary, 0.22)
-
-        Behavior on color {
-            CAnim {}
-        }
-    }
 
     HoverHandler {
         onPointChanged: root.pointer = hovered ? point.position.x - row.x : -1000
@@ -111,7 +100,7 @@ Item {
                 objectProp: "key"
             }
 
-            DockItem {
+            AppItem {
                 id: item
 
                 required property var modelData
@@ -148,7 +137,7 @@ Item {
             }
         }
 
-        DockItem {
+        AppItem {
             size: root.iconSize
             zoom: root.zoom(root.apps.length)
             label: Phrases.say("Все приложения", "Все приложения :3")

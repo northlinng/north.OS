@@ -15,10 +15,10 @@ Region {
     readonly property real borderThickness: win.contentItem.Config.border.thickness
     readonly property real clampedThickness: win.contentItem.Config.border.clampedThickness
 
-    x: bar.clampedWidth + win.dragMaskPadding
+    x: clampedThickness + win.dragMaskPadding
     y: clampedThickness + win.dragMaskPadding
-    width: win.width - bar.clampedWidth - clampedThickness - win.dragMaskPadding * 2
-    height: win.height - clampedThickness * 2 - win.dragMaskPadding * 2
+    width: win.width - clampedThickness * 2 - win.dragMaskPadding * 2
+    height: win.height - clampedThickness - bar.clampedHeight - win.dragMaskPadding * 2
     intersection: Intersection.Xor
 
     R {
@@ -30,7 +30,7 @@ Region {
     R {
         panel: root.panels.launcher
         y: root.win.height - height
-        height: panel.height * (1 - root.panels.launcher.offsetScale) + root.borderThickness
+        height: panel.height * (1 - root.panels.launcher.offsetScale) + root.bar.implicitHeight
     }
 
     R {
@@ -64,18 +64,18 @@ Region {
     R {
         panel: root.panels.utilities
         y: root.win.height - height
-        height: panel.height * (1 - root.panels.utilities.offsetScale) + root.borderThickness
+        height: panel.height * (1 - root.panels.utilities.offsetScale) + root.bar.implicitHeight
     }
 
     R {
         panel: root.panels.popoutsWrapper
-        width: panel.width * (1 - root.panels.popoutsWrapper.offsetScale)
+        height: panel.height * (1 - root.panels.popoutsWrapper.offsetScale)
     }
 
     component R: Region {
         required property Item panel
 
-        x: panel.x + root.bar.implicitWidth
+        x: panel.x + root.borderThickness
         y: panel.y + root.borderThickness
         width: panel.width
         height: panel.height

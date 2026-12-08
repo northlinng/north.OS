@@ -137,9 +137,8 @@ hl.animation({ leaf = "layersOut",   enabled = true, speed = 3,  bezier = "out",
 hl.animation({ leaf = "fadeLayers",  enabled = true, speed = 4,  bezier = "fadein" })
 
 -- Панели оболочки анимирует она сама (желе внутри Quickshell), Hyprland только проявляет
-hl.layer_rule({ match = { namespace = "caelestia-(border-exclusion|area-picker|dock)" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "caelestia-(border-exclusion|area-picker)" }, no_anim = true })
 hl.layer_rule({ match = { namespace = "caelestia-(drawers|background)" }, animation = "fade" })
-hl.layer_rule({ match = { namespace = "caelestia-dock" }, blur = true, ignore_alpha = 0.5 })
 
 -- ── F. Горячие клавиши ───────────────────────────────────────────────────────
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))                  -- терминал

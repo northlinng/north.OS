@@ -1,4 +1,4 @@
-// Один значок дока: пружинное увеличение, подпрыгивание, точки открытых окон.
+// Один значок приложения: пружинное увеличение, подпрыгивание, точки открытых окон.
 import QtQuick
 import Caelestia.Config
 import qs.components
@@ -70,7 +70,7 @@ Item {
     Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.bottom
-        anchors.topMargin: 4
+        anchors.topMargin: 3
         visible: root.dots > 0
         width: root.focused ? 18 : root.dots > 1 ? 11 : 5
         height: 5

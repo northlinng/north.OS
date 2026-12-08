@@ -20,7 +20,8 @@ Arch Linux + Hyprland с одной оболочкой на QML вместо н�
 
 ## Что внутри
 - **Northling Shell** (`shell/`): форк [caelestia-shell](https://github.com/caelestia-dots/shell) 2.5.0: панель, лаунчер, дашборд, уведомления, обои, блокировка. Наше лежит в `shell/modules/northling/`.
-- **Док:** значки увеличиваются под курсором; под окнами прячется, выезжает от нижнего края. Правая кнопка закрепляет и открепляет.
+- **Панель снизу:** меню и рабочие столы слева, приложения в центре, трей, статус и часы справа. Значки увеличиваются под курсором, правая кнопка закрепляет и открепляет.
+  Клик по часам открывает дашборд, по статусу или в самый правый нижний угол экрана — быстрые переключатели.
 - **Лаунчер:** `>pkg имя` ищет в репозиториях и AUR, `>clip` история буфера, `>skin` скины, `>calc` калькулятор.
 - **Желе:** панели пружинят, окна колышутся при перетаскивании.
 
@@ -59,11 +60,11 @@ northling skin mode light                # светлый Минимализм
 northling skin motion jelly              # soft | bouncy | jelly | auto
 northling skin live off                  # статичный фон
 northling skin phrases off               # без каомодзи
-northling skin dock off
+northling skin dock off                  # убрать значки приложений из панели
 ```
 
 - Свой скин: скопируй любой JSON из `skins/` в `~/.config/northling/skins/`, поменяй `id` и цвета, потом `northling skin <id>`.
-- Настройки Northling: `~/.config/northling/northling.json` (в том числе `pauseWhenCovered` и закреплённые в доке).
+- Настройки Northling: `~/.config/northling/northling.json` (в том числе `pauseWhenCovered` и закреплённые в панели приложения).
 - Свои обои из лаунчера (`>wallpaper`) выключают живую сцену. Вернуть: выбрать скин заново.
 - Настройки оболочки: `~/.config/caelestia/shell.json`.
 

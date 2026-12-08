@@ -1,7 +1,7 @@
 pragma Singleton
 
 // Настройки Northling: ~/.config/northling/northling.json
-// Файл пишут `northling skin` и док (закрепление приложений).
+// Файл пишут `northling skin` и панель (закрепление приложений).
 import QtQuick
 import Quickshell
 import Quickshell.Io
