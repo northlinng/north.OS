@@ -9,6 +9,8 @@ import "modules/drawers"
 import "modules/background"
 import "modules/areapicker"
 import "modules/lock"
+import "modules/northling/dock"
+import "modules/northling"
 import QtQuick
 import Quickshell
 import qs.services
@@ -29,6 +31,9 @@ ShellRoot {
 
     Background {}
     Drawers {}
+    // Northling: пружинный док
+    Dock {}
+    NorthIpc {}
     AreaPicker {}
     Lock {
         id: lock

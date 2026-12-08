@@ -8,6 +8,7 @@ import qs.components
 import qs.components.controls
 import qs.services
 import qs.modules.launcher.services
+import qs.modules.northling.launcher
 
 Item {
     id: root
@@ -49,6 +50,23 @@ Item {
         id: search
 
         objectName: "launcherSearch"
+
+        // Northling: открыть сразу в режиме «>clip» и т.п.
+        function takeRequest(): void {
+            const wanted = NorthLauncher.takePending();
+            if (wanted) {
+                text = wanted;
+                forceActiveFocus();
+            }
+        }
+
+        Connections {
+            function onRequested(): void {
+                search.takeRequest();
+            }
+
+            target: NorthLauncher
+        }
 
         anchors.left: parent.left
         anchors.right: parent.right
@@ -107,7 +125,10 @@ Item {
             }
         }
 
-        Component.onCompleted: forceActiveFocus()
+        Component.onCompleted: {
+            forceActiveFocus();
+            Qt.callLater(takeRequest);
+        }
 
         Connections {
             function onLauncherChanged(): void {

@@ -5,6 +5,8 @@
 #   own  — файл принадлежит проекту: при обновлении перезаписывается (старый — в бэкап)
 #   seed — файл «твой» (.zshrc, настройки VS Code…): кладём при первой установке
 #          (если там что-то было — сначала бэкап), а потом НЕ трогаем, если ты его менял
+#   keep — как seed, но после первой установки файл ведут программы (shell.json пишут
+#          оболочка и `northling skin`): молча оставляем как есть
 #
 # Всё, что мы положили, записывается в манифест — по нему работают update/uninstall.
 
@@ -29,6 +31,10 @@ nl_put() {
   [ -f "$src" ] || { warn "нет исходника: $src"; return 1; }
   file="$(nl_render "$src")"; sha="$(sha_of "$file")"
   manifest_get "$dst"
+
+  if [ "$policy" = keep ] && [ -n "$MF_SHA" ] && [ -f "$dst" ]; then
+    NL_CNT_SAME=$((NL_CNT_SAME+1)); ok_dim "оставляю как есть: $(tilde "$dst")"; return 0
+  fi
 
   if [ -e "$dst" ] || [ -L "$dst" ]; then
     cur="$(sha_of "$dst")"
@@ -84,8 +90,11 @@ dotfiles_install() {
 
   nl_install_tree "$NL_ROOT/scripts/bin"      "$HOME/.local/bin"                own
   nl_install_tree "$NL_ROOT/assets/sounds" "$NL_STATE/sounds" own
-  nl_put "$d/caelestia/shell.json"  "$XDG_CONFIG/caelestia/shell.json" 644 seed
-  nl_put "$d/caelestia/scheme.json" "${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/scheme.json" 644 seed
+  nl_put "$d/caelestia/shell.json"  "$XDG_CONFIG/caelestia/shell.json" 644 keep
+  nl_put "$d/caelestia/cli.json" "$XDG_CONFIG/caelestia/cli.json" 644 seed
+  nl_install_tree "$NL_ROOT/skins" "$NL_STATE/skins" own
+  nl_put "$NL_ROOT/share/northling/actions.json" "$NL_STATE/actions.json" 644 own
+  nl_install_tree "$NL_ROOT/assets/fonts" "$HOME/.local/share/fonts/northling" own
   nl_install_tree "$NL_ROOT/share/applications" "$HOME/.local/share/applications" own
   nl_put "$NL_ROOT/themes/northling-midnight/colors.env" "$NL_CONF/colors.env" 644 own
 

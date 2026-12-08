@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0-alpha.1
+- Пять скинов (Классика, Космос, Море, Минимализм, Арт) с интерактивным живым фоном; `northling skin`, Super+T, `>skin`.
+- Пружинный док с увеличением значков.
+- Лаунчер: поиск и установка пакетов из репозиториев и AUR (`>pkg`), история буфера (`>clip`), свои действия на русском. fuzzel убран.
+- Шрифты Nunito, Comfortaa, Unbounded, Rubik, Caveat лежат в проекте.
+- Исправлено: `caelestia wallpaper` падал на нашей палитре. CLI больше не перекрашивает GTK, Qt, терминал и прочие программы.
+
 ## 0.2.0-alpha.1
 - Одна оболочка: форк caelestia-shell 2.5.0 в `shell/`, собирается пакетом `northling-shell`.
 - Убраны Waybar, Rofi, SwayNC, hyprlock, hypridle, GTK-виджеты, режим classic и маскот в интерфейсе (арты остались в `assets/north`).

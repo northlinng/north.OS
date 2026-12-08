@@ -22,7 +22,7 @@ nl_verify() {
   local c
 
   say "${C_B}Программы${C_RESET}"
-  for c in hyprland hyprctl caelestia qs kitty dolphin firefox vlc mpv ark grim slurp wl-copy cliphist fuzzel playerctl wpctl nmcli; do v_cmd "$c"; done
+  for c in hyprland hyprctl caelestia qs kitty dolphin firefox vlc mpv ark grim slurp wl-copy cliphist playerctl python3 wpctl nmcli; do v_cmd "$c"; done
   if pacman -Qq northling-shell >/dev/null 2>&1; then vok "пакет northling-shell"; else vbad "не установлена оболочка: northling update --full (из TTY)"; fi
   if [ "${WITH_ZSH:-1}" = 1 ]; then for c in zsh fastfetch fzf zoxide eza bat rg btop; do v_cmd "$c"; done; fi
   [ "${WITH_DEV:-1}" = 1 ]    && for c in git gh node npm; do v_cmd "$c"; done

@@ -1,0 +1,7 @@
+{
+  "id": "minimal", "order": 4,
+  "title": "Минимализм", "tagline": "тишина и твои цвета", "icon": "circle",
+  "scene": "minimal", "mode": "dark", "motion": "soft",
+  "font": "Rubik", "headingFont": "Rubik", "rounding": 1.0,
+  "colors": { "background": "#101114", "text": "#ececf0", "primary": "#b7a6ff", "secondary": "#9cc7d9", "tertiary": "#e6b3c8" }
+}

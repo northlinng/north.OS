@@ -1,0 +1,398 @@
+#!/usr/bin/env python3
+"""northling skin — скины Northling Shell.
+
+  northling skin                      список и текущий
+  northling skin <id>                 включить (classic, space, sea, minimal, art)
+  northling skin next                 следующий по кругу
+  northling skin color <что> <#hex>   свои цвета «Минимализма»: background text primary secondary tertiary
+  northling skin color reset          вернуть цвета «Минимализма»
+  northling skin mode dark|light      тёмный или светлый «Минимализм»
+  northling skin motion soft|bouncy|jelly|auto
+  northling skin live on|off          живой фон
+  northling skin phrases on|off       «nya~» и прочие каомодзи
+  northling skin dock on|off
+  northling skin apply                применить текущие настройки заново
+
+Свой скин: положи JSON рядом с образцами в ~/.config/northling/skins/.
+"""
+
+import colorsys
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HOME = Path(os.environ.get("HOME", "/"))
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
+STATE = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local/state")
+DATA = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")
+
+NL_CONF = CONFIG / "northling"
+SETTINGS = NL_CONF / "northling.json"
+HYPR_SKIN = NL_CONF / "hypr-skin.lua"
+SHELL_JSON = CONFIG / "caelestia/shell.json"
+SCHEME_JSON = STATE / "caelestia/scheme.json"
+WALL_PATH = STATE / "caelestia/wallpaper/path.txt"
+WALL_DIR = HOME / "Pictures/Wallpapers"
+SKIN_DIRS = [DATA / "northling/skins", NL_CONF / "skins"]
+
+DEFAULTS = {
+    "skin": "classic",
+    "live": True,
+    "pauseWhenCovered": True,
+    "phrases": True,
+    "motion": "auto",
+    "dock": {"enabled": True, "pinned": ["kitty", "firefox", "org.kde.dolphin", "code", "discord"]},
+    "minimal": {},
+}
+
+# deform — желе панелей оболочки; open/move — пружины окон Hyprland (stiffness, damping)
+MOTION = {
+    "soft": {"deform": 1.0, "open": (170, 22), "move": (190, 27), "wobble": 0.12},
+    "bouncy": {"deform": 2.0, "open": (170, 17), "move": (190, 25), "wobble": 0.25},
+    "jelly": {"deform": 3.0, "open": (160, 14), "move": (180, 22), "wobble": 0.4},
+}
+COLOR_KEYS = ("background", "text", "primary", "secondary", "tertiary")
+
+
+def die(message):
+    print(f"northling skin: {message}", file=sys.stderr)
+    sys.exit(1)
+
+
+def read_json(path, fallback):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else fallback
+    except FileNotFoundError:
+        return fallback
+    except (OSError, ValueError) as exc:
+        die(f"не читается {path}: {exc}. Исправь файл или удали его.")
+
+
+def write_text(path, text):
+    """Атомарная запись: оболочка следит за файлами и не должна видеть половину."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    target = path.resolve() if path.is_symlink() else path
+    fd, tmp = tempfile.mkstemp(dir=target.parent, prefix=".nl-")
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, target)
+
+
+def write_json(path, data):
+    write_text(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+def load_settings():
+    data = read_json(SETTINGS, {})
+    merged = {**DEFAULTS, **data}
+    merged["dock"] = {**DEFAULTS["dock"], **(data.get("dock") or {})}
+    return merged
+
+
+def load_skins():
+    skins = {}
+    dirs = list(SKIN_DIRS)
+    if not (DATA / "northling/skins").is_dir():  # запуск прямо из репозитория
+        dirs.insert(0, Path(__file__).resolve().parents[2] / "skins")
+    for folder in dirs:
+        for file in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+            skin = read_json(file, {})
+            if re.fullmatch(r"[a-z0-9_-]+", str(skin.get("id", ""))):
+                skins[skin["id"]] = skin
+    return dict(sorted(skins.items(), key=lambda kv: (kv[1].get("order", 99), kv[0])))
+
+
+# ── цвета ───────────────────────────────────────────────────────────────────
+def parse_hex(value):
+    match = re.fullmatch(r"#?([0-9a-fA-F]{6})", value or "")
+    if not match:
+        die(f"цвет должен быть вида #a78bfa, а не «{value}»")
+    raw = match.group(1)
+    return tuple(int(raw[i : i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def to_hex(rgb):
+    return "".join(f"{round(max(0, min(1, c)) * 255):02x}" for c in rgb)
+
+
+def mix(a, b, t):
+    return tuple(x + (y - x) * t for x, y in zip(a, b))
+
+
+def tone(rgb, lightness, sat_scale=1.0):
+    h, _, s = colorsys.rgb_to_hls(*rgb)
+    return colorsys.hls_to_rgb(h, lightness, min(1, s * sat_scale))
+
+
+def luminance(rgb):
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def contrast(a, b):
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def readable(colour, background, target=4.5):
+    """Сдвигает цвет к белому/чёрному, пока он не станет читаемым на фоне."""
+    pole = (1, 1, 1) if luminance(background) < 0.35 else (0, 0, 0)
+    for step in range(21):
+        candidate = mix(colour, pole, step / 20)
+        if contrast(candidate, background) >= target:
+            return candidate
+    return pole
+
+
+def build_scheme(skin_id, mode, colours):
+    """Полная палитра Material 3 из пяти цветов."""
+    dark = mode != "light"
+    bg, text, primary, secondary, tertiary = (parse_hex(colours[k]) for k in COLOR_KEYS)
+    text = readable(text, bg, 7)
+    primary = readable(primary, bg, 3.5)
+    secondary = readable(secondary, bg, 3.5)
+    tertiary = readable(tertiary, bg, 3.5)
+    error = readable(parse_hex("#ff7d92"), bg, 3.5)
+    success = readable(parse_hex("#7fdca6"), bg, 3.5)
+    white, black = (1, 1, 1), (0, 0, 0)
+
+    # поверхности: фон с подмешанным акцентом; чем «выше» слой, тем дальше от фона
+    lift = mix(primary, white if dark else black, 0.15)
+    surface = lambda t: mix(bg, lift, t)
+    out = {
+        "background": bg,
+        "onBackground": text,
+        "surface": bg,
+        "surfaceDim": mix(bg, black, 0.2 if dark else 0.06),
+        "surfaceBright": surface(0.22),
+        "surfaceContainerLowest": mix(bg, black if dark else white, 0.3 if dark else 0.55),
+        "surfaceContainerLow": surface(0.04),
+        "surfaceContainer": surface(0.07),
+        "surfaceContainerHigh": surface(0.11),
+        "surfaceContainerHighest": surface(0.16),
+        "surfaceVariant": surface(0.16),
+        "onSurface": text,
+        "onSurfaceVariant": readable(mix(text, bg, 0.22), bg, 4.5),
+        "outline": readable(mix(text, bg, 0.5), bg, 2.6),
+        "outlineVariant": surface(0.24),
+        "inverseSurface": text,
+        "inverseOnSurface": mix(bg, text, 0.08),
+        "shadow": black,
+        "scrim": black,
+        "surfaceTint": primary,
+        "inversePrimary": tone(primary, 0.4 if dark else 0.75),
+    }
+    for name, base in (("primary", primary), ("secondary", secondary), ("tertiary", tertiary), ("error", error), ("success", success)):
+        on = tone(base, 0.13, 0.9) if luminance(base) > 0.25 else white
+        container = mix(base, bg, 0.62 if dark else 0.76)
+        cap = name[0].upper() + name[1:]
+        out[name] = base
+        out[f"{name}Dim"] = mix(base, black, 0.1)
+        out[f"on{cap}"] = on
+        out[f"{name}Container"] = container
+        out[f"on{cap}Container"] = readable(tone(base, 0.9 if dark else 0.18), container, 4.5)
+        if name in ("primary", "secondary", "tertiary"):
+            out[f"{name}Fixed"] = tone(base, 0.9)
+            out[f"{name}FixedDim"] = tone(base, 0.8)
+            out[f"on{cap}Fixed"] = tone(base, 0.12)
+            out[f"on{cap}FixedVariant"] = tone(base, 0.3)
+        if name != "success":
+            out[f"{name}PaletteKeyColor"] = tone(base, 0.55)
+            out[f"{name}_paletteKeyColor"] = tone(base, 0.55)
+    out["neutral_paletteKeyColor"] = out["neutralPaletteKeyColor"] = mix(bg, text, 0.5)
+    out["neutral_variant_paletteKeyColor"] = out["neutralVariantPaletteKeyColor"] = mix(surface(0.3), text, 0.4)
+
+    # терминал и программы, читающие палитру catppuccin-подобных имён
+    yellow = readable(parse_hex("#f3d58a"), bg, 3.5)
+    blue = readable(parse_hex("#82b4ff"), bg, 3.5)
+    cyan = readable(parse_hex("#7fe3e0"), bg, 3.5)
+    terms = [surface(0.1), error, success, yellow, blue, tertiary, cyan, text]
+    for i, colour in enumerate(terms):
+        out[f"term{i}"] = colour
+        out[f"term{i + 8}"] = mix(colour, text, 0.45 if i == 0 else 0.25)
+    out.update({
+        "rosewater": mix(tertiary, text, 0.6), "flamingo": mix(tertiary, text, 0.35), "pink": tertiary,
+        "mauve": primary, "red": error, "maroon": mix(error, black, 0.1), "peach": mix(error, yellow, 0.5),
+        "yellow": yellow, "green": success, "teal": cyan, "sky": secondary, "sapphire": mix(secondary, blue, 0.5),
+        "blue": blue, "lavender": mix(primary, text, 0.35), "text": text, "subtext1": out["onSurfaceVariant"],
+        "subtext0": mix(text, bg, 0.3), "overlay2": mix(text, bg, 0.4), "overlay1": mix(text, bg, 0.48),
+        "overlay0": mix(text, bg, 0.58), "surface2": surface(0.24), "surface1": surface(0.16),
+        "surface0": surface(0.11), "base": bg, "mantle": out["surfaceDim"], "crust": out["surfaceContainerLowest"],
+    })
+    # имя и flavour — из встроенных схем caelestia-cli: на незнакомых он падает
+    # (при смене обоев). Цвета всё равно наши; после обоев их возвращает postHook в cli.json.
+    return {
+        "name": "catppuccin",
+        "flavour": "mocha" if dark else "latte",
+        "northlingSkin": skin_id,
+        "mode": "dark" if dark else "light",
+        "variant": "tonalspot",
+        "colours": {k: to_hex(v) for k, v in out.items()},
+    }
+
+
+# ── применение ──────────────────────────────────────────────────────────────
+def effective(settings, skins):
+    skin = skins.get(settings["skin"]) or skins.get("classic") or next(iter(skins.values()))
+    colours = dict(skin["colors"])
+    mode = skin.get("mode", "dark")
+    if skin["id"] == "minimal":
+        custom = settings.get("minimal") or {}
+        wanted = custom.get("mode", mode)
+        if wanted != mode:  # переворачиваем фон и текст, если их не задали вручную
+            colours["background"], colours["text"] = (
+                ("#f4f3f6", "#1f1e24") if wanted == "light" else ("#101114", "#ececf0")
+            )
+            mode = wanted
+        colours.update({k: v for k, v in custom.items() if k in COLOR_KEYS})
+    motion = settings.get("motion")
+    if motion not in MOTION:
+        motion = skin.get("motion", "bouncy")
+    return skin, colours, mode, MOTION.get(motion, MOTION["bouncy"])
+
+
+def update_shell_json(skin, motion):
+    shell = read_json(SHELL_JSON, {})
+    appearance = shell.setdefault("appearance", {})
+    appearance["deformScale"] = motion["deform"]
+    appearance.setdefault("rounding", {})["scale"] = skin.get("rounding", 1.15)
+    font = appearance.setdefault("font", {})
+    body, head = skin.get("font", "Nunito"), skin.get("headingFont", "Nunito")
+    for style, family in (("headline", head), ("title", body), ("body", body), ("label", body)):
+        font.setdefault(style, {})["family"] = family
+    font["clock"] = head
+    font["workspaces"] = body
+    # без этого оболочка всплывашкой отчитывается о каждой смене скина
+    shell.setdefault("utilities", {}).setdefault("toasts", {}).setdefault("configLoaded", False)
+    actions = DATA / "northling/actions.json"
+    if not actions.is_file():
+        actions = Path(__file__).resolve().parents[2] / "share/northling/actions.json"
+    launcher = shell.setdefault("launcher", {})
+    if "actions" not in launcher and actions.is_file():
+        launcher["actions"] = json.loads(actions.read_text(encoding="utf-8"))
+    write_json(SHELL_JSON, shell)
+
+
+def hypr_lua(colours, mode, motion):
+    p, s, t = (to_hex(parse_hex(colours[k])) for k in ("primary", "secondary", "tertiary"))
+    inactive = to_hex(mix(parse_hex(colours["background"]), parse_hex(colours["text"]), 0.18))
+    shadow = "33000000" if mode == "light" else "bb000000"
+    (open_k, open_d), (move_k, move_d) = motion["open"], motion["move"]
+    return f"""-- Создаётся командой `northling skin`. Правки здесь перезапишутся.
+hl.config({{
+    general = {{ col = {{
+        active_border   = {{ colors = {{"rgba({p}ee)", "rgba({s}ee)", "rgba({t}ee)", "rgba({p}ee)"}}, angle = 45 }},
+        inactive_border = "rgba({inactive}aa)",
+    }} }},
+    decoration = {{
+        shadow = {{ color = 0x{shadow} }},
+        wobble = {{ intensity = {motion['wobble']} }},
+    }},
+}})
+hl.curve("bouncy", {{ type = "spring", mass = 1, stiffness = {open_k}, damping = {open_d} }})
+hl.curve("smooth", {{ type = "spring", mass = 1, stiffness = {move_k}, damping = {move_d} }})
+"""
+
+
+def set_wallpaper(skin_id):
+    picture = WALL_DIR / f"northling-{skin_id}.png"
+    if not picture.is_file():
+        return
+    write_text(WALL_PATH, f"{picture}\n")
+    link = WALL_PATH.parent / "current"
+    if link.is_symlink() or not link.exists():
+        link.unlink(missing_ok=True)
+        link.symlink_to(picture)
+    active = NL_CONF / "wallpaper"  # эту ссылку проверяет `northling doctor`
+    if active.is_symlink() or not active.exists():
+        active.parent.mkdir(parents=True, exist_ok=True)
+        active.unlink(missing_ok=True)
+        active.symlink_to(picture)
+
+
+def apply(settings, skins, wallpaper):
+    skin, colours, mode, motion = effective(settings, skins)
+    write_json(SCHEME_JSON, build_scheme(skin["id"], mode, colours))
+    update_shell_json(skin, motion)
+    write_text(HYPR_SKIN, hypr_lua(colours, mode, motion))
+    # оболочка читает отсюда готовые цвета и сцену, чтобы не разбирать файлы скинов самой
+    settings["skin"] = skin["id"]
+    settings["active"] = {
+        "id": skin["id"], "title": skin["title"], "scene": skin.get("scene", "minimal"),
+        "mode": mode, "colors": colours,
+    }
+    settings["available"] = [
+        {"id": s["id"], "title": s["title"], "tagline": s.get("tagline", ""), "icon": s.get("icon", "palette")}
+        for s in skins.values()
+    ]
+    write_json(SETTINGS, settings)
+    if wallpaper:
+        set_wallpaper(skin["id"])
+    if os.environ.get("HYPRLAND_INSTANCE_SIGNATURE") and shutil.which("hyprctl"):
+        subprocess.run(["hyprctl", "reload"], check=False, stdout=subprocess.DEVNULL)
+
+
+def on_off(value):
+    if value not in ("on", "off"):
+        die("нужно on или off")
+    return value == "on"
+
+
+def main(argv):
+    skins = load_skins()
+    if not skins:
+        die("не найдены файлы скинов — запусти northling update")
+    settings = load_settings()
+    cmd, args = (argv[0], argv[1:]) if argv else ("list", [])
+
+    if cmd in ("list", "-h", "--help", "help"):
+        if cmd != "list":
+            print(__doc__)
+        for sid, skin in skins.items():
+            mark = "●" if sid == settings["skin"] else "○"
+            print(f"  {mark} {sid:<9} {skin['title']} — {skin.get('tagline', '')}")
+        return
+    wallpaper = False
+    if cmd == "apply":
+        wallpaper = "--wallpaper" in args
+    elif cmd == "next":
+        ids = list(skins)
+        settings["skin"] = ids[(ids.index(settings["skin"]) + 1) % len(ids)] if settings["skin"] in ids else ids[0]
+        wallpaper = True
+    elif cmd == "color" and args == ["reset"]:
+        settings["minimal"] = {}
+    elif cmd == "color" and len(args) == 2:
+        if args[0] not in COLOR_KEYS:
+            die("что красить: " + " ".join(COLOR_KEYS))
+        settings["minimal"] = {**(settings.get("minimal") or {}), args[0]: "#" + to_hex(parse_hex(args[1]))}
+        settings["skin"] = "minimal"
+    elif cmd == "mode" and args and args[0] in ("dark", "light"):
+        settings["minimal"] = {**(settings.get("minimal") or {}), "mode": args[0]}
+        settings["skin"] = "minimal"
+    elif cmd == "motion" and args and args[0] in (*MOTION, "auto"):
+        settings["motion"] = args[0]
+    elif cmd in ("live", "phrases") and args:
+        settings[cmd] = on_off(args[0])
+        wallpaper = cmd == "live" and settings["live"]
+    elif cmd == "dock" and args:
+        settings["dock"]["enabled"] = on_off(args[0])
+    elif cmd in skins and not args:
+        settings["skin"] = cmd
+        wallpaper = True
+    else:
+        die("не понял команду. Справка: northling skin help")
+    apply(settings, skins, wallpaper)
+    if cmd != "apply":
+        print(f"✓ скин: {settings['active']['title']}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

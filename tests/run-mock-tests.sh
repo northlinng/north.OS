@@ -25,13 +25,16 @@ PY
 }
 
 echo "== 0. Синтаксис всех скриптов"
-for f in "$R"/install.sh "$R"/update.sh "$R"/uninstall.sh "$R"/installer/*.sh "$R"/scripts/bin/* "$R"/packages/northling-shell/PKGBUILD "$R"/tests/*.sh; do
+for f in "$R"/install.sh "$R"/update.sh "$R"/uninstall.sh "$R"/installer/*.sh $(grep -l "^#!.*bash" "$R"/scripts/bin/*) "$R"/packages/northling-shell/PKGBUILD "$R"/tests/*.sh; do
   t "bash -n $(basename "$f")" "bash -n '$f'"
 done
 if command -v shellcheck >/dev/null; then t "shellcheck (ошибки)" "shellcheck -S error -x '$R'/install.sh '$R'/update.sh '$R'/uninstall.sh '$R'/installer/*.sh"; fi
+for f in "$R"/scripts/bin/northling-skin "$R"/scripts/bin/northling-pkg; do
+  t "python компилируется: $(basename "$f")" "python3 -I -c 'import sys;compile(open(sys.argv[1]).read(),sys.argv[1],\"exec\")' '$f'"
+done
 t "SDDM metadata.desktop содержит MainScript" "grep -q '^MainScript=Main.qml' '$R/themes/sddm/northling-midnight/metadata.desktop'"
 t ".vsix собран и содержит тему" "python3 -c \"import zipfile,glob;z=zipfile.ZipFile(glob.glob('$R/themes/vscode/dist/*.vsix')[0]);assert 'extension/package.json' in z.namelist()\""
-for f in "$R"/dotfiles/caelestia/shell.json "$R"/dotfiles/caelestia/scheme.json "$R"/dotfiles/vscode/settings.json "$R"/themes/vscode/northling-midnight/package.json "$R"/themes/vscode/northling-midnight/themes/*.json; do
+for f in "$R"/dotfiles/caelestia/shell.json "$R"/dotfiles/caelestia/cli.json "$R"/skins/*.json "$R"/share/northling/actions.json "$R"/dotfiles/vscode/settings.json "$R"/themes/vscode/northling-midnight/package.json "$R"/themes/vscode/northling-midnight/themes/*.json; do
   t "JSON $(basename "$f")" "python3 -c \"import json,sys;json.load(open(sys.argv[1]))\" '$f'"
 done
 
@@ -74,7 +77,11 @@ t "обои скопированы (3 стандартных + 2 фурри)" "[
 t "симлинк активных обоев рабочий" "[ -L '$HOME/.config/northling/wallpaper' ] && [ -e '$HOME/.config/northling/wallpaper' ]"
 t "манифест записан" "[ \$(wc -l < '$HOME/.local/share/northling/manifest.tsv') -gt 20 ]"
 t "Oh My Zsh/p10k «склонированы»" "[ -d '$HOME/.oh-my-zsh/custom/themes/powerlevel10k' ]"
-t "install.sh НЕ трогал обои в манифесте" "! grep -q Wallpapers '$HOME/.local/share/northling/manifest.tsv'"
+t "твои и прежние обои не в манифесте" "! grep -q 'Wallpapers/Northling' '$HOME/.local/share/northling/manifest.tsv'"
+t "выбран скин «Классика»" "grep -q '\"skin\": \"classic\"' '$HOME/.config/northling/northling.json'"
+t "палитра, пружины и действия лаунчера записаны" "grep -q '\"northlingSkin\": \"classic\"' '$HOME/.local/state/caelestia/scheme.json' && [ -s '$HOME/.config/northling/hypr-skin.lua' ] && grep -q 'autocomplete' '$HOME/.config/caelestia/shell.json'"
+t "активные обои — кадр скина (живая сцена включится)" "grep -q '/northling-classic.png\$' '$HOME/.local/state/caelestia/wallpaper/path.txt'"
+t "скины и шрифты установлены" "[ \$(ls '$HOME/.local/share/northling/skins' | wc -l) -eq 5 ] && [ -s '$HOME/.local/share/fonts/northling/Caveat.ttf' ]"
 
 echo "== 3. Повторный запуск (идемпотентность)"
 nb_before="$(find "$HOME/.local/share/northling/backups" -type f | wc -l)"; snap_before="$(snap | grep -v '/logs\|\.log$')"
@@ -84,6 +91,21 @@ t "повторная установка: код 0" "[ $rc -eq 0 ]"
 t "повтор: новых бэкапов не появилось" "[ \$(find '$HOME/.local/share/northling/backups' -type f | wc -l) -eq $nb_before ]"
 t "повтор: файлы без изменений" "grep -q 'создано 0, обновлено 0' '$T/i2.log'"
 t "повтор: пакеты не переустанавливаются" "[ \$(wc -l < '$FAKE/installed') -eq \$(wc -l < '$FAKE/installed.keep') ]"
+
+echo "== 3b. Скины"
+for s in space sea minimal art classic; do
+  "$HOME/.local/bin/northling" skin $s >"$T/sk.log" 2>&1
+  t "скин $s включается" "grep -q '\"northlingSkin\": \"$s\"' '$HOME/.local/state/caelestia/scheme.json'"
+done
+"$HOME/.local/bin/northling" skin color primary '#ff8800' >/dev/null 2>&1
+t "свой цвет Минимализма применяется" "grep -q 'rgba(ff8800ee)' '$HOME/.config/northling/hypr-skin.lua'"
+t "кривой цвет отвергается" "! '$HOME/.local/bin/northling' skin color primary red >/dev/null 2>&1"
+t "неизвестная команда отвергается" "! '$HOME/.local/bin/northling' skin banana >/dev/null 2>&1"
+"$HOME/.local/bin/northling" skin sea >/dev/null 2>&1
+bash "$R/install.sh" --yes --reinstall >"$T/sk2.log" 2>&1
+t "переустановка не сбрасывает выбранный скин" "grep -q '\"skin\": \"sea\"' '$HOME/.config/northling/northling.json'"
+t "палитры читаемы (контраст текста >= 7, акцентов >= 3.5)" "python3 -I '$R/tests/check-skins.py' '$R'"
+t "разбор выдачи pacman и AUR" "python3 -I '$R/tests/check-pkg.py' '$R'"
 
 echo "== 4. Мои правки: seed не трогаем, own — заменяем с бэкапом"
 echo "# my own alias line" >> "$HOME/.zshrc"

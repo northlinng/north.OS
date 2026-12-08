@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # northling — единая команда управления Northling Arch.
 #   northling update      обновить дизайн и конфиги (быстро; --full — ещё система, из TTY)
-#   northling shell       оболочка: restart | rebuild | log | midnight
+#   northling skin        скины: classic | space | sea | minimal | art | next (help)
+#   northling pkg         найти и поставить программу: search <слово> | install <имя>
+#   northling shell       оболочка: restart | rebuild | log
 #   northling boot        без чёрных экранов при загрузке: early-kms | sddm-wayland
 #   northling sound       системные звуки: on | off | test
 #   northling snapshot    снимки системы (Timeshift)
@@ -29,6 +31,8 @@ case "$cmd" in
   doctor|check)      exec bash "$repo/installer/verify.sh" "$@" ;;
   wallpaper|wall)    [ $# -eq 0 ] && set -- --menu; exec "$here/northling-wallpaper" "$@" ;;
   shell)             exec "$here/northling-shell" "$@" ;;
+  skin)              exec "$here/northling-skin" "$@" ;;
+  pkg)               exec "$here/northling-pkg" "$@" ;;
   boot)              exec "$here/northling-boot" "$@" ;;
   sound)             exec "$here/northling-sound" "$@" ;;
   snapshot|snap)     exec "$here/northling-snapshot" "$@" ;;
@@ -37,5 +41,5 @@ case "$cmd" in
   diag)              exec bash "$here/northling-diag" "$@" ;;
   version|-v)        echo "Northling Arch $(cat "$repo/VERSION")" ;;
   path)              echo "$repo" ;;
-  *)                 sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *)                 sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

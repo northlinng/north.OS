@@ -110,7 +110,7 @@ sec_packages() {
   echo "-- Hyprland и экосистема"
   pkgs hyprland hyprpolkitagent xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprutils hyprlang
   echo "-- Панель, уведомления, лаунчер"
-  pkgs northling-shell caelestia-cli quickshell-git libnotify fuzzel
+  pkgs northling-shell caelestia-cli quickshell-git libnotify python
   echo "-- Приложения"
   pkgs firefox dolphin kitty code visual-studio-code-bin vlc mpv ark
   echo "-- Системное"

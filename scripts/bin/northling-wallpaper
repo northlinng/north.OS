@@ -5,7 +5,7 @@
 #   northling-wallpaper --loop [МИН]  менять обои каждые МИН минут (по умолчанию 30), крутится в фоне
 #   northling-wallpaper --stop        остановить смену по таймеру
 #   northling-wallpaper /путь/к.png  конкретный файл
-# Цвета из обоев вместо Midnight:  touch ~/.config/northling/dynamic-colors
+# Цвета из обоев вместо цветов скина:  Super+R → >scheme → dynamic
 # Твои обои: просто положи картинку в ~/Pictures/Wallpapers/ — она появится в списке.
 set -u
 conf="${XDG_CONFIG_HOME:-$HOME/.config}/northling"
@@ -46,9 +46,4 @@ ln -sfn "$(readlink -f "$file")" "$link"
 command -v caelestia >/dev/null 2>&1 || { notify "Оболочка не установлена: northling shell rebuild"; exit 1; }
 caelestia wallpaper -f "$(readlink -f "$file")" >/dev/null 2>&1 || { notify "Не вышло поставить обои (оболочка запущена?)"; exit 1; }
 
-# Смена обоев перекрашивает оболочку под картинку. Возвращаем Midnight, если не выбрано «dynamic»
-if [ ! -e "$conf/dynamic-colors" ]; then
-  sleep 0.6
-  "$(dirname "$(readlink -f "$0")")/northling-shell" midnight >/dev/null 2>&1
-fi
 notify "Обои: ${file##*/}"

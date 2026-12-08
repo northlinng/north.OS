@@ -1,0 +1,7 @@
+{
+  "id": "sea", "order": 3,
+  "title": "Море", "tagline": "волны, закаты и круги на воде", "icon": "sailing",
+  "scene": "sea", "mode": "dark", "motion": "soft",
+  "font": "Comfortaa", "headingFont": "Comfortaa", "rounding": 1.3,
+  "colors": { "background": "#06202e", "text": "#e3f6f8", "primary": "#6fd8d2", "secondary": "#8fc6ff", "tertiary": "#ffbe94" }
+}

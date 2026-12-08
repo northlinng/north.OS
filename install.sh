@@ -143,7 +143,7 @@ fi
 
 # ── 7. Тема ─────────────────────────────────────────────────────────────────
 if stage_on theme; then
-  step 8 "Установка темы Northling Midnight"
+  step 8 "Оформление программ"
   theme_apply
   ok "Тема применена (палитра: ~/.config/northling/colors.env)"
 fi
@@ -188,13 +188,14 @@ else
   say ""
   say "${C_B}Горячие клавиши${C_RESET}"
   say "  Super+Q терминал · Super+E файлы · Super+R лаунчер · Super+C закрыть окно"
-  say "  Super+A дашборд · Super+N уведомления · Super+L блокировка · Super+V история буфера · Super+1…0 рабочие столы · Print скриншот"
+  say "  Super+T следующий скин · Super+A дашборд · Super+N уведомления · Super+L блокировка · Super+V история буфера · Super+1…0 рабочие столы · Print скриншот"
   say "  Alt+Shift раскладка RU/EN · Super+M выход из сессии"
   say ""
   say "${C_B}Если что-то пошло не так${C_RESET}"
-  say "  • Проверка:            northling doctor    (или Super+R → «Northling: проверка»)"
+  say "  • Проверка:            northling doctor    (или Super+R → >Проверка)"
   say "  • Обновление дизайна:  northling update    (быстро и безопасно; пакеты и система — northling update --full из TTY)"
-  say "  • Сменить обои:        northling wallpaper (или Super+R → «Northling: обои»)"
+  say "  • Сменить скин:        northling skin      (или Super+T, или Super+R → >skin)"
+  say "  • Сменить обои:        northling wallpaper (или Super+R → >Обои)"
   say "  • Откат всего:         bash $(tilde "$NL_ROOT")/uninstall.sh   (вернёт твои прежние файлы из бэкапа)"
   say "  • Бэкапы лежат тут:    ~/.local/share/northling/backups/"
   say "  • Журнал установки:    $(tilde "$NL_LOG")"

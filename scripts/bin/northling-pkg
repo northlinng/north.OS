@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""northling pkg — поиск и установка программ из репозиториев Arch и AUR.
+
+  northling pkg search <слово> [--json]
+  northling pkg install <имя>
+
+Установка всегда идёт в видимом терминале с вопросами pacman/paru:
+пакеты из AUR собирают посторонние люди, PKGBUILD стоит посмотреть.
+"""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import urllib.parse
+import urllib.request
+
+AUR = "https://aur.archlinux.org/rpc/v5/search/"
+NAME = re.compile(r"^[A-Za-z0-9@_+][A-Za-z0-9@._+-]*$")
+LIMIT = 30
+
+
+def parse_pacman(output):
+    found = []
+    for line in output.splitlines():
+        head = re.match(r"^([^\s/]+)/(\S+) (\S+)(.*)$", line)
+        if head:
+            repo, name, version, rest = head.groups()
+            found.append({"name": name, "repo": repo, "version": version, "desc": "",
+                          "installed": "[installed" in rest or "[установлен" in rest})
+        elif found and line.startswith("    "):
+            found[-1]["desc"] = line.strip()
+    return found
+
+
+def search_repo(words):
+    if not shutil.which("pacman"):
+        return []
+    run = subprocess.run(["pacman", "-Ss", "--", *[re.escape(w) for w in words]],
+                         capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"}, check=False)
+    return parse_pacman(run.stdout)
+
+
+def installed_names():
+    if not shutil.which("pacman"):
+        return set()
+    run = subprocess.run(["pacman", "-Qq"], capture_output=True, text=True, check=False)
+    return set(run.stdout.split())
+
+
+def parse_aur(data, words, installed):
+    found = []
+    for item in sorted(data.get("results", []), key=lambda i: -(i.get("Popularity") or 0)):
+        name = item.get("Name", "")
+        text = f"{name} {item.get('Description') or ''}".lower()
+        if all(w.lower() in text for w in words):
+            found.append({"name": name, "repo": "aur", "version": item.get("Version", ""),
+                          "desc": item.get("Description") or "", "installed": name in installed,
+                          "outdated": bool(item.get("OutOfDate"))})
+    return found
+
+
+def search_aur(words):
+    # AUR ищет по одному слову; остальные отсеиваем сами
+    longest = max(words, key=len)
+    if len(longest) < 2:
+        return [], ""
+    try:
+        with urllib.request.urlopen(AUR + urllib.parse.quote(longest), timeout=6) as reply:
+            data = json.load(reply)
+    except (OSError, ValueError) as exc:
+        return [], f"AUR не отвечает: {exc}"
+    if data.get("type") == "error":
+        return [], f"AUR: {data.get('error', 'ошибка')}"
+    return parse_aur(data, words, installed_names()), ""
+
+
+def rank(items, query):
+    """Точное имя, потом начало имени; при равенстве репозитории раньше AUR."""
+    def key(item):
+        name = item["name"].lower()
+        match = 0 if name == query else 1 if name.startswith(query) else 2 if query in name else 3
+        return (match, item["repo"] == "aur")
+    return sorted(items, key=key)
+
+
+def search(words, as_json):
+    repo = search_repo(words)
+    aur, problem = search_aur(words)
+    items = rank(repo + aur, "-".join(words).lower())[:LIMIT]
+    if as_json:
+        print(json.dumps({"results": items, "error": problem}, ensure_ascii=False))
+        return
+    for item in items:
+        mark = " [стоит]" if item["installed"] else ""
+        print(f"{item['repo']}/{item['name']} {item['version']}{mark}\n    {item['desc']}")
+    if problem:
+        print(problem, file=sys.stderr)
+
+
+def install(name):
+    if not NAME.match(name):
+        sys.exit(f"northling pkg: странное имя пакета: {name}")
+    helper = shutil.which("paru") or shutil.which("yay")
+    command = [helper, "-S", "--", name] if helper else ["sudo", "pacman", "-S", "--", name]
+    sys.exit(subprocess.call(command))
+
+
+def main(argv):
+    as_json = "--json" in argv
+    argv = [a for a in argv if a != "--json"]
+    if len(argv) >= 2 and argv[0] == "search":
+        words = [w for a in argv[1:] for w in a.split()]
+        if words:
+            return search(words, as_json)
+    if len(argv) == 2 and argv[0] == "install":
+        return install(argv[1])
+    print(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

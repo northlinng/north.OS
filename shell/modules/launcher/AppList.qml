@@ -9,6 +9,7 @@ import qs.components.controls
 import qs.services
 import qs.modules.launcher.items
 import qs.modules.launcher.services
+import qs.modules.northling.launcher
 
 StyledListView {
     id: root
@@ -29,7 +30,7 @@ StyledListView {
     function stateForText(text: string): string {
         const prefix = GlobalConfig.launcher.actionPrefix;
         if (text.startsWith(prefix)) {
-            for (const action of ["calc", "scheme", "variant"])
+            for (const action of ["calc", "scheme", "variant", ...NorthLauncher.modes])
                 if (text.startsWith(`${prefix}${action} `))
                     return action;
 
@@ -49,10 +50,17 @@ StyledListView {
             return Schemes.query(text);
         case "variant":
             return M3Variants.query(text);
+        case "skin":
+        case "pkg":
+        case "clip":
+            return NorthLauncher.results(stateForText(text));
         default:
             return Apps.search(text);
         }
     }
+
+    // Northling: поиск пакетов и буфер обмена подгружаются по мере набора
+    onDisplayTextChanged: NorthLauncher.update(displayText)
 
     model: ScriptModel {
         values: root.resultsForText(root.displayText)
@@ -125,6 +133,27 @@ StyledListView {
 
             PropertyChanges {
                 root.delegate: variantItem
+            }
+        },
+        State {
+            name: "skin"
+
+            PropertyChanges {
+                root.delegate: entryItem
+            }
+        },
+        State {
+            name: "pkg"
+
+            PropertyChanges {
+                root.delegate: entryItem
+            }
+        },
+        State {
+            name: "clip"
+
+            PropertyChanges {
+                root.delegate: entryItem
             }
         }
     ]
@@ -275,6 +304,14 @@ StyledListView {
         id: schemeItem
 
         SchemeItem {
+            list: root
+        }
+    }
+
+    Component {
+        id: entryItem
+
+        EntryItem {
             list: root
         }
     }

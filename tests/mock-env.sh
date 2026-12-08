@@ -57,7 +57,7 @@ P
 #!/usr/bin/env bash
 exit 0
 P
-  for c in chsh fc-cache gsettings kbuildsycoca6 update-desktop-database hyprland caelestia qs fuzzel kitty dolphin \
+  for c in chsh fc-cache gsettings kbuildsycoca6 update-desktop-database hyprland caelestia qs kitty dolphin \
            firefox vlc mpv ark swaybg grim slurp wl-copy wl-paste cliphist playerctl wpctl nmcli rofi zsh fastfetch fzf zoxide eza bat rg btop gh node npm notify-send; do
     printf '#!/bin/sh\nexit 0\n' > "$T/bin/$c"
   done

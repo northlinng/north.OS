@@ -1,0 +1,19 @@
+[
+  {"name": "Скин", "icon": "palette", "description": "Классика, Космос, Море, Минимализм, Арт", "command": ["autocomplete", "skin"]},
+  {"name": "Пакеты", "icon": "deployed_code", "description": "Найти и поставить программу из Arch и AUR", "command": ["autocomplete", "pkg"]},
+  {"name": "Буфер обмена", "icon": "content_paste", "description": "История скопированного", "command": ["autocomplete", "clip"]},
+  {"name": "Калькулятор", "icon": "calculate", "description": "Посчитать прямо здесь", "command": ["autocomplete", "calc"]},
+  {"name": "Обои", "icon": "image", "description": "Свои обои (живой фон при этом выключается)", "command": ["autocomplete", "wallpaper"]},
+  {"name": "Скриншот", "icon": "screenshot_region", "description": "Выделить область: в буфер и в файл", "command": ["sh", "-c", "sleep 0.4; exec \"$HOME/.local/bin/northling-screenshot\" area"]},
+  {"name": "Игровой режим", "icon": "sports_esports", "description": "Выключить украшения ради FPS (Super+G)", "command": ["sh", "-c", "exec \"$HOME/.local/bin/northling-gamemode\" toggle"]},
+  {"name": "Звуки", "icon": "volume_up", "description": "Включить или выключить системные звуки", "command": ["sh", "-c", "exec \"$HOME/.local/bin/northling-sound\" toggle"]},
+  {"name": "Снимок системы", "icon": "backup", "description": "Точка отката Timeshift", "command": ["sh", "-c", "exec kitty \"$HOME/.local/bin/northling-run\" snapshot create"]},
+  {"name": "Обновить Northling", "icon": "system_update_alt", "description": "Быстрое обновление дизайна и конфигов", "command": ["sh", "-c", "exec kitty \"$HOME/.local/bin/northling-run\" update"]},
+  {"name": "Проверка", "icon": "health_and_safety", "description": "northling doctor: всё ли работает", "command": ["sh", "-c", "exec kitty \"$HOME/.local/bin/northling-run\" doctor"]},
+  {"name": "Настройки", "icon": "settings", "description": "Настройки оболочки", "command": ["caelestia", "shell", "nexus", "open"]},
+  {"name": "Заблокировать", "icon": "lock", "description": "Экран блокировки", "command": ["loginctl", "lock-session"]},
+  {"name": "Сон", "icon": "bedtime", "description": "Усыпить компьютер", "command": ["suspendThenHibernate"]},
+  {"name": "Выйти", "icon": "exit_to_app", "description": "Завершить сеанс", "command": ["logout"], "dangerous": true},
+  {"name": "Перезагрузка", "icon": "cached", "description": "Перезагрузить компьютер", "command": ["reboot"], "dangerous": true},
+  {"name": "Выключение", "icon": "power_settings_new", "description": "Выключить компьютер", "command": ["poweroff"], "dangerous": true}
+]

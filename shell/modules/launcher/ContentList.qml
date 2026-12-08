@@ -7,6 +7,8 @@ import qs.components
 import qs.components.controls
 import qs.services
 import qs.utils
+import qs.modules.northling
+import qs.modules.northling.launcher
 
 Item {
     id: root
@@ -22,6 +24,19 @@ Item {
     readonly property bool showWallpapers: search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}wallpaper `)
     readonly property var currentList: showWallpapers ? wallpaperList.item : appList.item // Can be either ListView or PathView, so can't type properly
     property string animState: showWallpapers ? "wallpapers" : "apps"
+
+    // Northling: что писать, когда список пуст
+    function emptyTitle(): string {
+        if (search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}pkg `)) {
+            if (NorthLauncher.pkgQuery.length < 2)
+                return Phrases.say("Напиши, что поставить", "Что ставим? :3");
+            if (NorthLauncher.searching)
+                return Phrases.say("Ищу…", "Ищу… nya~");
+            if (NorthLauncher.pkgError)
+                return NorthLauncher.pkgError;
+        }
+        return Phrases.say("Ничего не нашлось", "Ничего не нашлось >w<");
+    }
 
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom
@@ -134,13 +149,13 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
 
             StyledText {
-                text: root.state === "wallpapers" ? Tr.tr("No wallpapers found") : Tr.tr("No results")
+                text: root.state === "wallpapers" ? Tr.tr("No wallpapers found") : root.emptyTitle()
                 color: Colours.palette.m3onSurfaceVariant
                 font: Tokens.font.body.builders.large.weight(Font.Medium).build()
             }
 
             StyledText {
-                text: root.state === "wallpapers" && Wallpapers.list.length === 0 ? Tr.tr("Try putting some wallpapers in %1").arg(Paths.shortenHome(Paths.wallsdir)) : Tr.tr("Try searching for something else")
+                text: root.state === "wallpapers" && Wallpapers.list.length === 0 ? Tr.tr("Try putting some wallpapers in %1").arg(Paths.shortenHome(Paths.wallsdir)) : "Попробуй другое слово"
                 color: Colours.palette.m3onSurfaceVariant
                 font: Tokens.font.body.medium
             }

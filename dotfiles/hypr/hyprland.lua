@@ -137,14 +137,16 @@ hl.animation({ leaf = "layersOut",   enabled = true, speed = 3,  bezier = "out",
 hl.animation({ leaf = "fadeLayers",  enabled = true, speed = 4,  bezier = "fadein" })
 
 -- Панели оболочки анимирует она сама (желе внутри Quickshell), Hyprland только проявляет
-hl.layer_rule({ match = { namespace = "caelestia-(border-exclusion|area-picker)" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "caelestia-(border-exclusion|area-picker|dock)" }, no_anim = true })
 hl.layer_rule({ match = { namespace = "caelestia-(drawers|background)" }, animation = "fade" })
+hl.layer_rule({ match = { namespace = "caelestia-dock" }, blur = true, ignore_alpha = 0.5 })
 
 -- ── F. Горячие клавиши ───────────────────────────────────────────────────────
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))                  -- терминал
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))               -- файлы
 hl.bind(mainMod .. " + C", hl.dsp.window.close())                      -- закрыть окно
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("pkill fuzzel || caelestia clipboard"))     -- буфер обмена
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("caelestia shell northling open clip"))   -- буфер обмена
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(HOME .. "/.local/bin/northling-skin next")) -- следующий скин
 
 hl.bind(mainMod .. " + R", hl.dsp.global("caelestia:launcher"))       -- лаунчер (> действия)
 hl.bind(mainMod .. " + A", hl.dsp.global("caelestia:dashboard"))      -- дашборд: погода, плеер, нагрузка
@@ -236,3 +238,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type text  --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
 end)
+
+-- ── I. Скин ──────────────────────────────────────────────────────────────────
+-- Цвета рамок и характер пружин выбранного скина (файл пишет `northling skin`).
+pcall(dofile, HOME .. "/.config/northling/hypr-skin.lua")

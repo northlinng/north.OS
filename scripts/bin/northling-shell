@@ -3,10 +3,8 @@
 #   northling shell restart     перезапустить
 #   northling shell rebuild     пересобрать (после обновления Qt или правок в shell/)
 #   northling shell log         показать журнал
-#   northling shell midnight    вернуть фирменную палитру
 set -u
 conf="${XDG_CONFIG_HOME:-$HOME/.config}/northling"
-state="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia"
 repo="$(cat "$conf/repo-path" 2>/dev/null)"
 
 case "${1:-}" in
@@ -25,9 +23,6 @@ case "${1:-}" in
     echo "Готово. Применить:  northling shell restart" ;;
   log)
     exec caelestia shell -l ;;
-  midnight)
-    mkdir -p "$state"
-    cp "$repo/dotfiles/caelestia/scheme.json" "$state/scheme.json" && echo "Палитра Northling Midnight возвращена." ;;
   *)
-    sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//' ;;
+    sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

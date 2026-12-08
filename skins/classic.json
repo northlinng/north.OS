@@ -1,0 +1,7 @@
+{
+  "id": "classic", "order": 1,
+  "title": "Классика", "tagline": "пузырики, сердечки и nya~", "icon": "favorite",
+  "scene": "classic", "mode": "dark", "motion": "jelly",
+  "font": "Nunito", "headingFont": "Nunito", "rounding": 1.25,
+  "colors": { "background": "#150f2e", "text": "#f1eafc", "primary": "#c4a7ff", "secondary": "#8cc8ff", "tertiary": "#ff9ed2" }
+}

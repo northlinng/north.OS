@@ -1,0 +1,7 @@
+{
+  "id": "art", "order": 5,
+  "title": "Арт", "tagline": "бумага: рисуй прямо на столе", "icon": "brush",
+  "scene": "art", "mode": "light", "motion": "bouncy",
+  "font": "Nunito", "headingFont": "Caveat", "rounding": 1.2,
+  "colors": { "background": "#f6efe1", "text": "#2f2a3a", "primary": "#6a4fc4", "secondary": "#2f7d8c", "tertiary": "#c2486f" }
+}

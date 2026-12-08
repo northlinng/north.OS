@@ -21,6 +21,8 @@ network-manager-applet
 libnotify
 # Панель, меню, уведомления, обои и блокировка: пакет northling-shell (packages/northling-shell)
 
+python                    # northling skin и northling pkg
+
 # --- Буфер обмена, скриншоты, медиа-клавиши ---
 cliphist
 wl-clipboard
@@ -28,10 +30,9 @@ grim
 slurp
 playerctl
 jq
-fuzzel                    # окно истории буфера (caelestia clipboard), временно
 
 # --- Шрифты ---
-ttf-nunito                # мягкий шрифт интерфейса
+ttf-nunito                # мягкий шрифт интерфейса (остальные шрифты скинов лежат в assets/fonts)
 ttf-jetbrains-mono-nerd   # только терминал
 noto-fonts
 noto-fonts-emoji
