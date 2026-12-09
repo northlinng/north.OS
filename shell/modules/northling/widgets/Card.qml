@@ -86,7 +86,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: mask.radius
-        color: Qt.alpha(Colours.palette.m3surface, Colours.light ? 0.58 : 0.5)
+        color: Qt.alpha(Colours.palette.m3surface, Colours.light ? 0.66 : 0.6)
         border.width: 1
         border.color: Qt.alpha(Colours.light ? "black" : "white", 0.13)
     }
@@ -122,7 +122,7 @@ Item {
             StyledText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.title
-                color: Colours.palette.m3onSurfaceVariant
+                color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
                 font: Tokens.font.label.builders.large.weight(Font.Bold).build()
             }
         }
@@ -154,7 +154,7 @@ Item {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             text: "close"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
             opacity: hover.hovered ? 1 : 0
 
             Behavior on opacity {

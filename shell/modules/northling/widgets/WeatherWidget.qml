@@ -65,7 +65,7 @@ Column {
             Label {
                 width: (root.parent?.width ?? 0) - 90
                 text: Weather.cc ? [Weather.city, root.describe(Number(Weather.cc.weatherCode))].filter(s => s).join(" · ") : "погода пока не загрузилась"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
             }
         }
     }
@@ -73,7 +73,7 @@ Column {
         visible: !!Weather.cc
         text: `ощущается ${Weather.feelsLike} · влажность ${Weather.humidity}% · ветер ${Math.round(Weather.windSpeed)} км/ч`
         size: 12
-        color: Colours.palette.m3onSurfaceVariant
+        color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
     }
     Row {
         visible: root.hours.length > 0
@@ -92,7 +92,7 @@ Column {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: `${slot.modelData.hour}:00`
                     size: 11
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
                 }
                 MaterialIcon {
                     anchors.horizontalCenter: parent.horizontalCenter

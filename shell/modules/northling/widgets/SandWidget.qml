@@ -124,7 +124,7 @@ Column {
             anchors.centerIn: parent
             visible: !root.busy && !root.grid.some(v => v)
             text: "зажми и сыпь"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
         }
     }
 

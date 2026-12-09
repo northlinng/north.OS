@@ -1,5 +1,9 @@
 # Northling Arch Changelog
 
+## 0.9.0-rc.2
+
+- Readability fixes after a design/accessibility review of the screenshot: small card text is brighter and at least 12 px, denser card backing, brighter inactive workspace numbers, empty-reminders hint no longer clipped.
+
 ## 0.9.0-rc.1: first release candidate for live testing
 
 Everything on the roadmap that can be written without a live machine is done: panel, desktop cards, 5 skins, workspace overview, cheat sheet, wallpaper picker, player, settings, terminal. Lock screen, session menu and volume/brightness indicators come from Caelestia and follow the skin.

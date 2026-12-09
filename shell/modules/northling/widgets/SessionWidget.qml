@@ -20,7 +20,7 @@ Column {
     Label {
         text: Usage.top.length ? "за компом. Больше всего вот тут:" : "за компом. Открой что-нибудь, начну считать"
         size: 12
-        color: Colours.palette.m3onSurfaceVariant
+        color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
     }
 
     Repeater {
@@ -57,7 +57,7 @@ Column {
                 anchors.right: parent.right
                 text: Usage.span(row.modelData.seconds)
                 size: 12
-                color: Colours.palette.m3onSurfaceVariant
+                color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
             }
             Bar {
                 anchors.left: icon.right

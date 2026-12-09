@@ -48,7 +48,7 @@ Column {
         Label {
             text: meter.name
             size: 12
-            color: Colours.palette.m3onSurfaceVariant
+            color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
         }
         Label {
             text: `${Math.round(meter.value * 100)}%`
@@ -65,7 +65,7 @@ Column {
             width: meter.width
             text: meter.note
             size: 11
-            color: Colours.palette.m3onSurfaceVariant
+            color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
         }
     }
 

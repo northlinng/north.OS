@@ -14,8 +14,10 @@ Column {
     spacing: 6
 
     ListView {
+        id: list
+
         width: root.wide
-        height: root.room > 0 ? Math.max(40, root.room - 42) : Math.min(contentHeight, 86)
+        height: root.room > 0 ? Math.max(40, root.room - 54) : Math.min(contentHeight, 86)
         clip: true
         spacing: 4
         model: Store.notes
@@ -27,15 +29,16 @@ Column {
 
             MaterialIcon {
                 anchors.horizontalCenter: parent.horizontalCenter
+                visible: list.height > 90
                 text: "edit_note"
-                color: Colours.palette.m3outline
+                color: Qt.alpha(Colours.palette.m3onSurface, 0.62)
                 fontStyle: Tokens.font.icon.builders.large.scale(1.6).build()
             }
             Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: "пока пусто, напиши ниже"
                 size: 13
-                color: Colours.palette.m3onSurfaceVariant
+                color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
             }
         }
 
@@ -90,7 +93,7 @@ Column {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 text: "delete"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
 
                 MouseArea {
                     anchors.fill: parent
@@ -128,7 +131,7 @@ Column {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !input.text
                 text: "15м чай · 18:30 созвон"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
             }
         }
     }

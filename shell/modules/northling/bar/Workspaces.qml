@@ -113,7 +113,7 @@ Group {
                     font.family: Tokens.font.body.medium.family
                     font.pixelSize: 14
                     font.weight: item.current ? Font.Black : Font.Bold
-                    color: item.current ? Colours.palette.m3onPrimary : item.used ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3outline
+                    color: item.current ? Colours.palette.m3onPrimary : item.used ? Colours.palette.m3onSecondaryContainer : Qt.alpha(Colours.palette.m3onSurface, 0.62)
                 }
             }
         }

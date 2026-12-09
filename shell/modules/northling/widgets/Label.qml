@@ -9,7 +9,7 @@ Text {
 
     color: Colours.palette.m3onSurface
     font.family: Tokens.font.body.medium.family
-    font.pixelSize: size
+    font.pixelSize: Math.max(size, 12)
     font.weight: bold ? Font.ExtraBold : Font.Medium
     elide: Text.ElideRight
 }

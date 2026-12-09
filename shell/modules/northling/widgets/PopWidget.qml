@@ -82,7 +82,7 @@ Column {
     }
     Label {
         text: `лопнуто всего: ${Store.popped}${NorthConfig.phrases ? "  nya~" : ""}`
-        color: Colours.palette.m3onSurfaceVariant
+        color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
     }
 
     Timer {

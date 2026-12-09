@@ -40,7 +40,7 @@ Column {
     }
     Label {
         text: root.greeting
-        color: Colours.palette.m3onSurfaceVariant
+        color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
     }
     Item {
         width: 1
@@ -53,6 +53,6 @@ Column {
     Label {
         text: `прошло ${Math.round((Time.hours * 60 + Time.minutes) / 14.4)}% дня`
         size: 12
-        color: Colours.palette.m3onSurfaceVariant
+        color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
     }
 }
