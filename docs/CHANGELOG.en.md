@@ -1,5 +1,13 @@
 # Northling Arch Changelog
 
+## 0.4.0-alpha.3
+
+- Removed pinned-app icons from the panel (Super+R is enough); `northling skin dock` is gone.
+- Workspaces are back to pretty dot pills: busy ones merge, the marker stretches like elastic.
+- "n." menu button: a lavender tile with a transparent letter.
+- Reminders stretch down to the screen bottom, with a hint when empty.
+- Added docs/ROADMAP.md (Russian).
+
 ## 0.4.0-alpha.2
 
 - Rebuilt the bottom panel in grouped pills: "n." menu button, focused window, CPU/memory rings, now playing, workspaces with app icons, quick toggles.

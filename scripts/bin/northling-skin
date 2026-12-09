@@ -10,7 +10,6 @@
   northling skin motion soft|bouncy|jelly|auto
   northling skin live on|off          живой фон
   northling skin phrases on|off       «nya~» и прочие каомодзи
-  northling skin dock on|off          значки приложений в панели
   northling skin glass on|off         полупрозрачность
   northling skin wall next|auto|<имя> обои скина (auto: утром Morning Glory, ночью Sleepy Snep)
   northling skin apply                применить текущие настройки заново
@@ -51,7 +50,6 @@ DEFAULTS = {
     "motion": "auto",
     "glass": True,
     "wall": "auto",
-    "dock": {"enabled": True, "pinned": ["kitty", "firefox", "org.kde.dolphin", "code", "discord"]},
     "minimal": {},
 }
 
@@ -98,7 +96,6 @@ def write_json(path, data):
 def load_settings():
     data = read_json(SETTINGS, {})
     merged = {**DEFAULTS, **data}
-    merged["dock"] = {**DEFAULTS["dock"], **(data.get("dock") or {})}
     return merged
 
 
@@ -437,8 +434,6 @@ def main(argv):
     elif cmd in ("live", "phrases") and args:
         settings[cmd] = on_off(args[0])
         wallpaper = cmd == "live" and settings["live"]
-    elif cmd == "dock" and args:
-        settings["dock"]["enabled"] = on_off(args[0])
     elif cmd in skins and not args:
         settings["skin"] = cmd
         wallpaper = True

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Caelestia.Config
 import qs.components
 import qs.services
 
@@ -8,15 +9,35 @@ Column {
     id: root
 
     readonly property real wide: parent?.width ?? 0
+    property real room: -1 // высота, выданная карточкой; -1 — по содержимому
 
     spacing: 6
 
     ListView {
         width: root.wide
-        height: Math.min(contentHeight, 86)
+        height: root.room > 0 ? Math.max(40, root.room - 42) : Math.min(contentHeight, 86)
         clip: true
         spacing: 4
         model: Store.notes
+
+        Column {
+            anchors.centerIn: parent
+            visible: Store.notes.length === 0
+            spacing: 4
+
+            MaterialIcon {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: "edit_note"
+                color: Colours.palette.m3outline
+                fontStyle: Tokens.font.icon.builders.large.scale(1.6).build()
+            }
+            Label {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: "пока пусто, напиши ниже"
+                size: 13
+                color: Colours.palette.m3onSurfaceVariant
+            }
+        }
 
         delegate: Item {
             id: note

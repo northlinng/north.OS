@@ -68,10 +68,13 @@ Item {
             property real cardY
             property real cardWidth: 340
             property Component body
+            property real fillBottom: -1
 
             z: (item as Item)?.z ?? 0
             active: root.primary && Store.ready && Store.enabled(widget)
             sourceComponent: Card {
+                id: card
+
                 cardId: slot.widget
                 title: Store.catalog.find(w => w.id === slot.widget).title
                 icon: Store.catalog.find(w => w.id === slot.widget).icon
@@ -81,10 +84,15 @@ Item {
                 defaultX: slot.cardX
                 defaultY: slot.cardY
                 width: slot.cardWidth
+                fillBottom: slot.fillBottom
 
                 Loader {
                     width: parent.width
                     sourceComponent: slot.body
+                    onLoaded: {
+                        if (item && item.room !== undefined)
+                            item.room = Qt.binding(() => card.room);
+                    }
                 }
             }
         }
@@ -126,7 +134,8 @@ Item {
 
             widget: "notes"
             cardX: 16
-            cardY: area.fromBottom(notesSlot)
+            cardY: area.below(statsSlot, area.below(sessionSlot, area.below(clockSlot, 12)))
+            fillBottom: 10
             body: Component {
                 NotesWidget {}
             }

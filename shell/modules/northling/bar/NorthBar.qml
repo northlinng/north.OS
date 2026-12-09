@@ -4,6 +4,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Services.SystemTray
@@ -135,11 +136,11 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 10
 
-        // «n.» — наш логотип вместо кнопки «Пуск»
+        // «n.» — лавандовая плитка с прозрачной вырезанной буквой
         Item {
             anchors.verticalCenter: parent.verticalCenter
-            width: 40
-            height: 40
+            width: 38
+            height: 38
             scale: start.pressed ? 0.9 : start.containsMouse || root.screenState.launcher ? 1.08 : 1
 
             Behavior on scale {
@@ -149,10 +150,37 @@ Item {
                 }
             }
 
-            Image {
+            Rectangle {
+                id: tile
+
                 anchors.fill: parent
-                source: Qt.resolvedUrl(Quickshell.shellPath("assets/northling-logo.svg"))
-                sourceSize: Qt.size(80, 80)
+                radius: 13
+                color: "#b9a7ff"
+                layer.enabled: true
+                layer.effect: MultiEffect {
+                    maskEnabled: true
+                    maskInverted: true
+                    maskSource: letter
+                    maskThresholdMin: 0.4
+                    maskSpreadAtMin: 0.6
+                }
+            }
+            Item {
+                id: letter
+
+                anchors.fill: parent
+                visible: false
+                layer.enabled: true
+
+                Text {
+                    anchors.centerIn: parent
+                    anchors.verticalCenterOffset: -3
+                    text: "n."
+                    font.family: Tokens.font.body.medium.family
+                    font.pixelSize: 24
+                    font.weight: Font.Black
+                    color: "black"
+                }
             }
             MouseArea {
                 id: start
@@ -164,18 +192,10 @@ Item {
             }
         }
 
-        AppsRow {
-            id: apps
-
-            anchors.verticalCenter: parent.verticalCenter
-            visible: NorthConfig.dockEnabled
-            screenState: root.screenState
-        }
-
         FocusedWindow {
             anchors.verticalCenter: parent.verticalCenter
             visible: width > 80
-            width: Math.min(260, center.x - left.x - 40 - (apps.visible ? apps.width : 0) - 40)
+            width: Math.min(260, center.x - left.x - 38 - 40)
             screen: root.screen
         }
     }

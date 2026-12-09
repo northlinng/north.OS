@@ -23,6 +23,10 @@ Item {
     readonly property real pad: 18
     readonly property real foot: 12
 
+    // fillBottom >= 0: карточка тянется вниз до этого отступа от низа области
+    property real fillBottom: -1
+    readonly property real room: height - body.y - foot
+
     default property alias content: body.data
 
     function homeX(): real {
@@ -34,7 +38,7 @@ Item {
     }
 
     width: 340
-    height: header.height + body.height + foot * 2
+    height: fillBottom >= 0 ? Math.max(150, bounds.height - fillBottom - (saved?.[1] ?? defaultY)) : header.height + body.height + foot * 2
     x: homeX()
     y: homeY()
     z: drag.active ? 10 : 1

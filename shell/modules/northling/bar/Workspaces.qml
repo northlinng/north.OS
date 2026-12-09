@@ -1,11 +1,10 @@
-// Рабочие столы со значками открытых приложений. Занятые соседи сливаются в одну полоску,
+// Рабочие столы точками. Занятые соседи сливаются в одну полоску,
 // метка активного тянется за переключением, как резинка.
 // Задумка из end-4/dots-hyprland (GPL-3.0), код свой.
 pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
-import Quickshell.Widgets
 import Caelestia.Config
 import qs.components
 import qs.services
@@ -99,7 +98,7 @@ Group {
                 required property int index
                 readonly property int ws: root.first + index
                 readonly property bool current: root.active === ws
-                readonly property string app: root.biggest(ws)
+                readonly property bool used: root.biggest(ws) !== ""
 
                 x: index * root.cell
                 width: root.cell
@@ -107,19 +106,12 @@ Group {
                 cursorShape: Qt.PointingHandCursor
                 onClicked: Hypr.focusWorkspace(ws)
 
-                IconImage {
-                    anchors.centerIn: parent
-                    visible: item.app !== ""
-                    implicitSize: item.current ? 20 : 18
-                    source: item.app ? Quickshell.iconPath(DesktopEntries.heuristicLookup(item.app)?.icon ?? item.app, "application-x-executable") : ""
-                }
                 Rectangle {
                     anchors.centerIn: parent
-                    visible: item.app === ""
-                    width: item.current ? 8 : 6
+                                        width: item.current ? 8 : item.used ? 7 : 5
                     height: width
                     radius: width / 2
-                    color: item.current ? Colours.palette.m3onPrimary : Colours.palette.m3outline
+                    color: item.current ? Colours.palette.m3onPrimary : item.used ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3outline
                 }
             }
         }

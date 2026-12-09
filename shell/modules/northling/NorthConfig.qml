@@ -23,8 +23,6 @@ Singleton {
     readonly property bool live: data.live ?? true
     readonly property bool pauseWhenCovered: data.pauseWhenCovered ?? true
     readonly property bool phrases: data.phrases ?? true
-    readonly property bool dockEnabled: data.dock?.enabled ?? true
-    readonly property list<string> pinned: data.dock?.pinned ?? ["kitty", "firefox", "org.kde.dolphin"]
 
     function color(name: string, fallback: color): color {
         return colors[name] ?? fallback;
@@ -32,15 +30,6 @@ Singleton {
 
     function setSkin(id: string): void {
         Quickshell.execDetached([`${bin}/northling-skin`, id]);
-    }
-
-    function setPinned(ids: var): void {
-        const next = Object.assign({}, data);
-        next.dock = Object.assign({}, data.dock ?? {}, {
-            pinned: ids
-        });
-        data = next;
-        file.setText(JSON.stringify(next, null, 2) + "\n");
     }
 
     Timer {

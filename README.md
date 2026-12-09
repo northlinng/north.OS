@@ -50,10 +50,14 @@ Each skin changes the palette, typefaces, corner radius, spring behavior and win
 
 Switch skins with **Super+T**, **Super+R → >skin**, or northling skin sea. Animated backgrounds pause while windows are open.
 
+## Roadmap
+
+What is done and what comes next, in plain words: [docs/ROADMAP.md](docs/ROADMAP.md) (Russian).
+
 ## Components
 
 - **Northling Shell** (shell/): a fork of [caelestia-shell](https://github.com/caelestia-dots/shell) 2.5.0. It provides the panel, launcher, dashboard, notifications, wallpapers and lock screen. Northling-specific modules are in shell/modules/northling/.
-- **Bottom panel** (layout inspired by [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)): the "n." menu button, pinned apps and the focused window on the left; CPU/memory rings, now playing, workspaces with app icons, clock and quick toggles in the center; tray and status on the right.
+- **Bottom panel** (layout inspired by [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)): the lavender "n." menu button and the focused window on the left; CPU/memory rings, now playing, workspace pills, clock and quick toggles in the center; tray and status on the right.
 - **Launcher:** >pkg searches repositories and AUR, >clip opens clipboard history, >skin selects skins and >calc opens the calculator.
 - **Motion:** panels use spring animations; windows gently wobble while being dragged.
 
@@ -95,12 +99,11 @@ To update an existing installation, use a TTY and run:
     northling skin motion jelly
     northling skin live off
     northling skin phrases off
-    northling skin dock off
     northling skin glass off          # no translucency
     northling skin wall auto          # artwork by time of day (or: next, morning, sleepy)
 
 - **Custom skins:** copy a JSON file from skins/ to ~/.config/northling/skins/, change its id and colors, then run northling skin <id>.
-- **Northling settings:** ~/.config/northling/northling.json, including pauseWhenCovered and pinned applications.
+- **Northling settings:** ~/.config/northling/northling.json.
 - **Custom wallpapers:** choose one from the launcher with >wallpaper. Selecting a skin again restores its live scene.
 - **Shell settings:** ~/.config/caelestia/shell.json.
 
