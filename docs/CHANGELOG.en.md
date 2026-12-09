@@ -1,5 +1,10 @@
 # Northling Arch Changelog
 
+## 0.5.0-alpha.1
+
+- Full-screen wallpaper picker (Super+W): thumbnails from ~/Pictures/Wallpapers, folder filter, random button.
+- Big media player (Super+B or click the music in the panel): blurred cover backdrop, seek, volume, shuffle/repeat, player switcher.
+
 ## 0.4.0-alpha.5
 
 - Workspace overview on Super+Tab or right-click on the panel workspaces: live window previews, drag windows to another workspace, click to jump, middle-click to close, 1-9 to switch.

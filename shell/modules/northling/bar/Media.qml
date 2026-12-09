@@ -1,5 +1,6 @@
-// Что играет: клик — пауза, колесо — треки, правая кнопка — следующий.
+// Что играет: клик — большой плеер, правая — пауза, колесо — треки, правая кнопка — следующий.
 import QtQuick
+import Quickshell
 import Quickshell.Services.Mpris
 import Caelestia.Config
 import qs.components
@@ -44,9 +45,9 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: e => {
             if (e.button === Qt.RightButton)
-                root.player?.next();
-            else
                 root.player?.togglePlaying();
+            else
+                Quickshell.execDetached(["caelestia", "shell", "player", "toggle"]);
         }
         onWheel: e => {
             if (e.angleDelta.y > 0)

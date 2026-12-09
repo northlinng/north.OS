@@ -108,7 +108,7 @@ Rectangle {
         Entry {
             icon: "wallpaper"
             text: "Другая обоина"
-            onPicked: Quickshell.execDetached([`${NorthConfig.bin}/northling-skin`, "wall", "next"])
+            onPicked: Quickshell.execDetached(["caelestia", "shell", "wallpapers", "toggle"])
         }
         Entry {
             icon: "palette"

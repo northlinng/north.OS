@@ -13,6 +13,8 @@ import "modules/lock"
 import "modules/northling"
 import "modules/northling/cheatsheet"
 import "modules/northling/overview"
+import "modules/northling/player"
+import "modules/northling/wallpapers"
 import QtQuick
 import Quickshell
 import qs.services
@@ -37,6 +39,8 @@ ShellRoot {
     NorthIpc {}
     Cheatsheet {}
     Overview {}
+    Player {}
+    WallpaperPicker {}
     AreaPicker {}
     Lock {
         id: lock
