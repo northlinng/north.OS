@@ -104,7 +104,8 @@ Group {
                 width: root.cell
                 height: root.height
                 cursorShape: Qt.PointingHandCursor
-                onClicked: Hypr.focusWorkspace(ws)
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                onClicked: e => e.button === Qt.RightButton ? Quickshell.execDetached(["caelestia", "shell", "overview", "toggle"]) : Hypr.focusWorkspace(ws)
 
                 Text {
                     anchors.centerIn: parent

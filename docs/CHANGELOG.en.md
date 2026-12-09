@@ -1,5 +1,9 @@
 # Northling Arch Changelog
 
+## 0.4.0-alpha.5
+
+- Workspace overview on Super+Tab or right-click on the panel workspaces: live window previews, drag windows to another workspace, click to jump, middle-click to close, 1-9 to switch.
+
 ## 0.4.0-alpha.4
 
 - Removed the "Desktop / Desk 1" label; workspaces now show numbers. Panel spacing evened out (all buttons 40 px, edges 10 px).

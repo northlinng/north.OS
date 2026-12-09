@@ -12,6 +12,7 @@ import "modules/areapicker"
 import "modules/lock"
 import "modules/northling"
 import "modules/northling/cheatsheet"
+import "modules/northling/overview"
 import QtQuick
 import Quickshell
 import qs.services
@@ -35,6 +36,7 @@ ShellRoot {
     // Northling
     NorthIpc {}
     Cheatsheet {}
+    Overview {}
     AreaPicker {}
     Lock {
         id: lock

@@ -48,7 +48,7 @@ App time is counted from the active window (three idle minutes are not counted),
 
 Each skin changes the palette, typefaces, corner radius, spring behavior and window borders.
 
-Press **Super+/** for the shortcut cheat sheet. Switch skins with **Super+T**, **Super+R → >skin**, or northling skin sea. Animated backgrounds pause while windows are open.
+Press **Super+Tab** for the workspace overview and **Super+/** for the shortcut cheat sheet. Switch skins with **Super+T**, **Super+R → >skin**, or northling skin sea. Animated backgrounds pause while windows are open.
 
 ## Roadmap
 
