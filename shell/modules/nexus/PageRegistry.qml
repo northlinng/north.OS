@@ -9,6 +9,12 @@ QtObject {
     readonly property list<var> pages: [
         // Appearance
         {
+            label: "Northling",
+            icon: "auto_awesome",
+            description: "Скины, стекло, карточки стола",
+            category: "appearance"
+        },
+        {
             label: Tr.tr("Wallpaper & style"),
             icon: "palette",
             description: Tr.tr("Wallpaper, fonts, colours"),

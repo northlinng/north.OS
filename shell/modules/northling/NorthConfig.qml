@@ -23,6 +23,8 @@ Singleton {
     readonly property bool live: data.live ?? true
     readonly property bool pauseWhenCovered: data.pauseWhenCovered ?? true
     readonly property bool phrases: data.phrases ?? true
+    readonly property bool glass: data.glass ?? true
+    readonly property string motion: data.motion ?? "auto"
 
     function color(name: string, fallback: color): color {
         return colors[name] ?? fallback;

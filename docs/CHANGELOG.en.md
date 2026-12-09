@@ -1,5 +1,10 @@
 # Northling Arch Changelog
 
+## 0.5.0-alpha.2
+
+- Settings window (Super+I, or right-click the desktop > Settings): Caelestia's Nexus (network, audio, Bluetooth, apps, wallpapers) plus our own "Northling" page: skins, glass, live scenes, cute phrases, motion, desktop cards, quick windows.
+- Terminal: kitty colours are now generated from the skin and change with it live; transparency follows the glass toggle; cursor trail, roomier padding, round tabs, familiar shortcuts.
+
 ## 0.5.0-alpha.1
 
 - Full-screen wallpaper picker (Super+W): thumbnails from ~/Pictures/Wallpapers, folder filter, random button.

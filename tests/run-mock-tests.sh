@@ -62,7 +62,7 @@ t "тема SDDM лежит в (мок-)каталоге тем" "[ -s '$T/sddm/
 t "тема SDDM по умолчанию НЕ включена без проверки" "[ ! -e '$T/sddm/etc/sddm.conf.d/zz-northling-theme.conf' ]"
 t "автозапуск оболочки прописан в hyprland.lua" "grep -q 'caelestia shell -d' '$HOME/.config/hypr/hyprland.lua'"
 t "VS Code (официальный) ставился через paru" "grep -qx visual-studio-code-bin '$FAKE/installed'"
-for f in .config/hypr/hyprland.lua .config/caelestia/shell.json .local/state/caelestia/scheme.json .local/state/caelestia/wallpaper/path.txt .config/kitty/kitty.conf .config/kdeglobals \
+for f in .config/hypr/hyprland.lua .config/caelestia/shell.json .local/state/caelestia/scheme.json .local/state/caelestia/wallpaper/path.txt .config/kitty/kitty.conf .config/northling/kitty-theme.conf .config/kdeglobals \
          .config/fastfetch/config.jsonc .config/gtk-3.0/settings.ini .zshrc .p10k.zsh .config/Code/User/settings.json .local/bin/northling .local/bin/northling-wallpaper \
          .local/share/applications/northling-update.desktop .config/northling/colors.env .config/northling/repo-path; do
   t "создан ~/$f" "[ -s '$HOME/$f' ]"

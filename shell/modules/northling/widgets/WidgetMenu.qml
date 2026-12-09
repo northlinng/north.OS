@@ -116,6 +116,11 @@ Rectangle {
             onPicked: Quickshell.execDetached([`${NorthConfig.bin}/northling-skin`, "next"])
         }
         Entry {
+            icon: "settings"
+            text: "Настройки"
+            onPicked: Quickshell.execDetached(["caelestia", "shell", "nexus", "open"])
+        }
+        Entry {
             icon: "reset_wrench"
             text: "Расставить заново"
             onPicked: {

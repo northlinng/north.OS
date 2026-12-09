@@ -151,6 +151,7 @@ hl.bind(mainMod .. " + R", hl.dsp.global("caelestia:launcher"))       -- лау�
 hl.bind(mainMod .. " + A", hl.dsp.global("caelestia:dashboard"))      -- дашборд: погода, плеер, нагрузка
 hl.bind(mainMod .. " + N", hl.dsp.global("caelestia:sidebar"))        -- уведомления
 hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("caelestia shell overview toggle"))   -- обзор столов
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("caelestia shell nexus open"))   -- настройки
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("caelestia shell wallpapers toggle"))   -- выбор обоев
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("caelestia shell player toggle"))   -- плеер
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("caelestia shell cheatsheet toggle"))   -- шпаргалка по клавишам

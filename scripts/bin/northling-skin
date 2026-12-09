@@ -346,11 +346,53 @@ def set_wallpaper(skin, choice):
         active.symlink_to(picture)
 
 
+def _rgb(h):
+    h = h.lstrip("#")
+    return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def _mix(a, b, t):
+    """Смешать два цвета: t=0 даёт a, t=1 даёт b."""
+    ca, cb = _rgb(a), _rgb(b)
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(ca, cb))
+
+
+def kitty_theme(colours, mode, glass):
+    """Цвета терминала из цветов скина: фон, текст и три акцента свои, остальное мягкие пастельные."""
+    bg, fg = colours["background"], colours["text"]
+    dark = mode == "dark"
+    green, yellow, cyan = ("#7fe0b0", "#f2d479", "#6fd8e8") if dark else ("#2f9e6b", "#b58a14", "#1c8ea0")
+    ink = bg if dark else fg
+    pal = {
+        0: _mix(bg, fg, 0.14), 8: _mix(bg, fg, 0.38),
+        1: colours["tertiary"], 2: green, 3: yellow, 4: colours["secondary"], 5: colours["primary"], 6: cyan,
+        7: _mix(fg, bg, 0.12), 15: fg,
+    }
+    for i in (1, 2, 3, 4, 5, 6):
+        pal[i + 8] = _mix(pal[i], "#ffffff" if dark else "#000000", 0.25)
+    lines = [
+        "# Создано `northling skin`, руками не править: перезапишется при смене скина",
+        f"foreground {fg}", f"background {bg}",
+        f"selection_foreground {fg}", f"selection_background {_mix(bg, colours['primary'], 0.38)}",
+        f"cursor {colours['primary']}", f"cursor_text_color {bg}", f"url_color {colours['secondary']}",
+        f"active_border_color {colours['primary']}", f"inactive_border_color {_mix(bg, fg, 0.2)}",
+        f"active_tab_foreground {ink if dark else bg}", f"active_tab_background {colours['primary']}",
+        f"inactive_tab_foreground {_mix(bg, fg, 0.6)}", f"inactive_tab_background {_mix(bg, fg, 0.1)}",
+        f"tab_bar_background {_mix(bg, '#000000', 0.2) if dark else _mix(bg, fg, 0.06)}",
+        f"background_opacity {0.82 if glass else 1.0}",
+    ]
+    lines += [f"color{i} {pal[i]}" for i in sorted(pal)]
+    return "\n".join(lines) + "\n"
+
+
 def apply(settings, skins, wallpaper):
     skin, colours, mode, motion = effective(settings, skins)
     write_json(SCHEME_JSON, build_scheme(skin["id"], mode, colours))
     update_shell_json(skin, motion, bool(settings.get("glass", True)))
     write_text(HYPR_SKIN, hypr_lua(colours, mode, motion))
+    write_text(NL_CONF / "kitty-theme.conf", kitty_theme(colours, mode, bool(settings.get("glass", True))))
+    if shutil.which("pkill"):
+        subprocess.run(["pkill", "-USR1", "-x", "kitty"], check=False)  # открытые терминалы подхватят цвета
     # оболочка читает отсюда готовые цвета и сцену, чтобы не разбирать файлы скинов самой
     settings["skin"] = skin["id"]
     settings["active"] = {
