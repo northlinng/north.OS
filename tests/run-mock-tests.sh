@@ -80,7 +80,7 @@ t "Oh My Zsh/p10k «склонированы»" "[ -d '$HOME/.oh-my-zsh/custom/t
 t "твои и прежние обои не в манифесте" "! grep -q 'Wallpapers/Northling' '$HOME/.local/share/northling/manifest.tsv'"
 t "выбран скин «Классика»" "grep -q '\"skin\": \"classic\"' '$HOME/.config/northling/northling.json'"
 t "палитра, пружины и действия лаунчера записаны" "grep -q '\"northlingSkin\": \"classic\"' '$HOME/.local/state/caelestia/scheme.json' && [ -s '$HOME/.config/northling/hypr-skin.lua' ] && grep -q 'autocomplete' '$HOME/.config/caelestia/shell.json'"
-t "активные обои — кадр скина (живая сцена включится)" "grep -q '/northling-classic.png\$' '$HOME/.local/state/caelestia/wallpaper/path.txt'"
+t "активные обои — рисунок «Классики» (живая сцена включится)" "grep -qE '/northling-classic-(morning-glory|sleepy-snep)\.jpg\$' '$HOME/.local/state/caelestia/wallpaper/path.txt'"
 t "скины и шрифты установлены" "[ \$(ls '$HOME/.local/share/northling/skins' | wc -l) -eq 5 ] && [ -s '$HOME/.local/share/fonts/northling/Caveat.ttf' ]"
 
 echo "== 3. Повторный запуск (идемпотентность)"

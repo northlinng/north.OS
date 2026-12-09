@@ -1,5 +1,12 @@
 # Northling Arch Changelog
 
+## 0.4.0-alpha.1
+
+- Added desktop widgets: clock, weather, session and top apps, system stats, quotes, sandbox, reminders and bubble wrap.
+- Classic now uses the Morning Glory and Sleepy Snep artwork, switched by time of day.
+- Added translucent, blurred panels.
+- Fixed application icons: the shell now uses the Papirus theme.
+
 ## 0.3.0-alpha.2
 
 - Moved the panel from the left side to the bottom.

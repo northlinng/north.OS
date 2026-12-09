@@ -10,7 +10,9 @@
   northling skin motion soft|bouncy|jelly|auto
   northling skin live on|off          живой фон
   northling skin phrases on|off       «nya~» и прочие каомодзи
-  northling skin dock on|off
+  northling skin dock on|off          значки приложений в панели
+  northling skin glass on|off         полупрозрачность
+  northling skin wall next|auto|<имя> обои скина (auto: утром Morning Glory, ночью Sleepy Snep)
   northling skin apply                применить текущие настройки заново
 
 Свой скин: положи JSON рядом с образцами в ~/.config/northling/skins/.
@@ -24,6 +26,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HOME = Path(os.environ.get("HOME", "/"))
@@ -46,6 +49,8 @@ DEFAULTS = {
     "pauseWhenCovered": True,
     "phrases": True,
     "motion": "auto",
+    "glass": True,
+    "wall": "auto",
     "dock": {"enabled": True, "pinned": ["kitty", "firefox", "org.kde.dolphin", "code", "discord"]},
     "minimal": {},
 }
@@ -259,9 +264,11 @@ def effective(settings, skins):
     return skin, colours, mode, MOTION.get(motion, MOTION["bouncy"])
 
 
-def update_shell_json(skin, motion):
+def update_shell_json(skin, motion, glass):
     shell = read_json(SHELL_JSON, {})
     appearance = shell.setdefault("appearance", {})
+    # стекло: оболочка сама включает размытие под своими панелями
+    appearance["transparency"] = {"enabled": glass, "base": 0.72, "layers": 0.45}
     appearance["deformScale"] = motion["deform"]
     appearance.setdefault("rounding", {})["scale"] = skin.get("rounding", 1.15)
     font = appearance.setdefault("font", {})
@@ -302,8 +309,32 @@ hl.curve("smooth", {{ type = "spring", mass = 1, stiffness = {move_k}, damping =
 """
 
 
-def set_wallpaper(skin_id):
-    picture = WALL_DIR / f"northling-{skin_id}.png"
+def skin_walls(skin):
+    """Обои скина по порядку: свои картинки, иначе нарисованный кадр."""
+    names = [n for n in skin.get("wallpapers", []) if (WALL_DIR / n).is_file()]
+    return names or [f"northling-{skin['id']}.png"]
+
+
+def current_wall():
+    try:
+        return Path(WALL_PATH.read_text(encoding="utf-8").strip()).name
+    except OSError:
+        return ""
+
+
+def wanted_wall(skin, choice, hour=None):
+    names = skin_walls(skin)
+    if choice in names:
+        return choice
+    if len(names) < 2:
+        return names[0]
+    hour = time.localtime().tm_hour if hour is None else hour
+    # первая картинка дневная, вторая ночная
+    return names[1] if hour >= 21 or hour < 8 else names[0]
+
+
+def set_wallpaper(skin, choice):
+    picture = WALL_DIR / wanted_wall(skin, choice)
     if not picture.is_file():
         return
     write_text(WALL_PATH, f"{picture}\n")
@@ -321,7 +352,7 @@ def set_wallpaper(skin_id):
 def apply(settings, skins, wallpaper):
     skin, colours, mode, motion = effective(settings, skins)
     write_json(SCHEME_JSON, build_scheme(skin["id"], mode, colours))
-    update_shell_json(skin, motion)
+    update_shell_json(skin, motion, bool(settings.get("glass", True)))
     write_text(HYPR_SKIN, hypr_lua(colours, mode, motion))
     # оболочка читает отсюда готовые цвета и сцену, чтобы не разбирать файлы скинов самой
     settings["skin"] = skin["id"]
@@ -335,7 +366,9 @@ def apply(settings, skins, wallpaper):
     ]
     write_json(SETTINGS, settings)
     if wallpaper:
-        set_wallpaper(skin["id"])
+        set_wallpaper(skin, settings.get("wall", "auto"))
+    elif current_wall() == f"northling-{skin['id']}.png" and skin_walls(skin)[0] != current_wall():
+        set_wallpaper(skin, settings.get("wall", "auto"))
     if os.environ.get("HYPRLAND_INSTANCE_SIGNATURE") and shutil.which("hyprctl"):
         subprocess.run(["hyprctl", "reload"], check=False, stdout=subprocess.DEVNULL)
 
@@ -360,6 +393,13 @@ def main(argv):
             mark = "●" if sid == settings["skin"] else "○"
             print(f"  {mark} {sid:<9} {skin['title']} — {skin.get('tagline', '')}")
         return
+    if cmd == "wall" and args == ["tick"]:  # зовёт оболочка по таймеру
+        skin = effective(settings, skins)[0]
+        names = skin_walls(skin)
+        # чужие обои, выбранные руками, не трогаем
+        if settings.get("wall", "auto") == "auto" and current_wall() in names and current_wall() != wanted_wall(skin, "auto"):
+            set_wallpaper(skin, "auto")
+        return
     wallpaper = False
     if cmd == "apply":
         wallpaper = "--wallpaper" in args
@@ -379,6 +419,21 @@ def main(argv):
         settings["skin"] = "minimal"
     elif cmd == "motion" and args and args[0] in (*MOTION, "auto"):
         settings["motion"] = args[0]
+    elif cmd == "wall" and args:
+        skin = effective(settings, skins)[0]
+        names = skin_walls(skin)
+        pick = args[0]
+        if pick == "next":
+            now = current_wall()
+            pick = names[(names.index(now) + 1) % len(names)] if now in names else names[0]
+        elif pick != "auto":
+            pick = next((n for n in names if n == pick or pick in n), None)
+            if not pick:
+                die("есть такие обои: auto next " + " ".join(names))
+        settings["wall"] = pick
+        wallpaper = True
+    elif cmd == "glass" and args:
+        settings["glass"] = on_off(args[0])
     elif cmd in ("live", "phrases") and args:
         settings[cmd] = on_off(args[0])
         wallpaper = cmd == "live" and settings["live"]

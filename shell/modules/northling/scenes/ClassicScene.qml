@@ -1,10 +1,13 @@
 // «Классика»: мыльные пузыри, которые уворачиваются от курсора и лопаются в сердечки.
 import QtQuick
+import qs.services
 import qs.modules.northling
 
 Scene {
     id: root
 
+    // на нарисованных обоях сцена не закрывает рисунок, а только дополняет его
+    readonly property bool overArt: /\/northling-classic-[a-z-]+\.(jpg|webp|png)$/.test(Wallpapers.current)
     readonly property color base: NorthConfig.color("background", "#150f2e")
     readonly property color pink: NorthConfig.color("tertiary", "#ff9ed2")
     readonly property color lilac: NorthConfig.color("primary", "#c4a7ff")
@@ -60,6 +63,7 @@ Scene {
 
     Rectangle {
         anchors.fill: parent
+        visible: !root.overArt
         gradient: Gradient {
             GradientStop {
                 position: 0
@@ -77,12 +81,14 @@ Scene {
     }
 
     Glow {
+        visible: !root.overArt
         size: root.height * 1.1
         color: Qt.alpha(root.pink, 0.2)
         x: root.width * 0.78 - size / 2 - (root.sx - root.width / 2) * 0.02
         y: root.height * 0.82 - size / 2
     }
     Glow {
+        visible: !root.overArt
         size: root.height
         color: Qt.alpha(root.sky, 0.14)
         x: root.width * 0.16 - size / 2 - (root.sx - root.width / 2) * 0.035
@@ -91,7 +97,7 @@ Scene {
 
     // облака внизу
     Repeater {
-        model: 14
+        model: root.overArt ? 0 : 14
 
         Rectangle {
             required property int index
@@ -110,7 +116,7 @@ Scene {
     Repeater {
         id: bubbles
 
-        model: 22
+        model: root.overArt ? 9 : 22
 
         Item {
             id: bubble
@@ -125,7 +131,7 @@ Scene {
             property color tint: root.lilac
 
             function init(atBottom: bool): void {
-                r = root.rand(14, 58);
+                r = root.overArt ? root.rand(8, 28) : root.rand(14, 58);
                 speed = root.rand(14, 34);
                 cx = root.rand(0, root.width);
                 cy = atBottom ? root.height + r + root.rand(0, 200) : root.rand(0, root.height);

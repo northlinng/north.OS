@@ -22,3 +22,14 @@ for sid, data in skins.items():
         assert skin.contrast(rgb[on], rgb[name]) >= 3.4, (sid, on, skin.contrast(rgb[on], rgb[name]))
     for key in ("surfaceContainer", "outline", "term15", "success", "onErrorContainer"):
         assert key in colours, (sid, key)
+
+# обои «Классики»: днём Morning Glory, ночью Sleepy Snep, выбор руками не перебивается
+classic = skins["classic"]
+day, night = classic["wallpapers"]
+skin.WALL_DIR = root / "wallpapers"
+assert skin.skin_walls(classic) == [day, night], skin.skin_walls(classic)
+assert skin.wanted_wall(classic, "auto", 12) == day
+assert skin.wanted_wall(classic, "auto", 23) == night
+assert skin.wanted_wall(classic, "auto", 3) == night
+assert skin.wanted_wall(classic, day, 23) == day
+assert skin.skin_walls(skins["space"]) == ["northling-space.png"]

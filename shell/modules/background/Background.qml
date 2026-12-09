@@ -8,6 +8,7 @@ import qs.components
 import qs.components.containers
 import qs.services
 import qs.modules.northling.scenes
+import qs.modules.northling.widgets
 
 Variants {
     model: Screens.screens.filter(s => GlobalConfig.forScreen(s.name).background.enabled)
@@ -19,6 +20,8 @@ Variants {
 
         screen: modelData
         name: "background"
+        // Northling: напоминалкам нужен ввод с клавиатуры по клику
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
         WlrLayershell.exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: contentItem.Config.background.wallpaperEnabled ? WlrLayer.Background : WlrLayer.Bottom
         color: contentItem.Config.background.wallpaperEnabled ? "black" : "transparent"
@@ -63,6 +66,13 @@ Variants {
                 screen: win.modelData
                 wallpaper: wallpaper
             }
+        }
+
+        // Northling: виджеты рабочего стола
+        WidgetLayer {
+            anchors.fill: parent
+            screen: win.modelData
+            backdrop: behindClock
         }
 
         Loader {

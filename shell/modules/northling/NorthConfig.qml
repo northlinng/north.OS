@@ -43,6 +43,14 @@ Singleton {
         file.setText(JSON.stringify(next, null, 2) + "\n");
     }
 
+    Timer {
+        interval: 600000
+        running: true
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: Quickshell.execDetached([`${root.bin}/northling-skin`, "wall", "tick"])
+    }
+
     FileView {
         id: file
 

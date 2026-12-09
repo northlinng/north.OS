@@ -20,7 +20,7 @@ wall_install() {
   done
 
   # кадры скинов: статичный фон на случай выключенной живой сцены
-  for f in "$NL_ROOT"/wallpapers/northling-*.png; do
+  for f in "$NL_ROOT"/wallpapers/northling-*.{png,jpg}; do
     [ -f "$f" ] && nl_put "$f" "$WALL_ROOT/${f##*/}" 644 own
   done
   skin_setup

@@ -1,0 +1,114 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import qs.components
+import qs.services
+
+Column {
+    id: root
+
+    readonly property real wide: parent?.width ?? 0
+
+    spacing: 6
+
+    ListView {
+        width: root.wide
+        height: Math.min(contentHeight, 170)
+        clip: true
+        spacing: 4
+        model: Store.notes
+
+        delegate: Item {
+            id: note
+
+            required property var modelData
+            required property int index
+
+            width: root.wide
+            height: Math.max(26, text.implicitHeight)
+
+            MaterialIcon {
+                id: check
+
+                anchors.verticalCenter: parent.verticalCenter
+                text: note.modelData.done ? "check_circle" : "radio_button_unchecked"
+                color: Colours.palette.m3primary
+                fill: note.modelData.done ? 1 : 0
+            }
+            Label {
+                id: text
+
+                anchors.left: check.right
+                anchors.leftMargin: 8
+                anchors.right: due.left
+                anchors.rightMargin: 6
+                anchors.verticalCenter: parent.verticalCenter
+                text: note.modelData.text
+                wrapMode: Text.Wrap
+                font.strikeout: note.modelData.done
+                opacity: note.modelData.done ? 0.5 : 1
+            }
+            Label {
+                id: due
+
+                anchors.right: remove.left
+                anchors.rightMargin: 6
+                anchors.verticalCenter: parent.verticalCenter
+                text: note.modelData.due > 0 ? Qt.formatDateTime(new Date(note.modelData.due), "HH:mm") : ""
+                size: 12
+                color: note.modelData.fired ? Colours.palette.m3error : Colours.palette.m3tertiary
+            }
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Store.toggleNote(note.index)
+            }
+            MaterialIcon {
+                id: remove
+
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                text: "delete"
+                color: Colours.palette.m3onSurfaceVariant
+
+                MouseArea {
+                    anchors.fill: parent
+                    anchors.margins: -4
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Store.removeNote(note.index)
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        width: root.wide
+        height: 36
+        radius: 18
+        color: Qt.alpha(Colours.palette.m3onSurface, 0.08)
+
+        TextInput {
+            id: input
+
+            anchors.fill: parent
+            anchors.leftMargin: 14
+            anchors.rightMargin: 14
+            verticalAlignment: TextInput.AlignVCenter
+            color: Colours.palette.m3onSurface
+            selectionColor: Colours.palette.m3primary
+            font.pixelSize: 14
+            clip: true
+            onAccepted: {
+                Store.addNote(text);
+                clear();
+            }
+
+            Label {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: !input.text
+                text: "15м чай · 18:30 созвон"
+                color: Colours.palette.m3onSurfaceVariant
+            }
+        }
+    }
+}

@@ -11,9 +11,28 @@
 
 A custom Arch Linux + Hyprland desktop environment built around a unified QML shell instead of a collection of separate panels and menus.
 
-**Version:** 0.3.0-alpha.1
+**Version:** 0.4.0-alpha.1
 
 > **Alpha status:** this release has not yet been run on a physical Arch Linux + Hyprland installation. The shell has been checked on a virtual display. The previous version is available in the [old branch](../../tree/old).
+
+![Northling Arch desktop](docs/desktop.jpg)
+
+## Desktop widgets
+
+| Widget | What it does |
+|---|---|
+| Clock | Time, date and how much of the day has passed |
+| Weather | Current conditions and the next few hours |
+| Session | Time since login and the apps you used most |
+| System | CPU, memory, GPU, disk and network |
+| Quotes | Quotes from real people; click for the next one, add your own in ~/.config/northling/quotes.json |
+| Sandbox | Falling sand, water and stone |
+| Reminders | "15m tea", "18:30 call" or a plain note |
+| Bubble wrap | It pops |
+
+**Right-click an empty spot** to toggle widgets, change the wallpaper or the skin. Drag a widget by its header. Reminders and bubble wrap are off by default.
+
+App time is counted from the active window (three idle minutes are not counted), stays on your computer and resets at logout. Weather locates your city by IP; set services.weatherLocation in shell.json to override. The widget interface is in Russian.
 
 ![Northling Arch desktop skins](docs/skins.jpg)
 
@@ -21,7 +40,7 @@ A custom Arch Linux + Hyprland desktop environment built around a unified QML sh
 
 | Skin | Desktop scene | Pointer interaction | Typeface |
 |---|---|---|---|
-| **Classic** | Bubbles and clouds | Bubbles dodge the pointer; clicking pops them into hearts | Nunito |
+| **Classic** | "Morning Glory" (day) and "Sleepy Snep" (night) artwork with bubbles | Bubbles dodge the pointer; clicking pops them into hearts | Nunito |
 | **Space** | Parallax stars and a planet | Clicking launches a comet | Unbounded + Nunito |
 | **Sea** | Waves, a small ship and time-aware sky | Water follows the pointer; clicking creates ripples | Comfortaa |
 | **Minimal** | Solid background and a soft light spot | The light follows the pointer; colors are configurable | Rubik |
@@ -77,6 +96,8 @@ To update an existing installation, use a TTY and run:
     northling skin live off
     northling skin phrases off
     northling skin dock off
+    northling skin glass off          # no translucency
+    northling skin wall auto          # artwork by time of day (or: next, morning, sleepy)
 
 - **Custom skins:** copy a JSON file from skins/ to ~/.config/northling/skins/, change its id and colors, then run northling skin <id>.
 - **Northling settings:** ~/.config/northling/northling.json, including pauseWhenCovered and pinned applications.
