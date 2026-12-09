@@ -50,8 +50,17 @@ Column {
             size: 12
             color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
         }
+        property real shown: value
+
+        Behavior on shown {
+            NumberAnimation {
+                duration: 700
+                easing.type: Easing.OutCubic
+            }
+        }
+
         Label {
-            text: `${Math.round(meter.value * 100)}%`
+            text: `${Math.round(meter.shown * 100)}%`
             size: 28
             bold: true
             color: meter.tint

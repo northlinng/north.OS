@@ -23,12 +23,50 @@ Column {
             text: Time.format("HH:mm")
             size: 82
             bold: true
+            transformOrigin: Item.Left
+            onTextChanged: pulse.restart()
+
+            SequentialAnimation {
+                id: pulse
+
+                NumberAnimation {
+                    target: big
+                    property: "scale"
+                    to: 1.07
+                    duration: 140
+                    easing.type: Easing.OutCubic
+                }
+                NumberAnimation {
+                    target: big
+                    property: "scale"
+                    to: 1
+                    duration: 520
+                    easing.type: Easing.OutElastic
+                    easing.amplitude: 1.1
+                }
+            }
         }
         Label {
+            id: secs
+
             anchors.baseline: big.baseline
             text: Time.format("ss")
             size: 24
             bold: true
+            transformOrigin: Item.BottomLeft
+            onTextChanged: tick.restart()
+
+            NumberAnimation {
+                id: tick
+
+                target: secs
+                property: "scale"
+                from: 1.3
+                to: 1
+                duration: 380
+                easing.type: Easing.OutBack
+                easing.overshoot: 2
+            }
             color: Colours.palette.m3tertiary
         }
     }

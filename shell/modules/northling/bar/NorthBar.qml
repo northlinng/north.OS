@@ -201,6 +201,7 @@ Item {
         spacing: 6
 
         Group {
+            order: 1
             Resources {}
             Media {
                 visible: root.roomy
@@ -208,12 +209,14 @@ Item {
         }
 
         Workspaces {
+            order: 2
             id: spaces
 
             screen: root.screen
         }
 
         Group {
+            order: 3
             pad: 8
             spacing: 6
 

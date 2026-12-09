@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Effects
 import Caelestia.Config
 import qs.components
+import qs.modules.northling
 import qs.services
 
 Item {
@@ -43,20 +44,104 @@ Item {
     y: homeY()
     z: drag.active ? 10 : 1
 
-    scale: drag.active ? 1.03 : 1
+    // появление: по очереди, из ближайшего края экрана, с пружинным перелётом
+    readonly property int order: Math.max(0, Store.catalog.findIndex(c => c.id === cardId))
+    readonly property real fromEdgeX: (defaultX + width / 2 < bounds.width / 2 ? -1 : 1) * 46
+    property real tilt: 0
+    property bool closing: false
 
-    Behavior on scale {
-        SpringAnimation {
-            spring: 4
-            damping: 0.3
+    Stagger {
+        id: pop
+
+        when: root.bounds.width > 0 && !root.closing
+        index: root.order
+        step: 90
+        duration: 620
+        overshoot: 1.1
+    }
+
+    opacity: closing ? 0 : pop.value
+    scale: (0.86 + 0.14 * pop.value) * (drag.active ? 1.045 : hover.hovered ? 1.012 : 1) * (closing ? 0.82 : 1)
+    rotation: tilt
+    transform: Translate {
+        x: (1 - pop.value) * root.fromEdgeX
+        y: drag.active ? -6 : hover.hovered ? -3 : 0
+
+        Behavior on y {
+            SpringAnimation {
+                spring: 6
+                damping: 0.35
+            }
         }
     }
 
-    NumberAnimation on opacity {
-        from: 0
-        to: 1
-        duration: 450
-        easing.type: Easing.OutCubic
+    Behavior on scale {
+        SpringAnimation {
+            spring: 5
+            damping: 0.32
+        }
+    }
+    Behavior on opacity {
+        enabled: root.closing
+        NumberAnimation {
+            duration: 200
+        }
+    }
+    Behavior on rotation {
+        SpringAnimation {
+            spring: 6
+            damping: 0.28
+        }
+    }
+
+    // карточка кренится в сторону движения и выправляется, когда её отпустили
+    property real lastX: x
+    onXChanged: {
+        if (drag.active)
+            tilt = Math.max(-7, Math.min(7, (x - lastX) * 0.55));
+        lastX = x;
+    }
+    Timer {
+        interval: 70
+        running: drag.active
+        repeat: true
+        onTriggered: root.tilt = 0
+    }
+
+    Timer {
+        id: gone
+
+        interval: 210
+        onTriggered: Store.setEnabled(root.cardId, false)
+    }
+
+    // мягкая тень, растёт, когда карточку держат
+    Rectangle {
+        anchors.fill: parent
+        anchors.topMargin: drag.active ? 14 : hover.hovered ? 8 : 4
+        anchors.leftMargin: 6
+        anchors.rightMargin: 6
+        radius: 26
+        z: -1
+        color: Qt.alpha("black", drag.active ? 0.34 : hover.hovered ? 0.24 : 0.14)
+
+        Behavior on anchors.topMargin {
+            NumberAnimation {
+                duration: 180
+                easing.type: Easing.OutCubic
+            }
+        }
+        Behavior on color {
+            ColorAnimation {
+                duration: 180
+            }
+        }
+        layer.enabled: true
+        layer.effect: MultiEffect {
+            blurEnabled: true
+            blur: 1
+            blurMax: 36
+        }
     }
 
     Rectangle {
@@ -165,7 +250,10 @@ Item {
                 anchors.fill: parent
                 anchors.margins: -6
                 cursorShape: Qt.PointingHandCursor
-                onClicked: Store.setEnabled(root.cardId, false)
+                onClicked: {
+                    root.closing = true;
+                    gone.start();
+                }
             }
         }
     }

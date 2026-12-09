@@ -1,5 +1,13 @@
 # Northling Arch Changelog
 
+## 0.9.0-rc.3: animation everywhere
+
+- Shared `Stagger` helper: things appear one after another with a springy overshoot.
+- Desktop cards slide in from the nearest screen edge, lift on hover, tilt toward the drag direction, cast a growing shadow and collapse on close.
+- Hardware percentages roll up, the clock pulses on minute change, seconds tick with a bounce.
+- Panel groups rise in sequence and spring under the cursor; the active workspace number bounces.
+- Overview, cheat sheet, wallpaper picker and player cascade in; dragged overview windows tilt; the player cover breathes and an equalizer dances while music plays.
+
 ## 0.9.0-rc.2
 
 - Readability fixes after a design/accessibility review of the screenshot: small card text is brighter and at least 12 px, denser card backing, brighter inactive workspace numbers, empty-reminders hint no longer clipped.

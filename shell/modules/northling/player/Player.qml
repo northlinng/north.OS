@@ -9,6 +9,7 @@ import Quickshell.Wayland
 import Quickshell.Services.Mpris
 import Caelestia.Config
 import qs.components
+import qs.modules.northling
 import qs.services
 
 Scope {
@@ -106,6 +107,37 @@ Scope {
                     }
                 }
 
+                // появление по частям: обложка, текст, ползунок, кнопки
+                Stagger {
+                    id: sCover
+
+                    when: win.visible
+                    index: 0
+                    overshoot: 1.5
+                }
+                Stagger {
+                    id: sInfo
+
+                    when: win.visible
+                    index: 1
+                    step: 70
+                }
+                Stagger {
+                    id: sSeek
+
+                    when: win.visible
+                    index: 2
+                    step: 70
+                }
+                Stagger {
+                    id: sBtns
+
+                    when: win.visible
+                    index: 3
+                    step: 70
+                    overshoot: 2
+                }
+
                 // размытая обложка как фон
                 Image {
                     id: backdrop
@@ -147,6 +179,26 @@ Scope {
 
                     x: 36
                     anchors.verticalCenter: parent.verticalCenter
+                    opacity: sCover.value
+                    scale: (0.8 + 0.2 * sCover.value) * (root.p?.isPlaying ? breathe : 1)
+                    rotation: (1 - sCover.value) * -8
+                    property real breathe: 1
+
+                    SequentialAnimation on breathe {
+                        running: root.p?.isPlaying ?? false
+                        loops: Animation.Infinite
+
+                        NumberAnimation {
+                            to: 1.018
+                            duration: 1400
+                            easing.type: Easing.InOutSine
+                        }
+                        NumberAnimation {
+                            to: 1
+                            duration: 1400
+                            easing.type: Easing.InOutSine
+                        }
+                    }
                     width: 328
                     height: 328
                     radius: 26
@@ -193,6 +245,10 @@ Scope {
                     y: 36
                     width: parent.width - x - 36
                     spacing: 6
+                    opacity: sInfo.value
+                    transform: Translate {
+                        x: (1 - sInfo.value) * 30
+                    }
 
                     StyledText {
                         width: parent.width
@@ -215,6 +271,50 @@ Scope {
                         text: root.p?.trackAlbum ?? ""
                         color: Colours.palette.m3onSurfaceVariant
                     }
+                    // эквалайзер: пляшет, пока играет музыка
+                    Row {
+                        spacing: 4
+                        height: 22
+
+                        Repeater {
+                            model: 5
+
+                            Rectangle {
+                                id: bar
+
+                                required property int index
+
+                                width: 5
+                                radius: 2.5
+                                anchors.bottom: parent.bottom
+                                color: Colours.palette.m3primary
+                                height: 5
+
+                                SequentialAnimation on height {
+                                    running: root.p?.isPlaying ?? false
+                                    loops: Animation.Infinite
+                                    onRunningChanged: if (!running)
+                                        bar.height = 5
+
+                                    NumberAnimation {
+                                        to: 8 + ((bar.index * 7) % 14)
+                                        duration: 260 + bar.index * 70
+                                        easing.type: Easing.InOutSine
+                                    }
+                                    NumberAnimation {
+                                        to: 22 - ((bar.index * 5) % 12)
+                                        duration: 330 + bar.index * 55
+                                        easing.type: Easing.InOutSine
+                                    }
+                                    NumberAnimation {
+                                        to: 5
+                                        duration: 240 + bar.index * 40
+                                        easing.type: Easing.InOutSine
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
 
                 // перемотка
@@ -227,6 +327,10 @@ Scope {
                     y: 190
                     width: info.width
                     height: 34
+                    opacity: sSeek.value
+                    transform: Translate {
+                        x: (1 - sSeek.value) * 30
+                    }
                     enabled: root.p?.canSeek ?? false
 
                     Rectangle {
@@ -296,6 +400,10 @@ Scope {
                     x: info.x
                     y: 252
                     spacing: 14
+                    opacity: sBtns.value
+                    transform: Translate {
+                        y: (1 - sBtns.value) * 26
+                    }
 
                     component Btn: Rectangle {
                         id: b

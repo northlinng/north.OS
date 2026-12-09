@@ -8,6 +8,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Caelestia.Config
 import qs.components
+import qs.modules.northling
 import qs.services
 
 Scope {
@@ -124,6 +125,21 @@ Scope {
                                 id: card
 
                                 required property var modelData
+                                required property int index
+
+                                Stagger {
+                                    id: pop
+
+                                    when: win.visible
+                                    index: card.index
+                                    step: 70
+                                }
+
+                                opacity: pop.value
+                                scale: 0.85 + 0.15 * pop.value
+                                transform: Translate {
+                                    y: (1 - pop.value) * 40
+                                }
 
                                 width: 400
                                 height: list.height + 64

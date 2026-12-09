@@ -10,6 +10,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Caelestia.Config
 import qs.components
+import qs.modules.northling
 import qs.services
 
 Scope {
@@ -124,6 +125,25 @@ Scope {
                             readonly property bool current: win.active === ws
                             property bool over: false
 
+                            Stagger {
+                                id: pop
+
+                                when: win.visible
+                                index: space.index
+                                step: 55
+                                overshoot: 1.1
+                            }
+
+                            opacity: pop.value
+                            scale: (0.8 + 0.2 * pop.value) * (over ? 1.02 : 1)
+
+                            Behavior on scale {
+                                SpringAnimation {
+                                    spring: 6
+                                    damping: 0.4
+                                }
+                            }
+
                             x: (index % win.columns) * (win.cellW + win.gap)
                             y: Math.floor(index / win.columns) * (win.cellH + win.gap)
                             width: win.cellW
@@ -197,8 +217,24 @@ Scope {
                             width: Math.max(24, o.size[0] * win.k)
                             height: Math.max(24, o.size[1] * win.k)
                             z: grab.drag.active ? 99 : 1
-                            scale: grab.drag.active ? 1.05 : grab.containsMouse ? 1.02 : 1
-                            opacity: grab.drag.active ? 0.85 : 1
+                            scale: (0.7 + 0.3 * appear.value) * (grab.drag.active ? 1.07 : grab.containsMouse ? 1.03 : 1)
+                            opacity: grab.drag.active ? 0.85 : appear.value
+                            rotation: grab.drag.active ? 2.5 : 0
+
+                            Behavior on rotation {
+                                SpringAnimation {
+                                    spring: 5
+                                    damping: 0.3
+                                }
+                            }
+                            Stagger {
+                                id: appear
+
+                                when: win.visible
+                                index: 6 + tile.idx * 2 + (tile.x > 0 ? 1 : 0)
+                                step: 40
+                                overshoot: 1.6
+                            }
 
                             Behavior on x {
                                 enabled: !grab.drag.active

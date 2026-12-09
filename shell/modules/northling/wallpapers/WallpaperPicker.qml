@@ -9,6 +9,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Caelestia.Config
 import qs.components
+import qs.modules.northling
 import qs.components.controls
 import qs.services
 
@@ -211,10 +212,23 @@ Scope {
                         id: cell
 
                         required property var modelData
+                        required property int index
                         readonly property bool current: Wallpapers.actualCurrent === modelData.path
 
                         width: grid.cellWidth
                         height: grid.cellHeight
+
+                        Stagger {
+                            id: pop
+
+                            when: win.visible
+                            index: (cell.index % grid.cols) + Math.floor(cell.index / grid.cols)
+                            step: 45
+                            overshoot: 1.2
+                        }
+
+                        opacity: pop.value
+                        scale: 0.88 + 0.12 * pop.value
 
                         Rectangle {
                             id: frame

@@ -112,7 +112,15 @@ Group {
                     text: item.ws
                     font.family: Tokens.font.body.medium.family
                     font.pixelSize: 14
+                    scale: item.current ? 1.28 : 1
                     font.weight: item.current ? Font.Black : Font.Bold
+
+                    Behavior on scale {
+                        SpringAnimation {
+                            spring: 7
+                            damping: 0.22
+                        }
+                    }
                     color: item.current ? Colours.palette.m3onPrimary : item.used ? Colours.palette.m3onSecondaryContainer : Qt.alpha(Colours.palette.m3onSurface, 0.62)
                 }
             }
