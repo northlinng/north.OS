@@ -150,6 +150,7 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(HOME .. "/.local/bin/northling-skin n
 hl.bind(mainMod .. " + R", hl.dsp.global("caelestia:launcher"))       -- лаунчер (> действия)
 hl.bind(mainMod .. " + A", hl.dsp.global("caelestia:dashboard"))      -- дашборд: погода, плеер, нагрузка
 hl.bind(mainMod .. " + N", hl.dsp.global("caelestia:sidebar"))        -- уведомления
+hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("caelestia shell cheatsheet toggle"))   -- шпаргалка по клавишам
 hl.bind(mainMod .. " + K", hl.dsp.global("caelestia:showall"))        -- все панели
 hl.bind(mainMod .. " + U", hl.dsp.global("caelestia:utilities"))      -- быстрые утилиты
 hl.bind(mainMod .. " + L", hl.dsp.global("caelestia:lock"))           -- блокировка

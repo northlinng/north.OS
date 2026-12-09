@@ -1,5 +1,10 @@
 # Northling Arch Changelog
 
+## 0.4.0-alpha.4
+
+- Removed the "Desktop / Desk 1" label; workspaces now show numbers. Panel spacing evened out (all buttons 40 px, edges 10 px).
+- Full-screen keyboard shortcut cheat sheet on Super+/ (idea from end-4/dots-hyprland).
+
 ## 0.4.0-alpha.3
 
 - Removed pinned-app icons from the panel (Super+R is enough); `northling skin dock` is gone.

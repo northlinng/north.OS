@@ -109,8 +109,8 @@ Item {
 
         signal clicked
 
-        width: 38
-        height: 38
+        width: 40
+        height: 40
         radius: width / 2
         color: "transparent"
 
@@ -132,15 +132,15 @@ Item {
         id: left
 
         anchors.left: parent.left
-        anchors.leftMargin: 12
+        anchors.leftMargin: 10
         anchors.verticalCenter: parent.verticalCenter
         spacing: 10
 
         // «n.» — лавандовая плитка с прозрачной вырезанной буквой
         Item {
             anchors.verticalCenter: parent.verticalCenter
-            width: 38
-            height: 38
+            width: 40
+            height: 40
             scale: start.pressed ? 0.9 : start.containsMouse || root.screenState.launcher ? 1.08 : 1
 
             Behavior on scale {
@@ -154,7 +154,7 @@ Item {
                 id: tile
 
                 anchors.fill: parent
-                radius: 13
+                radius: 14
                 color: "#b9a7ff"
                 layer.enabled: true
                 layer.effect: MultiEffect {
@@ -190,13 +190,6 @@ Item {
                 cursorShape: Qt.PointingHandCursor
                 onClicked: root.screenState.launcher = !root.screenState.launcher
             }
-        }
-
-        FocusedWindow {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: width > 80
-            width: Math.min(260, center.x - left.x - 38 - 40)
-            screen: root.screen
         }
     }
 
@@ -272,7 +265,7 @@ Item {
 
     Row {
         anchors.right: parent.right
-        anchors.rightMargin: 12
+        anchors.rightMargin: 10
         anchors.verticalCenter: parent.verticalCenter
         spacing: 8
 

@@ -11,6 +11,7 @@ import "modules/background"
 import "modules/areapicker"
 import "modules/lock"
 import "modules/northling"
+import "modules/northling/cheatsheet"
 import QtQuick
 import Quickshell
 import qs.services
@@ -33,6 +34,7 @@ ShellRoot {
     Drawers {}
     // Northling
     NorthIpc {}
+    Cheatsheet {}
     AreaPicker {}
     Lock {
         id: lock

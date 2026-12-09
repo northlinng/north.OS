@@ -106,11 +106,12 @@ Group {
                 cursorShape: Qt.PointingHandCursor
                 onClicked: Hypr.focusWorkspace(ws)
 
-                Rectangle {
+                Text {
                     anchors.centerIn: parent
-                                        width: item.current ? 8 : item.used ? 7 : 5
-                    height: width
-                    radius: width / 2
+                    text: item.ws
+                    font.family: Tokens.font.body.medium.family
+                    font.pixelSize: 14
+                    font.weight: item.current ? Font.Black : Font.Bold
                     color: item.current ? Colours.palette.m3onPrimary : item.used ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3outline
                 }
             }
