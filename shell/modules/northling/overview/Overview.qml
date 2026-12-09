@@ -283,7 +283,7 @@ Scope {
                                     win.dragFrom = -1;
                                     win.dragTo = -1;
                                     if (e.button === Qt.LeftButton && drag.active && to !== -1 && to !== tile.o.workspace.id)
-                                        root.cmd(`hl.dsp.window.move({ workspace = ${to}, follow = false, window = "address:${tile.address}" })`, `movetoworkspacesilent ${to},address:${tile.address}`);
+                                        root.cmd(`hl.dsp.window.move({ workspace = "${to}", follow = false, window = "address:${tile.address}" })`, `movetoworkspacesilent ${to},address:${tile.address}`);
                                     tile.settle();
                                 }
                                 onClicked: e => {
