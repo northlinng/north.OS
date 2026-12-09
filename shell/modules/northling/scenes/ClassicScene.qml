@@ -116,7 +116,7 @@ Scene {
     Repeater {
         id: bubbles
 
-        model: root.overArt ? 9 : 22
+        model: root.overArt ? 0 : 22
 
         Item {
             id: bubble

@@ -55,6 +55,12 @@ Singleton {
             on: true
         },
         {
+            id: "focus",
+            title: "Помодоро",
+            icon: "timer",
+            on: false
+        },
+        {
             id: "pop",
             title: "Пупырка",
             icon: "bubble_chart",

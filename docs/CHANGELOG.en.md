@@ -1,5 +1,10 @@
 # Northling Arch Changelog
 
+## 0.9.0-rc.4
+
+- Removed the bubbles floating over the Classic artwork.
+- New "Pomodoro" desktop card (idea from end-4/dots-hyprland): ring, 25/5/15 minute phases, notification at the end. Off by default, enable via right-click on the desktop.
+
 ## 0.9.0-rc.3: animation everywhere
 
 - Shared `Stagger` helper: things appear one after another with a springy overshoot.

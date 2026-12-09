@@ -164,10 +164,21 @@ Item {
             }
         }
         Slot {
+            id: focusSlot
+
+            widget: "focus"
+            cardX: area.width - 704
+            cardY: area.above(focusSlot, area.fromBottom(quoteSlot))
+            cardWidth: 300
+            body: Component {
+                PomodoroWidget {}
+            }
+        }
+        Slot {
             id: popSlot
 
             widget: "pop"
-            cardX: area.width - 704
+            cardX: area.width - 1052
             cardY: area.above(popSlot, area.fromBottom(quoteSlot))
             body: Component {
                 PopWidget {}
