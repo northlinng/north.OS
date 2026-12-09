@@ -1,4 +1,5 @@
-// Нижняя панель: меню и рабочие столы слева, приложения в центре, трей, статус и часы справа.
+// Нижняя панель группами-пилюлями (раскладка по мотивам end-4/dots-hyprland):
+// меню, приложения и окно слева; железо с музыкой, столы и часы с кнопками в центре; трей и статус справа.
 // Всплывашки (звук, сеть, меню трея) — штатные из оболочки, открываются наведением.
 pragma ComponentBehavior: Bound
 
@@ -23,6 +24,10 @@ Item {
     required property ScreenState screenState
     required property BarPopouts.Wrapper popouts
 
+    // на узких мониторах прячем второстепенное
+    readonly property bool roomy: width >= 1700
+    readonly property bool medium: width >= 1400
+
     readonly property var statusIds: Config.bar.statusIcons.values.filter(e => e.enabled).map(e => e.id)
 
     function closeTray(): void {
@@ -46,7 +51,8 @@ Item {
     // колесо: над столами — переключать, справа — громкость, слева — яркость
     function handleWheel(x: real, angleDelta: point): void {
         const up = angleDelta.y > 0;
-        if (x >= left.x && x <= left.x + left.width) {
+        const ws = root.mapToItem(spaces, x, 0).x;
+        if (ws >= 0 && ws <= spaces.width) {
             const id = Hypr.monitorFor(screen)?.activeWorkspace?.id ?? 1;
             if (!up || id > 1)
                 Hypr.focusWorkspace(id + (up ? -1 : 1));
@@ -66,6 +72,32 @@ Item {
 
         width: 32
         height: 34
+    }
+
+    component ToolButton: Rectangle {
+        id: tool
+
+        property alias icon: glyph.text
+        property bool active: false
+
+        signal clicked
+
+        width: 28
+        height: 28
+        radius: 14
+        color: active ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3onSurface, 0.07)
+
+        StateLayer {
+            radius: parent.radius
+            onClicked: tool.clicked()
+        }
+        MaterialIcon {
+            id: glyph
+
+            anchors.centerIn: parent
+            color: tool.active ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+            fill: tool.active ? 1 : 0
+        }
     }
 
     component RoundButton: Rectangle {
@@ -99,45 +131,123 @@ Item {
         id: left
 
         anchors.left: parent.left
-        anchors.leftMargin: 14
+        anchors.leftMargin: 12
         anchors.verticalCenter: parent.verticalCenter
         spacing: 10
 
-        Rectangle {
+        // «n.» — наш логотип вместо кнопки «Пуск»
+        Item {
+            anchors.verticalCenter: parent.verticalCenter
             width: 40
             height: 40
-            radius: 15
-            color: root.screenState.launcher ? Colours.palette.m3primary : Colours.palette.m3primaryContainer
-            anchors.verticalCenter: parent.verticalCenter
+            scale: start.pressed ? 0.9 : start.containsMouse || root.screenState.launcher ? 1.08 : 1
 
-            Behavior on color {
-                CAnim {}
+            Behavior on scale {
+                SpringAnimation {
+                    spring: 5
+                    damping: 0.25
+                }
             }
 
-            StateLayer {
-                radius: parent.radius
+            Image {
+                anchors.fill: parent
+                source: Qt.resolvedUrl(Quickshell.shellPath("assets/northling-logo.svg"))
+                sourceSize: Qt.size(80, 80)
+            }
+            MouseArea {
+                id: start
+
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
                 onClicked: root.screenState.launcher = !root.screenState.launcher
-            }
-
-            StyledText {
-                anchors.centerIn: parent
-                text: NorthConfig.phrases ? ":3" : "n"
-                color: root.screenState.launcher ? Colours.palette.m3onPrimary : Colours.palette.m3onPrimaryContainer
-                font: Tokens.font.title.builders.medium.weight(Font.Bold).build()
             }
         }
 
-        Workspaces {
+        AppsRow {
+            id: apps
+
             anchors.verticalCenter: parent.verticalCenter
+            visible: NorthConfig.dockEnabled
+            screenState: root.screenState
+        }
+
+        FocusedWindow {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: width > 80
+            width: Math.min(260, center.x - left.x - 40 - (apps.visible ? apps.width : 0) - 40)
             screen: root.screen
         }
     }
 
-    AppsRow {
+    Row {
+        id: center
+
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        visible: NorthConfig.dockEnabled
-        screenState: root.screenState
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 6
+
+        Group {
+            Resources {}
+            Media {
+                visible: root.roomy
+            }
+        }
+
+        Workspaces {
+            id: spaces
+
+            screen: root.screen
+        }
+
+        Group {
+            pad: 8
+            spacing: 6
+
+            // часы: клик открывает дашборд (календарь, погода, плеер)
+            Item {
+                width: clock.implicitWidth + 12
+                height: parent.height
+
+                StyledText {
+                    id: clock
+
+                    anchors.centerIn: parent
+                    text: `${Time.format("hh:mm")}${root.medium ? " • " + Time.date.toLocaleDateString(Qt.locale(), "ddd, d MMM") : ""}`
+                    font: Tokens.font.body.builders.small.weight(Font.Bold).build()
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.screenState.dashboard = !root.screenState.dashboard
+                }
+            }
+
+            Row {
+                visible: root.medium
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 2
+
+                ToolButton {
+                    icon: "screenshot_region"
+                    onClicked: Quickshell.execDetached([`${NorthConfig.bin}/northling-screenshot`, "area"])
+                }
+                ToolButton {
+                    icon: "palette"
+                    onClicked: Quickshell.execDetached([`${NorthConfig.bin}/northling-skin`, "next"])
+                }
+                ToolButton {
+                    icon: "coffee"
+                    active: IdleInhibitor.enabled
+                    onClicked: IdleInhibitor.enabled = !IdleInhibitor.enabled
+                }
+                ToolButton {
+                    icon: "sports_esports"
+                    active: GameMode.enabled
+                    onClicked: GameMode.enabled = !GameMode.enabled
+                }
+            }
+        }
     }
 
     Row {
@@ -176,8 +286,8 @@ Item {
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             width: status.width + 14
-            height: 34
-            radius: height / 2
+            height: 40
+            radius: 14
             color: Colours.tPalette.m3surfaceContainer
 
             // клик по статусу — быстрые переключатели
@@ -255,36 +365,6 @@ Item {
                         anchors.centerIn: parent
                         colour: Colours.palette.m3secondary
                     }
-                }
-            }
-        }
-
-        // часы: клик открывает дашборд (календарь, погода, плеер)
-        Item {
-            anchors.verticalCenter: parent.verticalCenter
-            width: clock.width + 18
-            height: 42
-
-            StateLayer {
-                radius: Tokens.rounding.large
-                onClicked: root.screenState.dashboard = !root.screenState.dashboard
-            }
-
-            Column {
-                id: clock
-
-                anchors.centerIn: parent
-
-                StyledText {
-                    anchors.right: parent.right
-                    text: Time.format("hh:mm")
-                    font: Tokens.font.body.builders.medium.weight(Font.Bold).build()
-                }
-                StyledText {
-                    anchors.right: parent.right
-                    text: Time.date.toLocaleDateString(Qt.locale(), "ddd, d MMM")
-                    color: Colours.palette.m3onSurfaceVariant
-                    font: Tokens.font.label.small
                 }
             }
         }

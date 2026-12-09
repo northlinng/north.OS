@@ -11,7 +11,7 @@
 
 A custom Arch Linux + Hyprland desktop environment built around a unified QML shell instead of a collection of separate panels and menus.
 
-**Version:** 0.4.0-alpha.1
+**Version:** 0.4.0-alpha.2
 
 > **Alpha status:** this release has not yet been run on a physical Arch Linux + Hyprland installation. The shell has been checked on a virtual display. The previous version is available in the [old branch](../../tree/old).
 
@@ -30,7 +30,7 @@ A custom Arch Linux + Hyprland desktop environment built around a unified QML sh
 | Reminders | "15m tea", "18:30 call" or a plain note |
 | Bubble wrap | It pops |
 
-**Right-click an empty spot** to toggle widgets, change the wallpaper or the skin. Drag a widget by its header. Reminders and bubble wrap are off by default.
+**Right-click an empty spot** to toggle widgets, change the wallpaper or the skin; the cross on a card hides it. Drag a widget by its header. The left column holds clock, session, system and reminders; quotes, sandbox and bubble wrap sit bottom right. Bubble wrap is off by default.
 
 App time is counted from the active window (three idle minutes are not counted), stays on your computer and resets at logout. Weather locates your city by IP; set services.weatherLocation in shell.json to override. The widget interface is in Russian.
 
@@ -53,7 +53,7 @@ Switch skins with **Super+T**, **Super+R → >skin**, or northling skin sea. Ani
 ## Components
 
 - **Northling Shell** (shell/): a fork of [caelestia-shell](https://github.com/caelestia-dots/shell) 2.5.0. It provides the panel, launcher, dashboard, notifications, wallpapers and lock screen. Northling-specific modules are in shell/modules/northling/.
-- **Bottom panel:** workspaces and application menu on the left, applications in the center, system tray and status on the right. Icons enlarge on hover; right-click pins or unpins an application.
+- **Bottom panel** (layout inspired by [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)): the "n." menu button, pinned apps and the focused window on the left; CPU/memory rings, now playing, workspaces with app icons, clock and quick toggles in the center; tray and status on the right.
 - **Launcher:** >pkg searches repositories and AUR, >clip opens clipboard history, >skin selects skins and >calc opens the calculator.
 - **Motion:** panels use spring animations; windows gently wobble while being dragged.
 

@@ -52,7 +52,7 @@ Singleton {
             id: "notes",
             title: "Напоминалки",
             icon: "checklist",
-            on: false
+            on: true
         },
         {
             id: "pop",

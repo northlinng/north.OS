@@ -1,4 +1,4 @@
-// Значки приложений в центре панели: закреплённые и запущенные.
+// Закреплённые и запущенные приложения рядом с «n.»: закреплённые и запущенные.
 // Клик — открыть/переключиться, средняя кнопка — новое окно, правая — закрепить/открепить.
 pragma ComponentBehavior: Bound
 
@@ -17,7 +17,7 @@ Item {
 
     property ScreenState screenState
 
-    readonly property int iconSize: 36
+    readonly property int iconSize: 30
     readonly property int step: iconSize + 12
     property real pointer: -1000
 

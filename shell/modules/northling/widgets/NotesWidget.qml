@@ -13,7 +13,7 @@ Column {
 
     ListView {
         width: root.wide
-        height: Math.min(contentHeight, 170)
+        height: Math.min(contentHeight, 86)
         clip: true
         spacing: 4
         model: Store.notes

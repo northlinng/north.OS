@@ -45,6 +45,21 @@ Item {
         scale: root.uiScale
         transformOrigin: Item.TopLeft
 
+        // колонки складываются по настоящей высоте: выключенный виджет не оставляет дыру
+        function below(slot: Loader, fallback: real): real {
+            const card = slot.item as Item;
+            return card ? card.y + card.height + 8 : fallback;
+        }
+
+        function fromBottom(slot: Loader): real {
+            return area.height - ((slot.item as Item)?.height ?? 0) - 10;
+        }
+
+        function above(slot: Loader, floor: real): real {
+            const base = quoteSlot.item ? floor : area.height - 2;
+            return base - ((slot.item as Item)?.height ?? 0) - 8;
+        }
+
         component Slot: Loader {
             id: slot
 
@@ -74,43 +89,65 @@ Item {
             }
         }
 
-        // По умолчанию всё слева: на обоях «Классики» там небо, а герои справа
+        // Расстановка по схеме хозяина: слева колонка «часы, сессия, железо», под ними
+        // напоминалки; справа снизу цитаты, над ними песочница и пупырка. Погода — справа сверху.
         Slot {
+            id: clockSlot
+
             widget: "clock"
-            cardX: 28
-            cardY: 28
+            cardX: 16
+            cardY: 12
             body: Component {
                 ClockWidget {}
             }
         }
         Slot {
+            id: sessionSlot
+
             widget: "session"
-            cardX: 28
-            cardY: 292
+            cardX: 16
+            cardY: area.below(clockSlot, 12)
             body: Component {
                 SessionWidget {}
             }
         }
         Slot {
-            widget: "weather"
-            cardX: 384
-            cardY: 28
-            body: Component {
-                WeatherWidget {}
-            }
-        }
-        Slot {
+            id: statsSlot
+
             widget: "stats"
-            cardX: 28
-            cardY: 600
+            cardX: 16
+            cardY: area.below(sessionSlot, area.below(clockSlot, 12))
             body: Component {
                 StatsWidget {}
             }
         }
         Slot {
+            id: notesSlot
+
+            widget: "notes"
+            cardX: 16
+            cardY: area.fromBottom(notesSlot)
+            body: Component {
+                NotesWidget {}
+            }
+        }
+        Slot {
+            id: quoteSlot
+
+            widget: "quote"
+            cardX: area.width - 456
+            cardY: area.fromBottom(quoteSlot)
+            cardWidth: 440
+            body: Component {
+                QuoteWidget {}
+            }
+        }
+        Slot {
+            id: sandSlot
+
             widget: "sand"
-            cardX: 384
-            cardY: 272
+            cardX: area.width - 356
+            cardY: area.above(sandSlot, area.fromBottom(quoteSlot))
             body: Component {
                 SandWidget {
                     running: !root.covered && !GameMode.enabled
@@ -118,28 +155,23 @@ Item {
             }
         }
         Slot {
-            widget: "quote"
-            cardX: 384
-            cardY: area.height - 180
-            cardWidth: 520
-            body: Component {
-                QuoteWidget {}
-            }
-        }
-        Slot {
-            widget: "notes"
-            cardX: area.width - 368
-            cardY: 28
-            body: Component {
-                NotesWidget {}
-            }
-        }
-        Slot {
+            id: popSlot
+
             widget: "pop"
-            cardX: area.width - 368
-            cardY: 330
+            cardX: area.width - 704
+            cardY: area.above(popSlot, area.fromBottom(quoteSlot))
             body: Component {
                 PopWidget {}
+            }
+        }
+        Slot {
+            id: weatherSlot
+
+            widget: "weather"
+            cardX: area.width - 356
+            cardY: 12
+            body: Component {
+                WeatherWidget {}
             }
         }
 

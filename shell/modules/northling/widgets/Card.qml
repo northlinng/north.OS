@@ -21,6 +21,7 @@ Item {
     property string icon
     readonly property var saved: Store.position(cardId)
     readonly property real pad: 18
+    readonly property real foot: 12
 
     default property alias content: body.data
 
@@ -33,7 +34,7 @@ Item {
     }
 
     width: 340
-    height: header.height + body.height + pad * 2
+    height: header.height + body.height + foot * 2
     x: homeX()
     y: homeY()
     z: drag.active ? 10 : 1
@@ -100,7 +101,7 @@ Item {
         id: header
 
         x: root.pad
-        y: 8
+        y: 6
         width: root.width - root.pad * 2
         height: 26
 

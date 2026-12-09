@@ -1,5 +1,10 @@
 # Northling Arch Changelog
 
+## 0.4.0-alpha.2
+
+- Rebuilt the bottom panel in grouped pills: "n." menu button, focused window, CPU/memory rings, now playing, workspaces with app icons, quick toggles.
+- New widget layout: left column with reminders under it, quotes and toys bottom right. Reminders are on by default.
+
 ## 0.4.0-alpha.1
 
 - Added desktop widgets: clock, weather, session and top apps, system stats, quotes, sandbox, reminders and bubble wrap.
