@@ -1,5 +1,10 @@
 # Northling Arch Changelog
 
+## 0.9.0-rc.1: first release candidate for live testing
+
+Everything on the roadmap that can be written without a live machine is done: panel, desktop cards, 5 skins, workspace overview, cheat sheet, wallpaper picker, player, settings, terminal. Lock screen, session menu and volume/brightness indicators come from Caelestia and follow the skin.
+Not verified on real Hyprland: the package build, windows in the overview, the player with music, blur, the lock screen. If something is broken, send `northling diag`.
+
 ## 0.5.0-alpha.2
 
 - Settings window (Super+I, or right-click the desktop > Settings): Caelestia's Nexus (network, audio, Bluetooth, apps, wallpapers) plus our own "Northling" page: skins, glass, live scenes, cute phrases, motion, desktop cards, quick windows.
