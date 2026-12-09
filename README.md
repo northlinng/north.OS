@@ -1,78 +1,102 @@
-# Northling Arch :3
+<p align="center"><img src="banner.svg" alt="Northling Arch — a custom desktop environment for Arch Linux" width="100%"></p>
 
-Arch Linux + Hyprland с одной оболочкой на QML вместо набора отдельных панелей и меню.
-**Версия 0.3.0-alpha.1.** Это альфа: на настоящем Arch с Hyprland её ещё не запускали, оболочка проверялась на виртуальном экране. Прежняя версия лежит в ветке [`old`](../../tree/old).
+<p align="center">
+  <img src="https://img.shields.io/badge/Arch%20Linux-supported-8686fe?style=flat-square&logo=archlinux&logoColor=white" alt="Arch Linux">
+  <img src="https://img.shields.io/badge/Hyprland-desktop-ae86fe?style=flat-square" alt="Hyprland">
+  <img src="https://img.shields.io/badge/QML-shell-86aefe?style=flat-square" alt="QML">
+  <img src="https://img.shields.io/badge/status-alpha-8686fe?style=flat-square" alt="Alpha">
+</p>
 
-![Пять скинов](docs/skins.jpg)
+# Northling Arch
 
-## Пять скинов
-| Скин | Что на рабочем столе | Что можно делать мышкой | Шрифт |
+A custom Arch Linux + Hyprland desktop environment built around a unified QML shell instead of a collection of separate panels and menus.
+
+**Version:** 0.3.0-alpha.1
+
+> **Alpha status:** this release has not yet been run on a physical Arch Linux + Hyprland installation. The shell has been checked on a virtual display. The previous version is available in the [old branch](../../tree/old).
+
+![Northling Arch desktop skins](docs/skins.jpg)
+
+## Desktop skins
+
+| Skin | Desktop scene | Pointer interaction | Typeface |
 |---|---|---|---|
-| **Классика** | пузыри и облака | пузыри уворачиваются, клик лопает их в сердечки и `nya~` | Nunito |
-| **Космос** | звёзды с параллаксом, планета | клик запускает комету | Unbounded + Nunito |
-| **Море** | волны и кораблик, небо по времени суток | вода тянется за курсором, клик пускает круги, кораблик плывёт туда | Comfortaa |
-| **Минимализм** | ровный фон и пятно света | свет идёт за курсором; все цвета настраиваются | Rubik |
-| **Арт** | лист бумаги и самолётики | рисуй мышкой, клик ставит кляксу | Caveat + Nunito |
+| **Classic** | Bubbles and clouds | Bubbles dodge the pointer; clicking pops them into hearts | Nunito |
+| **Space** | Parallax stars and a planet | Clicking launches a comet | Unbounded + Nunito |
+| **Sea** | Waves, a small ship and time-aware sky | Water follows the pointer; clicking creates ripples | Comfortaa |
+| **Minimal** | Solid background and a soft light spot | The light follows the pointer; colors are configurable | Rubik |
+| **Art** | Paper sheet and paper planes | Draw with the pointer; clicking adds a paint spot | Caveat + Nunito |
 
-Скин меняет палитру, шрифты, скругления, характер пружин и рамки окон. Переключить: **Super+T** (по кругу), **Super+R → `>skin`** или `northling skin sea`.
+Each skin changes the palette, typefaces, corner radius, spring behavior and window borders.
 
-Живой фон замирает, когда на столе есть окна.
+Switch skins with **Super+T**, **Super+R → >skin**, or northling skin sea. Animated backgrounds pause while windows are open.
 
-## Что внутри
-- **Northling Shell** (`shell/`): форк [caelestia-shell](https://github.com/caelestia-dots/shell) 2.5.0: панель, лаунчер, дашборд, уведомления, обои, блокировка. Наше лежит в `shell/modules/northling/`.
-- **Панель снизу:** меню и рабочие столы слева, приложения в центре, трей, статус и часы справа. Значки увеличиваются под курсором, правая кнопка закрепляет и открепляет.
-  Клик по часам открывает дашборд, по статусу или в самый правый нижний угол экрана — быстрые переключатели.
-- **Лаунчер:** `>pkg имя` ищет в репозиториях и AUR, `>clip` история буфера, `>skin` скины, `>calc` калькулятор.
-- **Желе:** панели пружинят, окна колышутся при перетаскивании.
+## Components
 
-## Установка
-Только из TTY (Ctrl+Alt+F3):
+- **Northling Shell** (shell/): a fork of [caelestia-shell](https://github.com/caelestia-dots/shell) 2.5.0. It provides the panel, launcher, dashboard, notifications, wallpapers and lock screen. Northling-specific modules are in shell/modules/northling/.
+- **Bottom panel:** workspaces and application menu on the left, applications in the center, system tray and status on the right. Icons enlarge on hover; right-click pins or unpins an application.
+- **Launcher:** >pkg searches repositories and AUR, >clip opens clipboard history, >skin selects skins and >calc opens the calculator.
+- **Motion:** panels use spring animations; windows gently wobble while being dragged.
 
-```sh
-git clone https://github.com/northlinng/nyarch && cd nyarch
-bash install.sh --dry-run   # посмотреть, что будет
-bash install.sh
-```
+## Installation
 
-Оболочка собирается из исходников (`paru -Bi`), первый раз это долго. Если сборка упала, конфиги не меняются.
+Run the installer from a TTY (for example, press Ctrl+Alt+F3):
 
-**Уже стоит прежняя версия:** тоже из TTY, `northling update --full`.
+    git clone https://github.com/northlinng/nyarch
+    cd nyarch
+    bash install.sh --dry-run   # inspect the planned changes
+    bash install.sh
 
-## Клавиши
-| Клавиши | Действие |
+The shell is built from source with paru -Bi; the first build may take some time. If the build fails, existing configuration files are left unchanged.
+
+To update an existing installation, use a TTY and run:
+
+    northling update --full
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
 |---|---|
-| Super+R | Лаунчер (`>` действия) |
-| Super+T | Следующий скин |
-| Super+V | Буфер обмена |
-| Super+A | Дашборд |
-| Super+N | Уведомления |
-| Super+L | Блокировка |
-| Super+Q / E / C | Терминал / файлы / закрыть |
-| Super+G | Игровой режим |
-| Print / Shift+Print | Скриншот области / экрана |
-| Ctrl+Alt+Del | Меню питания |
-| Ctrl+Super+Alt+R | Перезапуск оболочки |
+| Super+R | Launcher |
+| Super+T | Next skin |
+| Super+V | Clipboard history |
+| Super+A | Dashboard |
+| Super+N | Notifications |
+| Super+L | Lock screen |
+| Super+Q / E / C | Terminal / Files / Close window |
+| Super+G | Game mode |
+| Print / Shift+Print | Screenshot area / full screen |
+| Ctrl+Alt+Del | Session power menu |
+| Ctrl+Super+Alt+R | Restart the shell |
 
-## Настройка
-```sh
-northling skin color primary '#ff8800'   # background text primary secondary tertiary
-northling skin mode light                # светлый Минимализм
-northling skin motion jelly              # soft | bouncy | jelly | auto
-northling skin live off                  # статичный фон
-northling skin phrases off               # без каомодзи
-northling skin dock off                  # убрать значки приложений из панели
-```
+## Configuration
 
-- Свой скин: скопируй любой JSON из `skins/` в `~/.config/northling/skins/`, поменяй `id` и цвета, потом `northling skin <id>`.
-- Настройки Northling: `~/.config/northling/northling.json` (в том числе `pauseWhenCovered` и закреплённые в панели приложения).
-- Свои обои из лаунчера (`>wallpaper`) выключают живую сцену. Вернуть: выбрать скин заново.
-- Настройки оболочки: `~/.config/caelestia/shell.json`.
+    northling skin color primary '#8686fe'
+    northling skin mode light
+    northling skin motion jelly
+    northling skin live off
+    northling skin phrases off
+    northling skin dock off
 
-## Команды
-`northling update [--full]` · `skin` · `pkg` · `doctor` · `diag` · `wallpaper` · `shell restart|rebuild|log` · `snapshot` · `sddm` · `boot` · `sound` · `gamemode`
+- **Custom skins:** copy a JSON file from skins/ to ~/.config/northling/skins/, change its id and colors, then run northling skin <id>.
+- **Northling settings:** ~/.config/northling/northling.json, including pauseWhenCovered and pinned applications.
+- **Custom wallpapers:** choose one from the launcher with >wallpaper. Selecting a skin again restores its live scene.
+- **Shell settings:** ~/.config/caelestia/shell.json.
 
-## Откат
-`bash uninstall.sh` вернёт прежние файлы из бэкапа. Бэкапы: `~/.local/share/northling/backups/`.
+## Commands
 
-## Лицензии
-`shell/` под [GPL-3.0](shell/LICENSE) (код caelestia-shell). Шрифты в `assets/fonts/` под SIL OFL (тексты рядом). Остальное под [MIT](LICENSE).
+northling update [--full] · skin · pkg · doctor · diag · wallpaper · shell restart|rebuild|log · snapshot · sddm · boot · sound · gamemode
+
+## Changelog
+
+See [docs/CHANGELOG.en.md](docs/CHANGELOG.en.md) for the English release history.
+
+## Rollback
+
+Run bash uninstall.sh to restore the previous files from the backup. Backups are stored in ~/.local/share/northling/backups/.
+
+## Licensing
+
+- shell/ is licensed under [GPL-3.0](shell/LICENSE) (upstream caelestia-shell code).
+- Fonts in assets/fonts/ are licensed under SIL OFL; license texts are included alongside them.
+- The remaining project files are licensed under [MIT](LICENSE).

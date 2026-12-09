@@ -1,32 +1,22 @@
-# Защита пользовательских конфигов Zsh
+# Protection of User Zsh Configuration
 
-Northling Arch считает следующие файлы личными пользовательскими настройками:
+Northling Arch treats the following files as personal user configuration:
 
-- `~/.zshrc`
-- `~/.p10k.zsh`
-- `~/.p10k.northling.zsh`
-- `~/.zshrc.local`
+- ~/.zshrc
+- ~/.p10k.zsh
+- ~/.p10k.northling.zsh
+- ~/.zshrc.local
 
-Установщик управляет только шаблонами из репозитория: `dotfiles/zsh/zshrc`
-и `dotfiles/zsh/p10k.zsh`. Они устанавливаются с политикой `seed`:
-создаются при первой установке, но если пользователь изменил установленный
-файл, последующие установки и обновления оставляют его без изменений.
-Файлы `.p10k.northling.zsh` и `.zshrc.local` репозиторий вообще не разворачивает.
+The installer manages only the repository templates dotfiles/zsh/zshrc and dotfiles/zsh/p10k.zsh. They use the seed policy: files are created during the first installation, but if a user edits an installed file, later installations and updates leave it unchanged.
 
-Шаблон Zsh сначала загружает `~/.p10k.northling.zsh`, а если его нет —
-использует `~/.p10k.zsh`. Дополнительные пользовательские команды загружаются
-из `~/.zshrc.local`.
+The repository does not deploy .p10k.northling.zsh or .zshrc.local.
 
-Перед обновлением `northling update` создаёт архив со снимком конфигов проекта
-и всеми существующими личными Zsh-файлами из списка выше. Домашние файлы
-попадают в каталог `home/`, а файлы XDG Config — в `config/` внутри архива
-в `~/.local/share/northling/backups/`.
+The Zsh template loads ~/.p10k.northling.zsh first and falls back to ~/.p10k.zsh when the preferred file is missing. Additional user commands are loaded from ~/.zshrc.local.
 
-Проверка снимка:
+Before northling update runs, it creates an archive containing a snapshot of project configuration and every existing personal Zsh file listed above. Home-directory files are stored under home/; XDG Config files are stored under config/ inside the archive in ~/.local/share/northling/backups/.
 
-```bash
-bash tests/test-zsh-snapshot.sh
-```
+## Verify the snapshot
 
-Архив — это страховочная копия. Обновлятор не восстанавливает из него файлы
-и не перезаписывает пользовательские настройки.
+    bash tests/test-zsh-snapshot.sh
+
+The archive is a safety backup only. The updater does not restore files from it or overwrite user configuration.

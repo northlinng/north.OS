@@ -1,0 +1,27 @@
+# Northling Arch Changelog
+
+## 0.3.0-alpha.2
+
+- Moved the panel from the left side to the bottom.
+- Audio, network and system-tray popups now open above the panel.
+- Removed the separate dock; application launchers now live in the center of the panel.
+
+## 0.3.0-alpha.1
+
+- Added five skins: Classic, Space, Sea, Minimal and Art, each with an interactive live background.
+- Added skin switching through northling skin, Super+T and the >skin launcher action.
+- Added a spring-animated dock with icon magnification.
+- Added launcher search and package installation from repositories and AUR through >pkg.
+- Added clipboard history through >clip and custom launcher actions.
+- Bundled Nunito, Comfortaa, Unbounded, Rubik and Caveat fonts.
+- Fixed caelestia wallpaper failing with the Northling color scheme.
+- Prevented the Caelestia CLI from recoloring GTK, Qt, terminal and other applications.
+
+## 0.2.0-alpha.1
+
+- Consolidated the desktop into a single shell based on caelestia-shell 2.5.0, packaged as northling-shell.
+- Removed the previous Waybar, Rofi, SwayNC, hyprlock, hypridle and GTK widget stack.
+- Added spring animations and window wobble behavior.
+- Preserved the previous desktop implementation in the old branch.
+
+Earlier beta release notes are preserved in the original docs/CHANGELOG.md.
