@@ -83,9 +83,9 @@ if [ "$MODE" != full ]; then
   info "Пропущено (быстрый режим). Систему и пакеты обновляет:  northling update --full  — из TTY."
 elif have paru && ask "Обновить систему и AUR-пакеты (paru -Syu)?" y; then
   # shellcheck disable=SC2046
-  run paru -Syu $(pkg_skipreview) $(pkg_noconfirm) || warn "Обновление завершилось с ошибкой — смотри сообщения выше."
+  run paru -Syu --ignore northling-shell $(pkg_skipreview) $(pkg_noconfirm) || { err "Обновление системы/AUR не удалось. Установка конфигов отменена."; exit 1; }
 elif ask "Обновить систему (sudo pacman -Syu)?" y; then
-  sys_upgrade || warn "Обновление системы не удалось."
+  sys_upgrade || { err "Обновление системы не удалось. Установка конфигов отменена."; exit 1; }
 else
   info "Обновление системы пропущено."
 fi

@@ -37,7 +37,20 @@ nl_verify() {
     [ -n "$sc" ] && vwarn "тему SDDM перебивает Current= в: $(echo $sc) — исправит northling sddm enable"
   fi
   v_json "$XDG_CONFIG/caelestia/shell.json"
-  for c in "$HOME"/.local/bin/northling*; do [ -f "$c" ] && { bash -n "$c" 2>/dev/null && vok "скрипт без синтаксических ошибок: $(basename "$c")" || vbad "ошибка синтаксиса в $(basename "$c")"; }; done
+  for c in "$HOME"/.local/bin/northling*; do
+    [ -f "$c" ] || continue
+    if head -n 1 "$c" | grep -qE '^#!.*python'; then
+      if python3 -c 'import pathlib,sys; compile(pathlib.Path(sys.argv[1]).read_text(), sys.argv[1], "exec")' "$c" 2>/dev/null; then
+        vok "Python-скрипт без синтаксических ошибок: $(basename "$c")"
+      else
+        vbad "ошибка синтаксиса Python в $(basename "$c")"
+      fi
+    elif bash -n "$c" 2>/dev/null; then
+      vok "скрипт без синтаксических ошибок: $(basename "$c")"
+    else
+      vbad "ошибка синтаксиса в $(basename "$c")"
+    fi
+  done
   [ -e "$XDG_CONFIG/hypr/hyprland.conf" ] && vwarn "остался старый ~/.config/hypr/hyprland.conf — в Hyprland 0.57 основной конфиг hyprland.lua (старый файл не используется)"
   if [ -L "$WALL_LINK" ] && [ -e "$WALL_LINK" ]; then vok "обои выбраны: $(tilde "$(readlink -f "$WALL_LINK")")"; else vbad "не выбраны обои (запусти northling-wallpaper)"; fi
 
