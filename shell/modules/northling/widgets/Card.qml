@@ -39,7 +39,7 @@ Item {
     }
 
     width: 340
-    height: fillBottom >= 0 ? Math.max(150, bounds.height - fillBottom - (saved?.[1] ?? defaultY)) : header.height + body.height + foot * 2
+    height: fillBottom >= 0 ? Math.max(150, Math.min(saved ? 300 : 9999, bounds.height - fillBottom - (saved?.[1] ?? defaultY))) : header.height + body.height + foot * 2
     x: homeX()
     y: homeY()
     z: drag.active ? 10 : 1

@@ -1,0 +1,2391 @@
+# Русский перевод north.OS shell
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Battery warning"
+msgstr "Предупреждение о батарее"
+
+msgid "Battery level is low"
+msgstr "Низкий заряд батареи"
+
+msgid "Hibernating in 5 seconds"
+msgstr "Гибернация через 5 секунд"
+
+msgid "Hibernating to prevent data loss"
+msgstr "Гибернация, чтобы не потерять данные"
+
+msgid "Charger unplugged"
+msgstr "Зарядка отключена"
+
+msgid "Battery is discharging"
+msgstr "Батарея разряжается"
+
+msgid "Charger plugged in"
+msgstr "Зарядка подключена"
+
+msgid "Battery is charging"
+msgstr "Батарея заряжается"
+
+msgid "OS  : %1"
+msgstr "ОС   : %1"
+
+msgid "WM  : %1"
+msgstr "WM   : %1"
+
+msgid "USER: %1"
+msgstr "ЮЗЕР : %1"
+
+msgid "UP  : %1"
+msgstr "АПТ  : %1"
+
+msgid "BATT: (+) %1%"
+msgstr "БАТ: (+) %1%"
+
+msgid "BATT: %1%"
+msgstr "БАТ: %1%"
+
+msgid "%n notification"
+msgid_plural "%n notifications"
+msgstr[0] "%n уведомление"
+msgstr[1] "%n уведомления"
+msgstr[2] "%n уведомлений"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Unlock for notifications"
+msgstr "Разблокируй, чтобы увидеть уведомления"
+
+msgid "No notifications"
+msgstr "Уведомлений нет"
+
+msgid "Nothing playing"
+msgstr "Ничего не играет"
+
+msgid "Unknown track"
+msgstr "Неизвестный трек"
+
+msgid "Try playing some music!"
+msgstr "Включи что-нибудь послушать!"
+
+msgid "Unknown artist"
+msgstr "Неизвестный исполнитель"
+
+msgid "FP ERROR: %1"
+msgstr "Ошибка отпечатка: %1"
+
+msgid "FACE ERROR: %1"
+msgstr "Ошибка лица: %1"
+
+msgid "PW ERROR: %1"
+msgstr "Ошибка пароля: %1"
+
+msgid "Fingerprint not recognised (%1/%2). Please try again or use password."
+msgstr "Отпечаток не распознан (%1/%2). Попробуй ещё раз или введи пароль."
+
+msgid "Face not recognised (%1/%2). Please try again or use password."
+msgstr "Лицо не распознано (%1/%2). Попробуй ещё раз или введи пароль."
+
+msgid "Fingerprint not recognised (%1/%2). Please try again."
+msgstr "Отпечаток не распознан (%1/%2). Попробуй ещё раз."
+
+msgid "Face not recognised (%1/%2). Please try again."
+msgstr "Лицо не распознано (%1/%2). Попробуй ещё раз."
+
+msgid "Incorrect password. Please try again or use fingerprint."
+msgstr "Неверный пароль. Попробуй ещё раз или приложи палец."
+
+msgid "Incorrect password. Please try again or use face."
+msgstr "Неверный пароль. Попробуй ещё раз или покажи лицо."
+
+msgid "Incorrect password. Please try again."
+msgstr "Неверный пароль. Попробуй ещё раз."
+
+msgid "Maximum password attempts reached. Please use fingerprint."
+msgstr "Попытки пароля закончились. Используй отпечаток."
+
+msgid "Maximum password attempts reached. Please use face."
+msgstr "Попытки пароля закончились. Используй лицо."
+
+msgid "Maximum attempts for all authentication methods reached."
+msgstr "Попытки всех способов входа закончились."
+
+msgid "Maximum password attempts reached."
+msgstr "Попытки пароля закончились."
+
+msgid "Maximum fingerprint attempts reached. Please use password."
+msgstr "Попытки отпечатка закончились. Введи пароль."
+
+msgid "Maximum face attempts reached. Please use password."
+msgstr "Попытки распознавания лица закончились. Введи пароль."
+
+msgid "Caps lock and Num lock are ON.\nKeyboard layout: %1"
+msgstr "Включены Caps Lock и Num Lock.\\nРаскладка: %1"
+
+msgid "Caps lock is ON. Keyboard layout: %1"
+msgstr "Включён Caps Lock. Раскладка: %1"
+
+msgid "Num lock is ON. Keyboard layout: %1"
+msgstr "Включён Num Lock. Раскладка: %1"
+
+msgid "Keyboard layout: %1"
+msgstr "Раскладка: %1"
+
+msgid "Caps lock and Num lock are ON."
+msgstr "Включены Caps Lock и Num Lock."
+
+msgid "Caps lock is ON."
+msgstr "Включён Caps Lock."
+
+msgid "Num lock is ON."
+msgstr "Включён Num Lock."
+
+msgid "Loading..."
+msgstr "Загрузка..."
+
+msgid "Scanning face..."
+msgstr "Сканирую лицо..."
+
+msgid "Max tries reached"
+msgstr "Попытки закончились"
+
+msgid "Enter your password"
+msgstr "Введи пароль"
+
+msgid "Hourly forecast"
+msgstr "Почасовой прогноз"
+
+msgctxt "forecast column"
+msgid "Now"
+msgstr "Сейчас"
+
+msgid "Feels like %1"
+msgstr "Ощущается как %1"
+
+msgid "High %1 • Low %2"
+msgstr "Макс. %1 • мин. %2"
+
+msgid "Delete recording?"
+msgstr "Удалить запись?"
+
+msgid "Recording '%1' will be permanently deleted."
+msgstr "Запись «%1» будет удалена навсегда."
+
+msgctxt "button"
+msgid "Cancel"
+msgstr "Отмена"
+
+msgctxt "button"
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Screen recorder"
+msgstr "Запись экрана"
+
+msgctxt "recorder state"
+msgid "Paused"
+msgstr "Пауза"
+
+msgctxt "recorder state"
+msgid "Running..."
+msgstr "Идёт запись..."
+
+msgctxt "recorder state"
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Record fullscreen"
+msgstr "Записать весь экран"
+
+msgctxt "recording mode"
+msgid "Fullscreen"
+msgstr "Весь экран"
+
+msgid "Record region"
+msgstr "Записать область"
+
+msgctxt "recording mode"
+msgid "Region"
+msgstr "Область"
+
+msgid "Record fullscreen with sound"
+msgstr "Записать весь экран со звуком"
+
+msgid "Record region with sound"
+msgstr "Записать область со звуком"
+
+msgctxt "recording status"
+msgid "PAUSED"
+msgstr "ПАУЗА"
+
+msgctxt "recording status"
+msgid "REC"
+msgstr "ЗАПИСЬ"
+
+msgid "Recording for %1"
+msgstr "Идёт запись: %1"
+
+msgid "Recordings"
+msgstr "Записи"
+
+msgid "Recording at %1"
+msgstr "Запись с %1"
+
+msgid "No recordings found"
+msgstr "Записей нет"
+
+msgid "Quick toggles"
+msgstr "Быстрые переключатели"
+
+msgctxt "idle inhibitor"
+msgid "Keep awake"
+msgstr "Не засыпать"
+
+msgctxt "idle inhibitor"
+msgid "Preventing sleep mode"
+msgstr "Сон отключён"
+
+msgctxt "idle inhibitor"
+msgid "Normal power management"
+msgstr "Обычное управление питанием"
+
+msgid "Active since %1"
+msgstr "Активно с %1"
+
+msgctxt "shown when no window is focused"
+msgid "Desktop"
+msgstr "Рабочий стол"
+
+msgid "Caps lock enabled"
+msgstr "Caps Lock включён"
+
+msgid "Caps lock disabled"
+msgstr "Caps Lock выключен"
+
+msgid "Num lock enabled"
+msgstr "Num Lock включён"
+
+msgid "Num lock disabled"
+msgstr "Num Lock выключен"
+
+msgid "Wireless"
+msgstr "Wi-Fi"
+
+msgctxt "toggle label"
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "%n network available"
+msgid_plural "%n networks available"
+msgstr[0] "%n сеть доступна"
+msgstr[1] "%n сети доступны"
+msgstr[2] "%n сетей доступно"
+
+msgid "Rescan networks"
+msgstr "Обновить список сетей"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "%n device available"
+msgid_plural "%n devices available"
+msgstr[0] "%n устройство доступно"
+msgstr[1] "%n устройства доступны"
+msgstr[2] "%n устройств доступно"
+
+msgctxt "unknown network interface"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgctxt "audio output device"
+msgid "Output device"
+msgstr "Устройство вывода"
+
+msgctxt "audio input device"
+msgid "Input device"
+msgstr "Устройство ввода"
+
+msgid "Volume (muted)"
+msgstr "Громкость (выкл.)"
+
+msgid "Volume (%1%)"
+msgstr "Громкость (%1%)"
+
+msgid "Open settings"
+msgstr "Открыть настройки"
+
+msgid "%n day"
+msgid_plural "%n days"
+msgstr[0] "%n день"
+msgstr[1] "%n дня"
+msgstr[2] "%n дней"
+
+msgid "%n hour"
+msgid_plural "%n hours"
+msgstr[0] "%n час"
+msgstr[1] "%n часа"
+msgstr[2] "%n часов"
+
+msgid "%n min"
+msgid_plural "%n mins"
+msgstr[0] "%n мин"
+msgstr[1] "%n мин"
+msgstr[2] "%n мин"
+
+msgctxt "duration component separator"
+msgid ", "
+msgstr ", "
+
+msgctxt "power profile"
+msgid "Balanced"
+msgstr "Сбалансированный"
+
+msgctxt "power profile"
+msgid "Performance"
+msgstr "Производительность"
+
+msgctxt "power profile"
+msgid "Power saver"
+msgstr "Энергосбережение"
+
+msgctxt "power profile"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "The device is too hot"
+msgstr "Устройство слишком горячее"
+
+msgid "The device is on a lap"
+msgstr "Устройство лежит на коленях"
+
+msgid "Unknown reason"
+msgstr "Неизвестная причина"
+
+msgctxt "battery remaining"
+msgid "Remaining: %1%"
+msgstr "Осталось: %1%"
+
+msgid "No battery detected"
+msgstr "Батарея не найдена"
+
+msgid "Power profile: %1"
+msgstr "Профиль питания: %1"
+
+msgid "Time remaining: %1"
+msgstr "Осталось времени: %1"
+
+msgid "Calculating remaining battery life..."
+msgstr "Считаю остаток заряда..."
+
+msgid "Time until charged: %1"
+msgstr "До полной зарядки: %1"
+
+msgid "Fully charged!"
+msgstr "Полностью заряжено!"
+
+msgid "Calculating time until charged..."
+msgstr "Считаю время до полной зарядки..."
+
+msgid "Performance degraded"
+msgstr "Производительность снижена"
+
+msgctxt "button"
+msgid "Back"
+msgstr "Назад"
+
+msgid "Connect"
+msgstr "Подключиться"
+
+msgid "Enter password"
+msgstr "Введи пароль"
+
+msgid "Network: %1"
+msgstr "Сеть: %1"
+
+msgid "Unknown network"
+msgstr "Неизвестная сеть"
+
+msgid "Connection failed. Please check your password and try again."
+msgstr "Не удалось подключиться. Проверь пароль и попробуй снова."
+
+msgid "Connecting..."
+msgstr "Подключение..."
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgctxt "bluetooth adapter state"
+msgid "Discovering"
+msgstr "Поиск"
+
+msgid "%n device available (%1 connected)"
+msgid_plural "%n devices available (%1 connected)"
+msgstr[0] "%n устройство доступно (подключено: %1)"
+msgstr[1] "%n устройства доступны (подключено: %1)"
+msgstr[2] "%n устройств доступно (подключено: %1)"
+
+msgid "Keyboard layouts"
+msgstr "Раскладки клавиатуры"
+
+msgid "XKB limitation: maximum 4 layouts allowed"
+msgstr "Ограничение XKB: максимум 4 раскладки"
+
+msgctxt "keyboard layout language and code"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgid "Keyboard layout limit"
+msgstr "Лимит раскладок"
+
+msgid "XKB supports only 4 layouts at a time"
+msgstr "XKB поддерживает только 4 раскладки одновременно"
+
+msgctxt "keyboard layout code and name"
+msgid "%1 - %2"
+msgstr "%1 - %2"
+
+msgid "Screenshot taken"
+msgstr "Скриншот сделан"
+
+msgid "Screenshot copied to clipboard"
+msgstr "Скриншот скопирован в буфер обмена"
+
+msgid "Type \"%1\" for commands"
+msgstr "Набери «%1», чтобы увидеть команды"
+
+msgid "No wallpapers found"
+msgstr "Обоев не найдено"
+
+msgid "Try putting some wallpapers in %1"
+msgstr "Положи обои в %1"
+
+msgctxt "launcher action with no name"
+msgid "Unnamed"
+msgstr "Без названия"
+
+msgctxt "launcher action with no description"
+msgid "No description"
+msgstr "Без описания"
+
+msgctxt "M3 scheme variant name"
+msgid "Vibrant"
+msgstr "Яркая"
+
+msgid "A high chroma palette. The primary palette's chroma is at maximum."
+msgstr "Палитра с высокой насыщенностью. Насыщенность основной палитры на максимуме."
+
+msgctxt "M3 scheme variant name"
+msgid "Tonal Spot"
+msgstr "Тональное пятно"
+
+msgid "Default for Material theme colours. A pastel palette with a low chroma."
+msgstr "Стандарт для Material-цветов. Пастельная палитра с низкой насыщенностью."
+
+msgctxt "M3 scheme variant name"
+msgid "Expressive"
+msgstr "Выразительная"
+
+msgid "A medium chroma palette. The primary palette's hue is different from the seed colour, for variety."
+msgstr "Палитра со средней насыщенностью. Оттенок основной палитры отличается от исходного цвета — для разнообразия."
+
+msgctxt "M3 scheme variant name"
+msgid "Fidelity"
+msgstr "Точная"
+
+msgid "Matches the seed colour, even if the seed colour is very bright (high chroma)."
+msgstr "Совпадает с исходным цветом, даже если он очень яркий (высокая насыщенность)."
+
+msgctxt "M3 scheme variant name"
+msgid "Content"
+msgstr "Содержимое"
+
+msgid "Almost identical to fidelity."
+msgstr "Почти как «Точная»."
+
+msgctxt "M3 scheme variant name"
+msgid "Fruit Salad"
+msgstr "Фруктовый салат"
+
+msgid "A playful theme - the seed colour's hue does not appear in the theme."
+msgstr "Игривая тема: оттенка исходного цвета в ней нет."
+
+msgctxt "M3 scheme variant name"
+msgid "Rainbow"
+msgstr "Радуга"
+
+msgctxt "M3 scheme variant name"
+msgid "Neutral"
+msgstr "Нейтральная"
+
+msgid "Close to greyscale, a hint of chroma."
+msgstr "Почти серая, с намёком на цвет."
+
+msgctxt "M3 scheme variant name"
+msgid "Monochrome"
+msgstr "Монохром"
+
+msgid "All colours are greyscale, no chroma."
+msgstr "Все цвета серые, без насыщенности."
+
+msgid "Calculating..."
+msgstr "Считаю..."
+
+msgid "Type an expression to calculate"
+msgstr "Введи выражение для расчёта"
+
+msgid "Open in calculator"
+msgstr "Открыть в калькуляторе"
+
+msgid "No active client"
+msgstr "Нет активного окна"
+
+msgid "Try switching to a window"
+msgstr "Попробуй переключиться на окно"
+
+msgid "%1 on monitor %2 at %3, %4"
+msgstr "%1 на мониторе %2 в точке %3, %4"
+
+msgid "Move to workspace"
+msgstr "Переместить на рабочий стол"
+
+msgid "Tile"
+msgstr "Тайлинг"
+
+msgid "Float"
+msgstr "Плавающее"
+
+msgid "Unpin"
+msgstr "Открепить"
+
+msgid "Pin"
+msgstr "Закрепить"
+
+msgid "Kill"
+msgstr "Убить"
+
+msgctxt "window address"
+msgid "Address: %1"
+msgstr "Адрес: %1"
+
+msgctxt "window address"
+msgid "Address: unknown"
+msgstr "Адрес: неизвестен"
+
+msgid "Position: %1, %2"
+msgstr "Позиция: %1, %2"
+
+msgid "Size: %1 x %2"
+msgstr "Размер: %1 x %2"
+
+msgid "Workspace: %1 (%2)"
+msgstr "Рабочий стол: %1 (%2)"
+
+msgid "Monitor: %1 (%2) at %3, %4"
+msgstr "Монитор: %1 (%2) в точке %3, %4"
+
+msgid "Monitor: unknown"
+msgstr "Монитор: неизвестен"
+
+msgid "Initial title: %1"
+msgstr "Исходный заголовок: %1"
+
+msgid "Initial title: unknown"
+msgstr "Исходный заголовок: неизвестен"
+
+msgid "Initial class: %1"
+msgstr "Исходный класс: %1"
+
+msgid "Initial class: unknown"
+msgstr "Исходный класс: неизвестен"
+
+msgid "Process id: %1"
+msgstr "ID процесса: %1"
+
+msgid "Floating: yes"
+msgstr "Плавающее: да"
+
+msgid "Floating: no"
+msgstr "Плавающее: нет"
+
+msgid "Xwayland: yes"
+msgstr "Xwayland: да"
+
+msgid "Xwayland: no"
+msgstr "Xwayland: нет"
+
+msgid "Pinned: yes"
+msgstr "Закреплено: да"
+
+msgid "Pinned: no"
+msgstr "Закреплено: нет"
+
+msgid "Fullscreen state: off"
+msgstr "Полный экран: выкл."
+
+msgid "Fullscreen state: maximised"
+msgstr "Полный экран: развёрнуто"
+
+msgid "Fullscreen state: on"
+msgstr "Полный экран: вкл."
+
+msgid "Fullscreen state: unknown"
+msgstr "Полный экран: неизвестно"
+
+msgid "Wallpaper missing?"
+msgstr "Обоев нет?"
+
+msgid "Select a wallpaper"
+msgstr "Выбери обои"
+
+msgid "Image files"
+msgstr "Файлы изображений"
+
+msgid "Set it now!"
+msgstr "Поставь прямо сейчас!"
+
+msgid "No body here! :/"
+msgstr "Тут пусто! :/"
+
+msgid "notification"
+msgid_plural "notifications"
+msgstr[0] "уведомление"
+msgstr[1] "уведомления"
+msgstr[2] "уведомлений"
+
+msgid "All up to date!"
+msgstr "Всё свежее!"
+
+msgid "Dashboard"
+msgstr "Панель"
+
+msgid "Media"
+msgstr "Медиа"
+
+msgid "Performance"
+msgstr "Производительность"
+
+msgid "Weather"
+msgstr "Погода"
+
+msgid "Sunrise"
+msgstr "Рассвет"
+
+msgid "Sunset"
+msgstr "Закат"
+
+msgid "Humidity"
+msgstr "Влажность"
+
+msgctxt "apparent temperature"
+msgid "Feels like"
+msgstr "Ощущается как"
+
+msgid "Wind"
+msgstr "Ветер"
+
+msgid "%1 km/h"
+msgstr "%1 км/ч"
+
+msgid "7-day forecast"
+msgstr "Прогноз на 7 дней"
+
+msgctxt "forecast column"
+msgid "Today"
+msgstr "Сегодня"
+
+msgctxt "min/max temperature"
+msgid "%1 / %2"
+msgstr "%1 / %2"
+
+msgid "Select a profile picture"
+msgstr "Выбери аватар"
+
+msgid "Profile picture changed"
+msgstr "Аватар изменён"
+
+msgid "Profile picture changed to %1"
+msgstr "Аватар изменён на %1"
+
+msgid "Unable to change profile picture"
+msgstr "Не удалось сменить аватар"
+
+msgid "Failed to change profile picture to %1"
+msgstr "Не удалось сменить аватар на %1"
+
+msgid "Play something for it to show up here!"
+msgstr "Включи что-нибудь, и оно появится здесь!"
+
+msgid "No widgets enabled"
+msgstr "Виджеты не включены"
+
+msgid "Enable widgets in the dashboard settings"
+msgstr "Включи виджеты в настройках панели"
+
+msgid "CPU"
+msgstr "ЦП"
+
+msgid "GPU"
+msgstr "ГП"
+
+msgid "Detecting GPU..."
+msgstr "Определяю видеокарту..."
+
+msgctxt "GPU name"
+msgid "None"
+msgstr "Нет"
+
+msgctxt "system uptime"
+msgid "up %1"
+msgstr "аптайм %1"
+
+msgid "No media"
+msgstr "Нет медиа"
+
+msgid "Unknown title"
+msgstr "Неизвестное название"
+
+msgid "Unknown album"
+msgstr "Неизвестный альбом"
+
+msgid "Lyrics"
+msgstr "Текст песни"
+
+msgctxt "no media players active"
+msgid "No players"
+msgstr "Нет плееров"
+
+msgid "Loading lyrics..."
+msgstr "Загружаю текст..."
+
+msgid "No lyrics found"
+msgstr "Текст не найден"
+
+msgid "Backend: %1"
+msgstr "Источник: %1"
+
+msgid "Selected candidate: %1 | %2 | %3"
+msgstr "Выбран вариант: %1 | %2 | %3"
+
+msgid "Offset: %1 ms"
+msgstr "Сдвиг: %1 мс"
+
+msgctxt "storage used"
+msgid "Used"
+msgstr "Занято"
+
+msgid "Storage"
+msgstr "Накопители"
+
+msgid "No disks detected"
+msgstr "Диски не найдены"
+
+msgid "No disks"
+msgstr "Нет дисков"
+
+msgid "Network"
+msgstr "Сеть"
+
+msgid "Collecting data..."
+msgstr "Собираю данные..."
+
+msgctxt "network throughput"
+msgid "Download"
+msgstr "Загрузка"
+
+msgctxt "network throughput"
+msgid "Upload"
+msgstr "Отдача"
+
+msgctxt "total network data transferred"
+msgid "Total"
+msgstr "Всего"
+
+msgid "↓%1 ↑%2"
+msgstr "↓%1 ↑%2"
+
+msgctxt "resource usage"
+msgid "Usage"
+msgstr "Нагрузка"
+
+msgid "Battery"
+msgstr "Батарея"
+
+msgctxt "battery state"
+msgid "Full"
+msgstr "Полная"
+
+msgctxt "battery state"
+msgid "Charging"
+msgstr "Заряжается"
+
+msgctxt "battery time remaining"
+msgid "%1h %2m"
+msgstr "%1ч %2м"
+
+msgctxt "battery time remaining"
+msgid "%1m"
+msgstr "%1м"
+
+msgid "Memory"
+msgstr "Память"
+
+msgctxt "memory used"
+msgid "Used"
+msgstr "Занято"
+
+msgid "Wallpaper & style"
+msgstr "Обои и стиль"
+
+msgid "Wallpaper, fonts, colours"
+msgstr "Обои, шрифты, цвета"
+
+msgid "Display"
+msgstr "Экран"
+
+msgid "Output configuration"
+msgstr "Настройка вывода"
+
+msgid "Wi-Fi, ethernet, VPN"
+msgstr "Wi-Fi, Ethernet, VPN"
+
+msgid "Connected devices"
+msgstr "Подключённые устройства"
+
+msgid "Bluetooth, pairing"
+msgstr "Bluetooth, сопряжение"
+
+msgid "Audio"
+msgstr "Звук"
+
+msgid "App volumes, sound devices"
+msgstr "Громкость приложений, устройства звука"
+
+msgid "Updates"
+msgstr "Обновления"
+
+msgid "System updates"
+msgstr "Обновления системы"
+
+msgid "Plugins"
+msgstr "Плагины"
+
+msgid "Manage plugins"
+msgstr "Управление плагинами"
+
+msgid "Panels"
+msgstr "Панели"
+
+msgid "Dashboard, taskbar, launcher, sidebar"
+msgstr "Панель, док, лаунчер, боковая панель"
+
+msgid "Apps"
+msgstr "Приложения"
+
+msgid "Default apps, favourites, hidden apps"
+msgstr "Приложения по умолчанию, избранное, скрытые"
+
+msgid "Services"
+msgstr "Службы"
+
+msgid "Poll intervals, lyrics backend"
+msgstr "Интервалы опроса, источник текстов"
+
+msgid "Language & region"
+msgstr "Язык и регион"
+
+msgid "UI language, weather location, display units"
+msgstr "Язык интерфейса, город для погоды, единицы"
+
+msgid "About"
+msgstr "О системе"
+
+msgid "System information, credits"
+msgstr "Сведения о системе, благодарности"
+
+msgid "Nexus — %1"
+msgstr "Nexus — %1"
+
+msgid "Search settings"
+msgstr "Поиск по настройкам"
+
+msgid "Page under construction"
+msgstr "Страница в разработке"
+
+msgid "This page will be available in a future update."
+msgstr "Эта страница появится в одном из будущих обновлений."
+
+msgid "No networks found"
+msgstr "Сети не найдены"
+
+msgid "Wi-Fi disabled"
+msgstr "Wi-Fi выключен"
+
+msgctxt "network connected"
+msgid "Connected"
+msgstr "Подключено"
+
+msgctxt "network saved"
+msgid "Saved"
+msgstr "Сохранена"
+
+msgctxt "network security and status"
+msgid "Security: %1 • %2"
+msgstr "Защита: %1 • %2"
+
+msgctxt "network security"
+msgid "Security: %1"
+msgstr "Защита: %1"
+
+msgctxt "ethernet link state"
+msgid "Connected"
+msgstr "Подключено"
+
+msgctxt "ethernet link state"
+msgid "Not connected"
+msgstr "Не подключено"
+
+msgid "Data usage: %1"
+msgstr "Трафик: %1"
+
+msgid "Wired connection"
+msgstr "Проводное подключение"
+
+msgctxt "ethernet link state with interface name"
+msgid "Not connected • %1"
+msgstr "Не подключено • %1"
+
+msgid "Local IP Address"
+msgstr "Локальный IP-адрес"
+
+msgid "Primary DNS"
+msgstr "Основной DNS"
+
+msgctxt "unknown audio device"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "Default applications"
+msgstr "Приложения по умолчанию"
+
+msgctxt "default app category"
+msgid "Terminal"
+msgstr "Терминал"
+
+msgctxt "default app category"
+msgid "Audio"
+msgstr "Звук"
+
+msgctxt "default app category"
+msgid "Media playback"
+msgstr "Медиаплеер"
+
+msgctxt "default app category"
+msgid "File manager"
+msgstr "Файловый менеджер"
+
+msgctxt "app library"
+msgid "Library"
+msgstr "Библиотека"
+
+msgid "All apps"
+msgstr "Все приложения"
+
+msgid "Browse installed apps, set favourites and hidden"
+msgstr "Просмотр приложений, избранное и скрытые"
+
+msgid "Wallpaper disabled"
+msgstr "Обои отключены"
+
+msgid "Wallpapers"
+msgstr "Обои"
+
+msgid "Colours"
+msgstr "Цвета"
+
+msgid "Display wallpaper"
+msgstr "Показывать обои"
+
+msgid "Transparency"
+msgstr "Прозрачность"
+
+msgid "Base %1, layers %2"
+msgstr "Базовая %1, слои %2"
+
+msgid "Dark theme"
+msgstr "Тёмная тема"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "°C"
+msgstr "°C"
+
+msgid "°F"
+msgstr "°F"
+
+msgid "K"
+msgstr "K"
+
+msgid "Binary (KiB, MiB)"
+msgstr "Двоичные (КиБ, МиБ)"
+
+msgid "Decimal (KB, MB)"
+msgstr "Десятичные (КБ, МБ)"
+
+msgid "12-hour"
+msgstr "12-часовой"
+
+msgid "24-hour"
+msgstr "24-часовой"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "UI language"
+msgstr "Язык интерфейса"
+
+msgid "The language used in the shell UI"
+msgstr "Язык, на котором показывается интерфейс оболочки"
+
+msgid "Location picker coming soon"
+msgstr "Выбор места скоро появится"
+
+msgid "Choose your weather location on a map in a future update"
+msgstr "Выбор города для погоды на карте появится в одном из будущих обновлений"
+
+msgid "Units"
+msgstr "Единицы"
+
+msgid "Temperature"
+msgstr "Температура"
+
+msgid "Units for weather temperatures"
+msgstr "Единицы температуры для погоды"
+
+msgid "System temperatures"
+msgstr "Температура системы"
+
+msgid "Units for CPU and GPU temperatures"
+msgstr "Единицы для температуры ЦП и ГП"
+
+msgid "Data sizes"
+msgstr "Размеры данных"
+
+msgid "Units for data sizes and network speeds"
+msgstr "Единицы для объёмов данных и скорости сети"
+
+msgid "Time & date"
+msgstr "Время и дата"
+
+msgid "Clock format"
+msgstr "Формат часов"
+
+msgid "How times are shown across the shell"
+msgstr "Как показывается время в оболочке"
+
+msgctxt "lyrics backend"
+msgid "Auto"
+msgstr "Авто"
+
+msgctxt "lyrics backend"
+msgid "Local"
+msgstr "Локально"
+
+msgctxt "gpu type"
+msgid "Auto"
+msgstr "Авто"
+
+msgctxt "gpu type"
+msgid "Generic"
+msgstr "Универсальный"
+
+msgctxt "gpu type"
+msgid "None"
+msgstr "Нет"
+
+msgid "Notifications, toasts, timeouts"
+msgstr "Уведомления, всплывашки, тайм-ауты"
+
+msgid "Polling"
+msgstr "Опрос"
+
+msgid "Media refresh"
+msgstr "Обновление медиа"
+
+msgid "How often the media position updates (ms)"
+msgstr "Как часто обновляется позиция трека (мс)"
+
+msgid "System stats refresh"
+msgstr "Обновление статистики"
+
+msgid "CPU, memory and GPU update interval (seconds)"
+msgstr "Интервал обновления ЦП, памяти и ГП (секунды)"
+
+msgid "Wi-Fi rescan"
+msgstr "Пересканирование Wi-Fi"
+
+msgid "How often available networks are rescanned (seconds)"
+msgstr "Как часто обновляется список сетей (секунды)"
+
+msgid "Media & lyrics"
+msgstr "Медиа и тексты песен"
+
+msgid "Lyrics backend"
+msgstr "Источник текстов"
+
+msgid "Source used to fetch synced lyrics"
+msgstr "Откуда брать синхронизированные тексты"
+
+msgid "Default player"
+msgstr "Плеер по умолчанию"
+
+msgid "Preferred media player when several are open"
+msgstr "Какой плеер выбирать, если открыто несколько"
+
+msgctxt "default media player"
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Input increments"
+msgstr "Шаги ввода"
+
+msgid "Volume step"
+msgstr "Шаг громкости"
+
+msgid "Amount the volume changes per scroll (%)"
+msgstr "На сколько меняется громкость за один скролл (%)"
+
+msgid "Brightness step"
+msgstr "Шаг яркости"
+
+msgid "Amount the brightness changes per scroll (%)"
+msgstr "На сколько меняется яркость за один скролл (%)"
+
+msgid "Max volume"
+msgstr "Макс. громкость"
+
+msgid "Upper limit for output volume (%)"
+msgstr "Верхний предел громкости (%)"
+
+msgid "Service tuning"
+msgstr "Тонкая настройка служб"
+
+msgid "Visualiser bars"
+msgstr "Полос визуализатора"
+
+msgid "Number of bars in the audio visualisers"
+msgstr "Количество полос в аудио-визуализаторах"
+
+msgid "Smart colour scheme"
+msgstr "Умная цветовая схема"
+
+msgid "Derive theme mode and variant from the wallpaper"
+msgstr "Определять режим и вариант темы по обоям"
+
+msgid "Monitoring: %1"
+msgstr "Мониторинг: %1"
+
+msgid "Override for GPU type"
+msgstr "Переопределить тип ГП"
+
+msgctxt "panel status"
+msgid "Enabled"
+msgstr "Включено"
+
+msgctxt "panel status"
+msgid "Disabled"
+msgstr "Выключено"
+
+msgid "Taskbar"
+msgstr "Панель задач"
+
+msgid "Always visible"
+msgstr "Всегда видна"
+
+msgid "Reveal on hover"
+msgstr "Показывать при наведении"
+
+msgid "Reveal on drag"
+msgstr "Показывать при перетаскивании"
+
+msgid "Launcher"
+msgstr "Лаунчер"
+
+msgid "Sidebar"
+msgstr "Боковая панель"
+
+msgid "Utilities"
+msgstr "Утилиты"
+
+msgid "No saved devices"
+msgstr "Нет сохранённых устройств"
+
+msgid "Bluetooth disabled"
+msgstr "Bluetooth выключен"
+
+msgctxt "unknown bluetooth device"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgctxt "bluetooth device state"
+msgid "Saved"
+msgstr "Сохранено"
+
+msgctxt "bluetooth device state with battery"
+msgid "Connected • %1"
+msgstr "Подключено • %1"
+
+msgctxt "bluetooth device state"
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Pair new device"
+msgstr "Добавить устройство"
+
+msgctxt "bluetooth setting"
+msgid "Discoverable"
+msgstr "Видимость"
+
+msgid "Allow nearby devices to find this one"
+msgstr "Разрешить ближайшим устройствам находить это"
+
+msgctxt "bluetooth setting"
+msgid "Pairable"
+msgstr "Сопряжение"
+
+msgid "Allow nearby devices to pair with this one"
+msgstr "Разрешить ближайшим устройствам сопрягаться с этим"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Hostname"
+msgstr "Имя хоста"
+
+msgctxt "system model name"
+msgid "Device"
+msgstr "Устройство"
+
+msgid "Distro"
+msgstr "Дистрибутив"
+
+msgid "Kernel"
+msgstr "Ядро"
+
+msgid "Firmware"
+msgstr "Прошивка"
+
+msgid "Software"
+msgstr "Софт"
+
+msgctxt "the caelestia shell itself, not a unix shell"
+msgid "Shell"
+msgstr "Оболочка"
+
+msgctxt "the caelestia command line tool"
+msgid "CLI"
+msgstr "CLI"
+
+msgid "Loaded plugins"
+msgstr "Загруженные плагины"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Show all networks (%1)"
+msgstr "Показать все сети (%1)"
+
+msgid "Saved networks"
+msgstr "Сохранённые сети"
+
+msgid "Add network"
+msgstr "Добавить сеть"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "No VPN providers configured"
+msgstr "VPN-провайдеры не настроены"
+
+msgid "Tap to select"
+msgstr "Нажми, чтобы выбрать"
+
+msgid "Disconnecting..."
+msgstr "Отключаюсь..."
+
+msgctxt "vpn state"
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Authentication required"
+msgstr "Нужна аутентификация"
+
+msgid "An error occurred"
+msgstr "Произошла ошибка"
+
+msgid "Selected"
+msgstr "Выбрано"
+
+msgctxt "network interface"
+msgid "Interface"
+msgstr "Интерфейс"
+
+msgctxt "round-trip latency to the VPN endpoint"
+msgid "Current ping"
+msgstr "Текущий пинг"
+
+msgid "%1 ms"
+msgstr "%1 мс"
+
+msgid "Add provider"
+msgstr "Добавить провайдера"
+
+msgctxt "audio output"
+msgid "Output"
+msgstr "Вывод"
+
+msgctxt "audio output muted"
+msgid "Muted"
+msgstr "Звук выключен"
+
+msgctxt "no audio outputs"
+msgid "No output devices"
+msgstr "Нет устройств вывода"
+
+msgctxt "audio input"
+msgid "Input"
+msgstr "Ввод"
+
+msgctxt "audio input muted"
+msgid "Muted"
+msgstr "Звук выключен"
+
+msgctxt "no audio inputs"
+msgid "No input devices"
+msgstr "Нет устройств ввода"
+
+msgid "App volumes"
+msgstr "Громкость приложений"
+
+msgid "No apps playing audio"
+msgstr "Ни одно приложение не играет"
+
+msgid "%n app playing audio"
+msgid_plural "%n apps playing audio"
+msgstr[0] "%n приложение играет звук"
+msgstr[1] "%n приложения играют звук"
+msgstr[2] "%n приложений играют звук"
+
+msgctxt "bluetooth device state"
+msgid "Paired"
+msgstr "Сопряжено"
+
+msgctxt "bluetooth device state"
+msgid "Not paired"
+msgstr "Не сопряжено"
+
+msgctxt "unnamed bluetooth device"
+msgid "Device"
+msgstr "Устройство"
+
+msgctxt "button"
+msgid "Forget"
+msgstr "Забыть"
+
+msgctxt "button"
+msgid "Disconnect"
+msgstr "Отключить"
+
+msgctxt "button"
+msgid "Connect"
+msgstr "Подключить"
+
+msgctxt "bluetooth device state"
+msgid "Trusted"
+msgstr "Доверенное"
+
+msgid "Allow this device to connect automatically"
+msgstr "Разрешить этому устройству подключаться автоматически"
+
+msgctxt "bluetooth device state"
+msgid "Blocked"
+msgstr "Заблокировано"
+
+msgid "Prevent this device from connecting"
+msgstr "Запретить этому устройству подключаться"
+
+msgid "Wake allowed"
+msgstr "Пробуждение разрешено"
+
+msgid "Allow this device to wake the system"
+msgstr "Разрешить этому устройству будить систему"
+
+msgctxt "bluetooth device state"
+msgid "Unavailable"
+msgstr "Недоступно"
+
+msgctxt "bluetooth MAC address"
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Available devices"
+msgstr "Доступные устройства"
+
+msgid "Searching for devices…"
+msgstr "Ищу устройства…"
+
+msgid "Unknown device"
+msgstr "Неизвестное устройство"
+
+msgid "Pairing..."
+msgstr "Сопряжение..."
+
+msgctxt "show notifications over fullscreen apps"
+msgid "On"
+msgstr "Вкл."
+
+msgctxt "show notifications over fullscreen apps"
+msgid "Off"
+msgstr "Выкл."
+
+msgctxt "show toasts over fullscreen apps"
+msgid "Off"
+msgstr "Выкл."
+
+msgctxt "show toasts over fullscreen apps: important ones only"
+msgid "Important"
+msgstr "Важные"
+
+msgctxt "show toasts over fullscreen apps"
+msgid "On"
+msgstr "Вкл."
+
+msgid "Show in fullscreen"
+msgstr "Показывать в полноэкранном режиме"
+
+msgid "Whether notifications appear over fullscreen apps"
+msgstr "Показывать ли уведомления поверх полноэкранных приложений"
+
+msgid "Expire automatically"
+msgstr "Закрывать автоматически"
+
+msgid "Dismiss notifications after their timeout"
+msgstr "Убирать уведомления по истечении времени"
+
+msgid "Open expanded"
+msgstr "Открывать развёрнутыми"
+
+msgid "Show notifications expanded by default"
+msgstr "Показывать уведомления развёрнутыми по умолчанию"
+
+msgid "Default timeout"
+msgstr "Время по умолчанию"
+
+msgid "Time before a notification dismisses (ms)"
+msgstr "Через сколько уведомление исчезает (мс)"
+
+msgid "Group preview count"
+msgstr "Число в превью группы"
+
+msgid "Notifications shown per group before collapsing"
+msgstr "Сколько уведомлений в группе видно до сворачивания"
+
+msgid "Toasts"
+msgstr "Всплывашки"
+
+msgid "Whether toasts appear over fullscreen apps"
+msgstr "Показывать ли всплывашки поверх полноэкранных приложений"
+
+msgid "Visible toasts"
+msgstr "Видимых всплывашек"
+
+msgid "Maximum number of toasts shown at once"
+msgstr "Максимум всплывашек одновременно"
+
+msgid "Toast events"
+msgstr "События всплывашек"
+
+msgid "Charging changes"
+msgstr "Изменение зарядки"
+
+msgid "Game mode changes"
+msgstr "Изменение игрового режима"
+
+msgid "Do not disturb changes"
+msgstr "Изменение «Не беспокоить»"
+
+msgid "Audio output changes"
+msgstr "Смена вывода звука"
+
+msgid "Audio input changes"
+msgstr "Смена ввода звука"
+
+msgid "Caps lock changes"
+msgstr "Смена Caps Lock"
+
+msgid "Num lock changes"
+msgstr "Смена Num Lock"
+
+msgid "Keyboard layout changes"
+msgstr "Смена раскладки"
+
+msgid "VPN changes"
+msgstr "Изменения VPN"
+
+msgid "Now playing"
+msgstr "Сейчас играет"
+
+msgid "Adjust the volume of individual apps currently playing audio."
+msgstr "Регулируй громкость отдельных приложений, которые сейчас играют звук."
+
+msgid "No saved networks"
+msgstr "Нет сохранённых сетей"
+
+msgctxt "wifi security type"
+msgid "Open"
+msgstr "Открытая"
+
+msgctxt "unknown wifi security"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgctxt "network connected with security"
+msgid "Connected • %1"
+msgstr "Подключено • %1"
+
+msgid "All networks"
+msgstr "Все сети"
+
+msgctxt "network filter heading"
+msgid "Filters"
+msgstr "Фильтры"
+
+msgctxt "network filter"
+msgid "Saved"
+msgstr "Сохранённые"
+
+msgctxt "network filter"
+msgid "Secured"
+msgstr "Защищённые"
+
+msgctxt "network filter"
+msgid "5 GHz"
+msgstr "5 ГГц"
+
+msgctxt "network filter"
+msgid "2.4 GHz"
+msgstr "2,4 ГГц"
+
+msgid "Enter the details below to manually connect to a network."
+msgstr "Введи данные ниже, чтобы подключиться к сети вручную."
+
+msgid "Network name (SSID)"
+msgstr "Имя сети (SSID)"
+
+msgid "e.g. MyHiddenNetwork"
+msgstr "например, МояСкрытаяСеть"
+
+msgid "Network name is required"
+msgstr "Нужно имя сети"
+
+msgid "Hidden network"
+msgstr "Скрытая сеть"
+
+msgid "Actively probe for a network that doesn't broadcast its name"
+msgstr "Активно искать сеть, которая не показывает своё имя"
+
+msgid "Security"
+msgstr "Защита"
+
+msgid "WPA/WPA2/WPA3 Personal"
+msgstr "WPA/WPA2/WPA3 Personal"
+
+msgctxt "wifi security type"
+msgid "None (open)"
+msgstr "Нет (открытая)"
+
+msgid "WPA passwords are at least 8 characters"
+msgstr "Пароль WPA — минимум 8 символов"
+
+msgid "Connection failed — check the password"
+msgstr "Не удалось подключиться — проверь пароль"
+
+msgid "Password must be at least 8 characters"
+msgstr "Пароль должен быть не короче 8 символов"
+
+msgid "Forget"
+msgstr "Забыть"
+
+msgid "Disconnect"
+msgstr "Отключить"
+
+msgid "Connection"
+msgstr "Подключение"
+
+msgid "Signal"
+msgstr "Сигнал"
+
+msgid "Frequency"
+msgstr "Частота"
+
+msgid "%1 MHz"
+msgstr "%1 МГц"
+
+msgid "IP address"
+msgstr "IP-адрес"
+
+msgid "Gateway"
+msgstr "Шлюз"
+
+msgid "MAC address"
+msgstr "MAC-адрес"
+
+msgid "Behaviour"
+msgstr "Поведение"
+
+msgid "Connect automatically"
+msgstr "Подключаться автоматически"
+
+msgid "Join this network when it's in range"
+msgstr "Входить в эту сеть, когда она в зоне досягаемости"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IP assignment"
+msgstr "Назначение IP"
+
+msgid "Automatic (DHCP)"
+msgstr "Автоматически (DHCP)"
+
+msgid "Automatic, DNS only"
+msgstr "Автоматически, только DNS"
+
+msgctxt "ip configuration method"
+msgid "Manual"
+msgstr "Вручную"
+
+msgid "Address (CIDR)"
+msgstr "Адрес (CIDR)"
+
+msgid "IP and prefix, e.g. 192.168.1.50/24"
+msgstr "IP и префикс, например 192.168.1.50/24"
+
+msgid "Enter a valid address in CIDR notation"
+msgstr "Введи корректный адрес в формате CIDR"
+
+msgid "Enter a valid gateway address"
+msgstr "Введи корректный адрес шлюза"
+
+msgid "DNS servers"
+msgstr "DNS-серверы"
+
+msgid "Comma-separated"
+msgstr "Через запятую"
+
+msgid "Enter valid DNS server addresses"
+msgstr "Введи корректные адреса DNS-серверов"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Edit VPN provider"
+msgstr "Изменить VPN-провайдера"
+
+msgid "Add VPN provider"
+msgstr "Добавить VPN-провайдера"
+
+msgid "Built-in names (wireguard, warp, tailscale, netbird) auto-fill their commands. For others, provide the connect/disconnect commands."
+msgstr "Встроенные имена (wireguard, warp, tailscale, netbird) подставляют свои команды сами. Для остальных укажи команды подключения и отключения."
+
+msgid "Provider name"
+msgstr "Имя провайдера"
+
+msgid "Built-in id or a custom name"
+msgstr "Встроенный id или своё имя"
+
+msgid "Provider name is required"
+msgstr "Нужно имя провайдера"
+
+msgid "Display name"
+msgstr "Отображаемое имя"
+
+msgid "Shown in the list"
+msgstr "Показывается в списке"
+
+msgid "Network interface (for WireGuard / status checks)"
+msgstr "Сетевой интерфейс (для WireGuard / проверки статуса)"
+
+msgid "Custom commands (optional)"
+msgstr "Свои команды (необязательно)"
+
+msgid "Connect command"
+msgstr "Команда подключения"
+
+msgid "Leave empty to use the built-in default"
+msgstr "Оставь пустым, чтобы использовать встроенную"
+
+msgid "Disconnect command"
+msgstr "Команда отключения"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgctxt "button"
+msgid "Save"
+msgstr "Сохранить"
+
+msgctxt "button"
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Speed"
+msgstr "Скорость"
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Show on hover"
+msgstr "Показывать при наведении"
+
+msgid "Reveal when the cursor reaches the screen edge"
+msgstr "Появляется, когда курсор доходит до края экрана"
+
+msgid "Action prefix"
+msgstr "Префикс действий"
+
+msgid "Prefix used to run actions in the launcher"
+msgstr "Префикс для запуска действий в лаунчере"
+
+msgid "Prefix must not be alphanumeric"
+msgstr "Префикс не должен быть буквой или цифрой"
+
+msgid "Max items shown"
+msgstr "Макс. элементов"
+
+msgid "Max wallpapers"
+msgstr "Макс. обоев"
+
+msgid "Drag threshold"
+msgstr "Порог перетаскивания"
+
+msgid "Pixels dragged before the launcher opens"
+msgstr "Сколько пикселей протащить, чтобы открылся лаунчер"
+
+msgid "Vim keybinds"
+msgstr "Vim-клавиши"
+
+msgid "Navigate results with Ctrl+hjkl"
+msgstr "Навигация по результатам через Ctrl+hjkl"
+
+msgid "Enable dangerous actions"
+msgstr "Опасные действия"
+
+msgid "Allow actions that shut down or log out"
+msgstr "Разрешить действия, которые выключают систему или завершают сеанс"
+
+msgid "Fuzzy search"
+msgstr "Нечёткий поиск"
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "Schemes"
+msgstr "Схемы"
+
+msgid "Variants"
+msgstr "Варианты"
+
+msgid "Persistent"
+msgstr "Постоянно"
+
+msgid "Keep the bar visible at all times"
+msgstr "Держать панель видимой всегда"
+
+msgid "Reveal the bar when the cursor reaches the screen edge"
+msgstr "Показывать панель, когда курсор доходит до края экрана"
+
+msgid "Pixels dragged before the bar reveals"
+msgstr "Сколько пикселей протащить, чтобы появилась панель"
+
+msgid "Components"
+msgstr "Компоненты"
+
+msgid "Workspaces"
+msgstr "Рабочие столы"
+
+msgid "Indicators, window icons"
+msgstr "Индикаторы, иконки окон"
+
+msgid "Active window"
+msgstr "Активное окно"
+
+msgid "Title display, popout"
+msgstr "Показ заголовка, всплывашка"
+
+msgid "Tray"
+msgstr "Трей"
+
+msgid "System tray icons"
+msgstr "Иконки системного трея"
+
+msgid "Status icons"
+msgstr "Значки статуса"
+
+msgid "Visible indicators"
+msgstr "Видимые индикаторы"
+
+msgid "Clock"
+msgstr "Часы"
+
+msgid "Date, icon, background"
+msgstr "Дата, иконка, фон"
+
+msgid "Scroll actions"
+msgstr "Скролл-действия"
+
+msgid "Scroll over the workspace indicator to switch workspaces"
+msgstr "Крути колесо над индикатором столов, чтобы переключать их"
+
+msgid "Volume"
+msgstr "Громкость"
+
+msgid "Scroll on the top half of the bar to adjust volume"
+msgstr "Крути колесо по верхней половине панели, чтобы менять громкость"
+
+msgid "Brightness"
+msgstr "Яркость"
+
+msgid "Scroll on the bottom half of the bar to adjust brightness"
+msgstr "Крути колесо по нижней половине панели, чтобы менять яркость"
+
+msgid "Show clock seconds"
+msgstr "Секунды в часах"
+
+msgid "Display seconds for the clock in the main panel"
+msgstr "Показывать секунды в часах на основной панели"
+
+msgid "Tabs"
+msgstr "Вкладки"
+
+msgid "Performance widgets"
+msgstr "Виджеты производительности"
+
+msgid "Pixels dragged before the dashboard opens"
+msgstr "Сколько пикселей протащить, чтобы открылась панель"
+
+msgid "Show the utilities panel"
+msgstr "Показывать панель утилит"
+
+msgid "Cards"
+msgstr "Карточки"
+
+msgid "Keep awake"
+msgstr "Не засыпать"
+
+msgid "Show the idle inhibitor card"
+msgstr "Показывать карточку запрета сна"
+
+msgid "Show the screen recorder card"
+msgstr "Показывать карточку записи экрана"
+
+msgid "Show the quick toggles card"
+msgstr "Показывать карточку быстрых переключателей"
+
+msgid "Toggle wireless networking"
+msgstr "Включить/выключить беспроводную сеть"
+
+msgid "Toggle the Bluetooth adapter"
+msgstr "Включить/выключить Bluetooth-адаптер"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "Mute or unmute the default source"
+msgstr "Включить/выключить звук микрофона по умолчанию"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Open the settings window"
+msgstr "Открыть окно настроек"
+
+msgid "Game mode"
+msgstr "Игровой режим"
+
+msgid "Toggle game mode"
+msgstr "Переключить игровой режим"
+
+msgid "Do not disturb"
+msgstr "Не беспокоить"
+
+msgid "Silence notifications"
+msgstr "Заглушить уведомления"
+
+msgid "Connect or disconnect the VPN"
+msgstr "Подключить или отключить VPN"
+
+msgid "Pixels dragged before the sidebar opens"
+msgstr "Сколько пикселей протащить, чтобы открылась боковая панель"
+
+msgctxt "taskbar tray: draw a background behind the tray"
+msgid "Background"
+msgstr "Фон"
+
+msgid "Recolour icons"
+msgstr "Перекрашивать иконки"
+
+msgctxt "taskbar tray layout"
+msgid "Compact"
+msgstr "Компактно"
+
+msgid "Popout on hover"
+msgstr "Всплывашка при наведении"
+
+msgid "Show the tray menu popout when hovering"
+msgstr "Показывать меню трея при наведении"
+
+msgid "Lock keys"
+msgstr "Lock-клавиши"
+
+msgid "Keyboard layout"
+msgstr "Раскладка клавиатуры"
+
+msgid "Speakers"
+msgstr "Колонки"
+
+msgid "Visible icons"
+msgstr "Видимые иконки"
+
+msgid "Add entry"
+msgstr "Добавить запись"
+
+msgid "Add new entry"
+msgstr "Добавить новую запись"
+
+msgid "Show a details popout when hovering the status icons"
+msgstr "Показывать подробности при наведении на значки статуса"
+
+msgctxt "taskbar clock: draw a background behind the clock"
+msgid "Background"
+msgstr "Фон"
+
+msgid "Show date"
+msgstr "Показывать дату"
+
+msgid "Show icon"
+msgstr "Показывать иконку"
+
+msgid "Show seconds"
+msgstr "Показывать секунды"
+
+msgctxt "taskbar active window layout"
+msgid "Compact"
+msgstr "Компактно"
+
+msgctxt "taskbar active window: swap the title and class order"
+msgid "Inverted"
+msgstr "Наоборот"
+
+msgid "Only show the active window title while hovering"
+msgstr "Показывать заголовок активного окна только при наведении"
+
+msgid "Show a window details popout when hovering"
+msgstr "Показывать подробности окна при наведении"
+
+msgctxt "bar workspaces"
+msgid "Shown"
+msgstr "Показано"
+
+msgid "Number of workspaces displayed"
+msgstr "Сколько рабочих столов показывать"
+
+msgctxt "bar workspaces"
+msgid "Active indicator"
+msgstr "Активный индикатор"
+
+msgctxt "bar workspaces"
+msgid "Active trail"
+msgstr "Активный след"
+
+msgctxt "bar workspaces"
+msgid "Occupied background"
+msgstr "Фон занятых"
+
+msgctxt "bar workspaces"
+msgid "Show unoccupied"
+msgstr "Показывать пустые"
+
+msgid "Show workspaces that are inactive and empty"
+msgstr "Показывать неактивные и пустые столы"
+
+msgctxt "bar workspaces"
+msgid "Per monitor"
+msgstr "По мониторам"
+
+msgid "Hide workspaces not on the current monitor"
+msgstr "Скрывать столы, которых нет на текущем мониторе"
+
+msgctxt "bar workspaces"
+msgid "Show windows"
+msgstr "Показывать окна"
+
+msgid "Show icons of open windows on each workspace"
+msgstr "Показывать иконки открытых окон на каждом столе"
+
+msgctxt "bar workspaces"
+msgid "Windows on special workspaces"
+msgstr "Окна на спец-столах"
+
+msgctxt "bar workspaces"
+msgid "Max window icons"
+msgstr "Макс. иконок окон"
+
+msgid "Browse"
+msgstr "Обзор"
+
+msgid "Select an image"
+msgstr "Выбери картинку"
+
+msgid "Random"
+msgstr "Случайные"
+
+msgid "Featured wallpaper"
+msgstr "Рекомендуемые обои"
+
+msgid "Local wallpapers"
+msgstr "Локальные обои"
+
+msgid "No local wallpapers found"
+msgstr "Локальные обои не найдены"
+
+msgid "App info"
+msgstr "О приложении"
+
+msgid "Favourite"
+msgstr "Избранное"
+
+msgid "Matched by a regex in favouriteApps — edit the config file to change"
+msgstr "Совпало с regex в favouriteApps — меняй конфиг-файл"
+
+msgid "Pin to the top of the launcher"
+msgstr "Закрепить вверху лаунчера"
+
+msgid "Hidden"
+msgstr "Скрыто"
+
+msgid "Matched by a regex in hiddenApps — edit the config file to change"
+msgstr "Совпало с regex в hiddenApps — меняй конфиг-файл"
+
+msgid "Hide from the launcher"
+msgstr "Скрыть из лаунчера"
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "App ID"
+msgstr "ID приложения"
+
+msgid "Command"
+msgstr "Команда"
+
+msgid "This folder is empty"
+msgstr "Эта папка пуста"
+
+msgid "All files"
+msgstr "Все файлы"
+
+msgid "Select a file"
+msgstr "Выбери файл"
+
+msgctxt "file filter"
+msgid "Filter:"
+msgstr "Фильтр:"
+
+msgctxt "file filter separator"
+msgid ", "
+msgstr ", "
+
+msgctxt "file filter label and patterns"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "button"
+msgid "Select"
+msgstr "Выбрать"
+
+msgctxt "file dialog sidebar heading"
+msgid "Files"
+msgstr "Файлы"
+
+msgctxt "track artist and title"
+msgid "%1 - %2"
+msgstr "%1 - %2"
+
+msgid "Do not disturb enabled"
+msgstr "«Не беспокоить» включено"
+
+msgid "Popup notifications are now disabled"
+msgstr "Всплывающие уведомления отключены"
+
+msgid "Do not disturb disabled"
+msgstr "«Не беспокоить» выключено"
+
+msgid "Popup notifications are now enabled"
+msgstr "Всплывающие уведомления снова включены"
+
+msgid "Enterprise"
+msgstr "Enterprise"
+
+msgid "Enhanced Open"
+msgstr "Enhanced Open"
+
+msgid "%1 Gbps"
+msgstr "%1 Гбит/с"
+
+msgid "%1 Mbps"
+msgstr "%1 Мбит/с"
+
+msgctxt "unknown audio stream"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgctxt "unknown application audio stream"
+msgid "Unknown application"
+msgstr "Неизвестное приложение"
+
+msgctxt "unknown audio device"
+msgid "Unknown device"
+msgstr "Неизвестное устройство"
+
+msgid "Audio output changed"
+msgstr "Вывод звука изменён"
+
+msgid "Now using: %1"
+msgstr "Сейчас используется: %1"
+
+msgid "Audio input changed"
+msgstr "Ввод звука изменён"
+
+msgid "now"
+msgstr "сейчас"
+
+msgctxt "abbreviated notification age, days"
+msgid "%1d"
+msgstr "%1д"
+
+msgctxt "abbreviated notification age, hours"
+msgid "%1h"
+msgstr "%1ч"
+
+msgctxt "abbreviated notification age, minutes"
+msgid "%1m"
+msgstr "%1м"
+
+msgid "Game mode enabled"
+msgstr "Игровой режим включён"
+
+msgid "Disabled Hyprland animations, blur, gaps and shadows"
+msgstr "Отключены анимации Hyprland, размытие, отступы и тени"
+
+msgid "Game mode disabled"
+msgstr "Игровой режим выключен"
+
+msgid "Hyprland settings restored"
+msgstr "Настройки Hyprland восстановлены"
+
+msgctxt "keyboard layout"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "No weather"
+msgstr "Нет погоды"
+
+msgctxt "weather location unavailable"
+msgid "Unknown city"
+msgstr "Неизвестный город"
+
+msgid "Clear"
+msgstr "Ясно"
+
+msgid "Partly cloudy"
+msgstr "Переменная облачность"
+
+msgid "Overcast"
+msgstr "Пасмурно"
+
+msgid "Fog"
+msgstr "Туман"
+
+msgid "Drizzle"
+msgstr "Морось"
+
+msgid "Freezing drizzle"
+msgstr "Ледяная морось"
+
+msgid "Light rain"
+msgstr "Небольшой дождь"
+
+msgid "Rain"
+msgstr "Дождь"
+
+msgid "Heavy rain"
+msgstr "Сильный дождь"
+
+msgid "Light snow"
+msgstr "Небольшой снег"
+
+msgid "Snow"
+msgstr "Снег"
+
+msgid "Heavy snow"
+msgstr "Сильный снег"
+
+msgid "Light snow showers"
+msgstr "Небольшие снегопады"
+
+msgid "Heavy snow showers"
+msgstr "Сильные снегопады"
+
+msgid "Thunderstorm"
+msgstr "Гроза"
+
+msgid "Thunderstorm with hail"
+msgstr "Гроза с градом"
+
+msgctxt "weather condition"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "VPN connection failed"
+msgstr "Не удалось подключить VPN"
+
+msgid "VPN disconnection failed"
+msgstr "Не удалось отключить VPN"
+
+msgid "VPN connected"
+msgstr "VPN подключён"
+
+msgid "Connected to %1"
+msgstr "Подключено к %1"
+
+msgid "VPN disconnected"
+msgstr "VPN отключён"
+
+msgid "Disconnected from %1"
+msgstr "Отключено от %1"
+
+msgid "VPN authentication required"
+msgstr "Нужна аутентификация VPN"
+
+msgctxt "vpn name and reason"
+msgid "%1: %2"
+msgstr "%1: %2"
+
+msgid "Unknown error"
+msgstr "Неизвестная ошибка"
+
+msgid "VPN error"
+msgstr "Ошибка VPN"
+
+msgid "Could not start %1. Is it installed?"
+msgstr "Не удалось запустить %1. Он установлен?"
+
+msgid "Could not connect to %1"
+msgstr "Не удалось подключиться к %1"
+
+msgctxt "temperature"
+msgid "%1°"
+msgstr "%1°"
+
+msgctxt "temperature"
+msgid "%1°F"
+msgstr "%1°F"
+
+msgctxt "temperature"
+msgid "%1 K"
+msgstr "%1 K"
+
+msgctxt "temperature"
+msgid "%1°C"
+msgstr "%1°C"
+
+msgid "%1 B"
+msgstr "%1 Б"
+
+msgid "%1 KB"
+msgstr "%1 КБ"
+
+msgid "%1 MB"
+msgstr "%1 МБ"
+
+msgid "%1 GB"
+msgstr "%1 ГБ"
+
+msgid "%1 TB"
+msgstr "%1 ТБ"
+
+msgid "%1 KiB"
+msgstr "%1 КиБ"
+
+msgid "%1 MiB"
+msgstr "%1 МиБ"
+
+msgid "%1 GiB"
+msgstr "%1 ГиБ"
+
+msgid "%1 TiB"
+msgstr "%1 ТиБ"
+
+msgid "%1 B/s"
+msgstr "%1 Б/с"
+
+msgid "%1 KB/s"
+msgstr "%1 КБ/с"
+
+msgid "%1 MB/s"
+msgstr "%1 МБ/с"
+
+msgid "%1 GB/s"
+msgstr "%1 ГБ/с"
+
+msgid "%1 TB/s"
+msgstr "%1 ТБ/с"
+
+msgid "%1 KiB/s"
+msgstr "%1 КиБ/с"
+
+msgid "%1 MiB/s"
+msgstr "%1 МиБ/с"
+
+msgid "%1 GiB/s"
+msgstr "%1 ГиБ/с"
+
+msgid "%1 TiB/s"
+msgstr "%1 ТиБ/с"
+
+msgctxt "used / total amount"
+msgid "%1 / %2"
+msgstr "%1 / %2"
+
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "uptime component separator"
+msgid ", "
+msgstr ", "
+
+msgid "%n minute"
+msgid_plural "%n minutes"
+msgstr[0] "%n минута"
+msgstr[1] "%n минуты"
+msgstr[2] "%n минут"

@@ -172,9 +172,17 @@ Item {
                 visible: false
                 layer.enabled: true
 
+                TextMetrics {
+                    id: nm
+
+                    text: "n."
+                    font: nText.font
+                }
                 Text {
-                    anchors.centerIn: parent
-                    anchors.verticalCenterOffset: -3
+                    id: nText
+
+                    x: (parent.width - nm.tightBoundingRect.width) / 2 - (nm.tightBoundingRect.x - nm.boundingRect.x)
+                    y: (parent.height - nm.tightBoundingRect.height) / 2 - (nm.tightBoundingRect.y - nm.boundingRect.y)
                     text: "n."
                     font.family: Tokens.font.body.medium.family
                     font.pixelSize: 24

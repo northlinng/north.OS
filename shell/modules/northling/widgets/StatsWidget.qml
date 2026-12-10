@@ -50,7 +50,15 @@ Column {
             size: 12
             color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
         }
-        property real shown: value
+        property real smooth: value
+        property real shown: smooth
+
+        Timer {
+            interval: 1000
+            running: true
+            repeat: true
+            onTriggered: meter.smooth += (meter.value - meter.smooth) * 0.3
+        }
 
         Behavior on shown {
             NumberAnimation {

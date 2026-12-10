@@ -1,5 +1,17 @@
 # Northling Arch Changelog
 
+## 0.9.0-rc.5: first test fixes
+
+- The "n." logo is now centred in its tile. Active workspace: deep-violet pill with a white digit instead of black on lavender.
+- Hardware card: percentages are smoothed, GPU no longer jumps every second.
+- Removed the second (upstream) desktop clock. The bongo cat stays.
+- Reminders: the input takes focus on click, Enter adds a note. The card no longer stretches to the bottom after being dragged.
+- Weather: default city is Vilnius, changeable in Settings → Northling → Weather.
+- Russian: added a translation catalogue (732 strings: bar, lock screen, notifications, Nexus settings). Default language is ru.
+- Lock screen: the clock no longer shifts depending on the digits.
+- Nexus: the selected nav item no longer morphs into a capsule; constant geometry.
+- About page is now north.OS, with credits.
+
 ## 0.9.0-rc.4
 
 - Removed the bubbles floating over the Classic artwork.

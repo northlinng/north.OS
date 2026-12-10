@@ -71,13 +71,13 @@ PageBase {
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.topMargin: Tokens.spacing.small
-                    text: "Caelestia"
+                    text: "north.OS"
                     font: Tokens.font.headline.builders.large.width(110).build()
                 }
 
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
-                    text: CUtils.version ? `v${CUtils.version}` : "…"
+                    text: "0.9.0-rc.5 · оболочка на базе Caelestia " + (CUtils.version ? `v${CUtils.version}` : "…")
                     color: Colours.palette.m3onSurfaceVariant
                     font: Tokens.font.body.medium
                 }
@@ -154,6 +154,38 @@ PageBase {
             last: true
             label: Tr.tr("Loaded plugins")
             value: root.pluginCount.toString()
+        }
+
+        // Благодарности
+        SectionHeader {
+            text: "Спасибо опенсорсу :3"
+        }
+
+        InfoRow {
+            first: true
+            label: "Caelestia shell"
+            value: "soramanew · GPL-3.0"
+        }
+
+        InfoRow {
+            label: "dots-hyprland"
+            value: "end-4 · идеи и вдохновение"
+        }
+
+        InfoRow {
+            label: "Hyprland"
+            value: "vaxerski и команда"
+        }
+
+        InfoRow {
+            label: "Quickshell"
+            value: "outfoxxed"
+        }
+
+        InfoRow {
+            last: true
+            label: "Material Design 3"
+            value: "Google"
         }
     }
 }

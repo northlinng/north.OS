@@ -282,6 +282,10 @@ def update_shell_json(skin, motion, glass):
     launcher = shell.setdefault("launcher", {})
     if "actions" not in launcher and actions.is_file():
         launcher["actions"] = json.loads(actions.read_text(encoding="utf-8"))
+    shell.setdefault("services", {}).setdefault("weatherLocation", "Vilnius")
+    shell.setdefault("general", {}).setdefault("language", "ru")
+    # второй (чужой) часовой на рабочем столе не нужен — у нас свои часы
+    shell.setdefault("background", {}).setdefault("desktopClock", {})["enabled"] = False
     write_json(SHELL_JSON, shell)
 
 

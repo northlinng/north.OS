@@ -15,17 +15,25 @@ Item {
         return metrics.tightBoundingRect.y - metrics.boundingRect.y;
     }
 
-    implicitWidth: hours.implicitWidth + minutes.implicitWidth + Tokens.spacing.small
-    implicitHeight: hourMetrics.tightBoundingRect.height
+    implicitWidth: hours.implicitWidth + minutes.implicitWidth + Tokens.spacing.small - hourRef.tightBoundingRect.x
+    implicitHeight: hourRef.tightBoundingRect.height
 
     StyledText {
         id: hours
 
-        y: -root.calcTopOff(hourMetrics)
+        y: -root.calcTopOff(hourRef)
+        x: -hourRef.tightBoundingRect.x
         text: Time.hourStr
         color: Colours.palette.m3primary
         font: Tokens.font.headline.builders.large.scale(7 * root.centerScale).width(30).build()
 
+        // эталон по всем цифрам: чтобы часы не «прыгали» в зависимости от того, какие цифры сейчас
+        TextMetrics {
+            id: hourRef
+
+            text: "0123456789"
+            font: hours.font
+        }
         TextMetrics {
             id: hourMetrics
 
@@ -38,12 +46,18 @@ Item {
         id: minutes
 
         anchors.right: parent.right
-        y: -root.calcTopOff(minuteMetrics)
+        y: -root.calcTopOff(minuteRef)
 
         text: Time.minuteStr
         color: Colours.palette.m3secondary
         font: Tokens.font.headline.builders.large.scale((Units.twelveHourClock ? 3.8 : 7) * root.centerScale).width(30).build()
 
+        TextMetrics {
+            id: minuteRef
+
+            text: "0123456789"
+            font: minutes.font
+        }
         TextMetrics {
             id: minuteMetrics
 
@@ -55,7 +69,7 @@ Item {
     Loader {
         anchors.left: minutes.left
         anchors.leftMargin: minuteMetrics.tightBoundingRect.x
-        y: hourMetrics.tightBoundingRect.height - implicitHeight
+        y: hourRef.tightBoundingRect.height - implicitHeight
 
         active: Units.twelveHourClock
         asynchronous: true

@@ -111,6 +111,20 @@ Column {
         radius: 18
         color: Qt.alpha(Colours.palette.m3onSurface, 0.08)
 
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.IBeamCursor
+            onPressed: input.forceActiveFocus()
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            radius: parent.radius
+            color: "transparent"
+            border.width: input.activeFocus ? 2 : 0
+            border.color: Colours.palette.m3primary
+        }
+
         TextInput {
             id: input
 
@@ -122,7 +136,13 @@ Column {
             selectionColor: Colours.palette.m3primary
             font.pixelSize: 14
             clip: true
-            onAccepted: {
+            focus: true
+            inputMethodHints: Qt.ImhNoPredictiveText
+            Keys.onReturnPressed: add()
+            Keys.onEnterPressed: add()
+            function add(): void {
+                if (text.trim() === "")
+                    return;
                 Store.addNote(text);
                 clear();
             }

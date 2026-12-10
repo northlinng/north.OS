@@ -73,7 +73,7 @@ Group {
             width: Math.abs(fast - slow) * root.cell + root.cell - 4
             height: root.cell - 4
             radius: height / 2
-            color: Colours.palette.m3primary
+            color: Qt.darker(Colours.palette.m3primary, 1.9)
 
             Behavior on fast {
                 NumberAnimation {
@@ -121,7 +121,7 @@ Group {
                             damping: 0.22
                         }
                     }
-                    color: item.current ? Colours.palette.m3onPrimary : item.used ? Colours.palette.m3onSecondaryContainer : Qt.alpha(Colours.palette.m3onSurface, 0.62)
+                    color: item.current ? "white" : item.used ? Colours.palette.m3onSecondaryContainer : Qt.alpha(Colours.palette.m3onSurface, 0.62)
                 }
             }
         }

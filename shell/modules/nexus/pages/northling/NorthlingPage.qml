@@ -134,6 +134,23 @@ PageBase {
         }
 
         SectionHeader {
+            text: "Погода"
+        }
+
+        TextFieldRow {
+            first: true
+            last: true
+            label: "Город"
+            subtext: "Например: Vilnius или 54.69,25.28"
+            placeholderText: "Vilnius"
+            value: GlobalConfig.services.weatherLocation
+            onValueEdited: v => {
+                GlobalConfig.services.weatherLocation = v.trim();
+                Weather.reload();
+            }
+        }
+
+        SectionHeader {
             text: "Быстрые окна"
         }
 
