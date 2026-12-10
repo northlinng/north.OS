@@ -7,7 +7,7 @@ pkgrel=1
 _upstream_rev=d999d4878ee4cec134168e60d913714566a8cfa6
 pkgdesc="Northling desktop shell (Quickshell, форк caelestia-shell)"
 arch=('x86_64')
-url="https://github.com/northlinng/nyarch"
+url="https://github.com/northlinng/north.OS"
 license=('GPL-3.0-only')
 depends=('caelestia-cli' 'quickshell-git' 'glibc' 'gcc-libs' 'ddcutil' 'brightnessctl' 'libcava'
          'networkmanager' 'lm_sensors' 'aubio' 'libpipewire' 'libqalculate' 'power-profiles-daemon'

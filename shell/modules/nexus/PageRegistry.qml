@@ -9,7 +9,7 @@ QtObject {
     readonly property list<var> pages: [
         // Appearance
         {
-            label: "Northling",
+            label: "north.OS",
             icon: "auto_awesome",
             description: "Скины, стекло, карточки стола",
             category: "appearance"

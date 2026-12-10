@@ -1,78 +1,61 @@
-<p align="center"><img src="banner.svg" alt="Northling Arch — a custom desktop environment for Arch Linux" width="100%"></p>
+<p align="center"><img src="docs/banners/hero.png" alt="north.OS: an Arch Linux + Hyprland desktop with one QML shell" width="100%"></p>
+
+<p align="center">
+  <a href="README.ru.md">Русский</a> ·
+  <a href="docs/ROADMAP.md">Roadmap</a> ·
+  <a href="docs/CHANGELOG.en.md">Changelog</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/CREDITS.md">Credits</a>
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Arch%20Linux-supported-8686fe?style=flat-square&logo=archlinux&logoColor=white" alt="Arch Linux">
-  <img src="https://img.shields.io/badge/Hyprland-desktop-ae86fe?style=flat-square" alt="Hyprland">
-  <img src="https://img.shields.io/badge/QML-shell-86aefe?style=flat-square" alt="QML">
-  <img src="https://img.shields.io/badge/status-alpha-8686fe?style=flat-square" alt="Alpha">
+  <img src="https://img.shields.io/badge/Hyprland-0.57-ae86fe?style=flat-square" alt="Hyprland">
+  <img src="https://img.shields.io/badge/shell-Quickshell%20%2F%20QML-86aefe?style=flat-square" alt="Quickshell / QML">
+  <img src="https://img.shields.io/badge/version-0.9.0--rc.5-8686fe?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/status-release%20candidate-ae86fe?style=flat-square" alt="Release candidate">
 </p>
 
-# Northling Arch
+# north.OS
 
-A custom Arch Linux + Hyprland desktop environment built around a unified QML shell instead of a collection of separate panels and menus.
+An Arch Linux + Hyprland desktop built around **one** QML shell instead of a pile of separate panels, menus and widgets. Everything (panel, launcher, dashboard, notifications, lock screen, settings, overview, player, wallpaper picker, desktop cards) lives in a single process, shares one palette and moves with the same spring animations.
 
-**Version:** 0.4.0-alpha.2
+> **Status:** release candidate. It has been tested on a real Arch + Hyprland machine and is moving towards 0.10.0. Expect rough edges; bug reports are welcome. The previous generation of the project (Waybar-based) is kept in the [`old`](../../tree/old) branch.
 
-> **Alpha status:** this release has not yet been run on a physical Arch Linux + Hyprland installation. The shell has been checked on a virtual display. The previous version is available in the [old branch](../../tree/old).
+![north.OS desktop](docs/desktop.jpg)
 
-![Northling Arch desktop](docs/desktop.jpg)
+## Highlights
 
-## Desktop widgets
+- **One shell.** A fork of [caelestia-shell](https://github.com/caelestia-dots/shell) 2.5.0 with our own modules in `shell/modules/northling/`.
+- **Five living skins.** Palette, fonts, corner radius, motion and window borders change together; each skin has its own animated desktop scene.
+- **Animation everywhere.** Cascading entrances, springs, drag tilt and overshoot on panels, cards, overview, player and pickers.
+- **Desktop cards.** Clock, session, hardware, reminders, quotes, weather, a falling-sand sandbox and an optional Pomodoro timer. Draggable, hideable, glass-backed.
+- **Everyday tools.** Workspace overview with live windows, a big media player, a wallpaper picker, a shortcut cheat sheet and a settings app (Nexus) with a dedicated north.OS page.
+- **Matching terminal.** kitty recolours itself with the skin.
+- **Russian interface** out of the box (translation catalogue in `shell/plugin/src/Caelestia/I18n/trs/ru.po`).
 
-| Widget | What it does |
-|---|---|
-| Clock | Time, date and how much of the day has passed |
-| Weather | Current conditions and the next few hours |
-| Session | Time since login and the apps you used most |
-| System | CPU, memory, GPU, disk and network |
-| Quotes | Quotes from real people; click for the next one, add your own in ~/.config/northling/quotes.json |
-| Sandbox | Falling sand, water and stone |
-| Reminders | "15m tea", "18:30 call" or a plain note |
-| Bubble wrap | It pops |
+![Skins](docs/banners/skins.png)
 
-**Right-click an empty spot** to toggle widgets, change the wallpaper or the skin; the cross on a card hides it. Drag a widget by its header. The left column holds clock, session, system and reminders; quotes, sandbox and bubble wrap sit bottom right. Bubble wrap is off by default.
-
-App time is counted from the active window (three idle minutes are not counted), stays on your computer and resets at logout. Weather locates your city by IP; set services.weatherLocation in shell.json to override. The widget interface is in Russian.
-
-![Northling Arch desktop skins](docs/skins.jpg)
-
-## Desktop skins
-
-| Skin | Desktop scene | Pointer interaction | Typeface |
+| Skin | Scene | Pointer interaction | Typeface |
 |---|---|---|---|
-| **Classic** | "Morning Glory" (day) and "Sleepy Snep" (night) artwork with bubbles | Bubbles dodge the pointer; clicking pops them into hearts | Nunito |
+| **Classic** | "Morning Glory" (day) and "Sleepy Snep" (night) artwork | Clicking pops heart bubbles | Nunito |
 | **Space** | Parallax stars and a planet | Clicking launches a comet | Unbounded + Nunito |
-| **Sea** | Waves, a small ship and time-aware sky | Water follows the pointer; clicking creates ripples | Comfortaa |
-| **Minimal** | Solid background and a soft light spot | The light follows the pointer; colors are configurable | Rubik |
-| **Art** | Paper sheet and paper planes | Draw with the pointer; clicking adds a paint spot | Caveat + Nunito |
-
-Each skin changes the palette, typefaces, corner radius, spring behavior and window borders.
-
-Press **Super+I** for settings, **Super+W** for wallpapers, **Super+B** for the big player, **Super+Tab** for the workspace overview and **Super+/** for the shortcut cheat sheet. Switch skins with **Super+T**, **Super+R → >skin**, or northling skin sea. Animated backgrounds pause while windows are open.
-
-## Roadmap
-
-What is done and what comes next, in plain words: [docs/ROADMAP.md](docs/ROADMAP.md) (Russian).
-
-## Components
-
-- **Northling Shell** (shell/): a fork of [caelestia-shell](https://github.com/caelestia-dots/shell) 2.5.0. It provides the panel, launcher, dashboard, notifications, wallpapers and lock screen. Northling-specific modules are in shell/modules/northling/.
-- **Bottom panel** (layout inspired by [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)): the lavender "n." menu button on the left; CPU/memory rings, now playing, numbered workspaces, clock and quick toggles in the center; tray and status on the right.
-- **Launcher:** >pkg searches repositories and AUR, >clip opens clipboard history, >skin selects skins and >calc opens the calculator.
-- **Motion:** panels use spring animations; windows gently wobble while being dragged.
+| **Sea** | Waves, a small ship, time-aware sky | Water follows the pointer | Comfortaa |
+| **Minimal** | Solid background and a soft light spot | The light follows the pointer | Rubik |
+| **Art** | Paper sheet and paper planes | Draw with the pointer | Caveat + Nunito |
 
 ## Installation
 
-Run the installer from a TTY (for example, press Ctrl+Alt+F3):
+Run the installer from a TTY (for example Ctrl+Alt+F3):
 
-    git clone https://github.com/northlinng/nyarch
-    cd nyarch
-    bash install.sh --dry-run   # inspect the planned changes
+    git clone https://github.com/northlinng/north.OS
+    cd north.OS
+    bash install.sh --dry-run   # inspect the planned changes first
     bash install.sh
 
-The shell is built from source with paru -Bi; the first build may take some time. If the build fails, existing configuration files are left unchanged.
+The shell is built from source with `paru -Bi`; the first build takes a while. If the build fails, your existing configuration is left untouched. Everything replaced is backed up to `~/.local/share/northling/backups/`, and `bash uninstall.sh` restores it.
 
-To update an existing installation, use a TTY and run:
+Update an existing installation from a TTY:
 
     northling update --full
 
@@ -80,47 +63,47 @@ To update an existing installation, use a TTY and run:
 
 | Shortcut | Action |
 |---|---|
-| Super+R | Launcher |
+| Super+R | Launcher (`>pkg`, `>clip`, `>skin`, `>calc` actions) |
+| Super+I | Settings |
+| Super+Tab | Workspace overview |
+| Super+W | Wallpaper picker |
+| Super+B | Big player |
+| Super+/ | Shortcut cheat sheet |
 | Super+T | Next skin |
 | Super+V | Clipboard history |
-| Super+A | Dashboard |
-| Super+N | Notifications |
+| Super+A / Super+N | Dashboard / notifications |
 | Super+L | Lock screen |
-| Super+Q / E / C | Terminal / Files / Close window |
+| Super+Q / E / C | Terminal / files / close window |
 | Super+G | Game mode |
 | Print / Shift+Print | Screenshot area / full screen |
-| Ctrl+Alt+Del | Session power menu |
+| Ctrl+Alt+Del | Session menu |
 | Ctrl+Super+Alt+R | Restart the shell |
 
 ## Configuration
 
+    northling skin sea                  # switch skin
     northling skin color primary '#8686fe'
     northling skin mode light
     northling skin motion jelly
-    northling skin live off
-    northling skin phrases off
-    northling skin glass off          # no translucency
-    northling skin wall auto          # artwork by time of day (or: next, morning, sleepy)
+    northling skin live off             # static wallpaper instead of a live scene
+    northling skin glass off            # no translucency
+    northling skin wall auto            # artwork by time of day
 
-- **Custom skins:** copy a JSON file from skins/ to ~/.config/northling/skins/, change its id and colors, then run northling skin <id>.
-- **Northling settings:** ~/.config/northling/northling.json.
-- **Custom wallpapers:** choose one from the launcher with >wallpaper. Selecting a skin again restores its live scene.
-- **Shell settings:** ~/.config/caelestia/shell.json.
+- **Weather city:** Settings (Super+I) → north.OS → Weather, or `services.weatherLocation` in `shell.json`.
+- **Custom skins:** copy a file from `skins/` to `~/.config/northling/skins/`, change its `id` and colours, run `northling skin <id>`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#skins).
+- **Settings files:** `~/.config/northling/northling.json` (ours), `~/.config/caelestia/shell.json` (the shell).
+- **Quotes:** add your own in `~/.config/northling/quotes.json`.
 
-## Commands
+Other commands: `northling update [--full] · skin · pkg · doctor · diag · wallpaper · shell restart|rebuild|log · snapshot · sddm · boot · sound · gamemode`.
 
-northling update [--full] · skin · pkg · doctor · diag · wallpaper · shell restart|rebuild|log · snapshot · sddm · boot · sound · gamemode
+## Roadmap
 
-## Changelog
+0.10.0 is the next big update: grid/free card layout with auto-layout, light and dark variants for every skin, a complete Russian interface, SDDM theme, own apps (files, calculator) and more ideas from end-4/dots-hyprland. Details in [docs/ROADMAP.md](docs/ROADMAP.md) (Russian).
 
-See [docs/CHANGELOG.en.md](docs/CHANGELOG.en.md) for the English release history.
+## Credits and licensing
 
-## Rollback
+north.OS stands on the shoulders of open source: [caelestia-shell](https://github.com/caelestia-dots/shell) (soramanew), [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (ideas and inspiration), [Hyprland](https://hyprland.org), [Quickshell](https://quickshell.org). Full list in [docs/CREDITS.md](docs/CREDITS.md).
 
-Run bash uninstall.sh to restore the previous files from the backup. Backups are stored in ~/.local/share/northling/backups/.
-
-## Licensing
-
-- shell/ is licensed under [GPL-3.0](shell/LICENSE) (upstream caelestia-shell code).
-- Fonts in assets/fonts/ are licensed under SIL OFL; license texts are included alongside them.
-- The remaining project files are licensed under [MIT](LICENSE).
+- `shell/` is licensed under [GPL-3.0](shell/LICENSE) (upstream caelestia-shell code and our additions to it).
+- Fonts in `assets/fonts/` are under SIL OFL; licence texts sit alongside them.
+- Everything else is [MIT](LICENSE).

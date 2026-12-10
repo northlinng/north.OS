@@ -30,7 +30,7 @@ PageBase {
         Quickshell.execDetached(["caelestia", "shell", ...args]);
     }
 
-    title: "Northling"
+    title: "north.OS"
 
     ColumnLayout {
         anchors.horizontalCenter: parent.horizontalCenter
