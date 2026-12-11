@@ -402,7 +402,7 @@ def apply(settings, skins, wallpaper):
     settings["skin"] = skin["id"]
     settings["active"] = {
         "id": skin["id"], "title": skin["title"], "scene": skin.get("scene", "minimal"),
-        "mode": mode, "colors": colours, "hasVariants": bool(skin.get("variants")),
+        "mode": mode, "colors": colours, "font": skin.get("font", "Nunito"), "hasVariants": bool(skin.get("variants")),
     }
     settings["available"] = [
         {"id": s["id"], "title": s["title"], "tagline": s.get("tagline", ""), "icon": s.get("icon", "palette")}
@@ -493,6 +493,8 @@ def main(argv):
     apply(settings, skins, wallpaper)
     if cmd != "apply":
         print(f"✓ скин: {settings['active']['title']}")
+        if Path("/etc/sddm.conf.d/zz-northling-theme.conf").exists():
+            print("  экран входа подхватит скин после:  northling sddm sync")
 
 
 if __name__ == "__main__":

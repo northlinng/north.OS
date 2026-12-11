@@ -7,14 +7,17 @@ Rectangle {
     id: root
     width: 1920
     height: 1080
-    color: "#0E0A24"
+    color: base
 
-    readonly property color lavender: "#A78BFA"
-    readonly property color sky: "#82BFFF"
-    readonly property color pink: "#D284E5"
-    readonly property color text: "#E5E7F5"
-    readonly property color dim: "#9E94CD"
-    readonly property string fontName: "Nunito"
+    // цвета и шрифт берутся из theme.conf, его пишет «northling sddm sync» по текущему скину
+    readonly property color base: config.background || "#0E0A24"
+    readonly property color lavender: config.primary || "#A78BFA"
+    readonly property color sky: config.secondary || "#82BFFF"
+    readonly property color pink: config.tertiary || "#D284E5"
+    readonly property color text: config.text || "#E5E7F5"
+    readonly property color dim: Qt.tint(base, Qt.rgba(text.r, text.g, text.b, 0.62))
+    readonly property string fontName: config.font || "Nunito"
+    function a(c, alpha) { return Qt.rgba(c.r, c.g, c.b, alpha) }
     property int sessionIdx: sessionModel.lastIndex
 
     Image {
@@ -26,8 +29,8 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
-            GradientStop { position: 0.0; color: "#990E0A24" }
-            GradientStop { position: 1.0; color: "#E60E0A24" }
+            GradientStop { position: 0.0; color: root.a(root.base, 0.6) }
+            GradientStop { position: 1.0; color: root.a(root.base, 0.9) }
         }
     }
 
@@ -59,8 +62,8 @@ Rectangle {
         width: 420; height: 330
         anchors.centerIn: parent
         radius: 28
-        color: "#CC0E0A24"
-        border.color: "#55A78BFA"
+        color: root.a(root.base, 0.8)
+        border.color: root.a(root.lavender, 0.33)
         border.width: 1
         opacity: 0
         property real slide: 24
@@ -92,8 +95,8 @@ Rectangle {
                 font.family: root.fontName; font.pixelSize: 15
                 leftPadding: 18
                 background: Rectangle {
-                    radius: 23; color: "#33342676"
-                    border.width: 1; border.color: userField.activeFocus ? root.lavender : "#44A78BFA"
+                    radius: 23; color: root.a(root.lavender, 0.2)
+                    border.width: 1; border.color: userField.activeFocus ? root.lavender : root.a(root.lavender, 0.27)
                 }
                 KeyNavigation.tab: passField
             }
@@ -107,8 +110,8 @@ Rectangle {
                 font.family: root.fontName; font.pixelSize: 15
                 leftPadding: 18
                 background: Rectangle {
-                    radius: 23; color: "#33342676"
-                    border.width: 1; border.color: passField.activeFocus ? root.sky : "#44A78BFA"
+                    radius: 23; color: root.a(root.lavender, 0.2)
+                    border.width: 1; border.color: passField.activeFocus ? root.sky : root.a(root.lavender, 0.27)
                 }
                 onAccepted: sddm.login(userField.text, passField.text, root.sessionIdx)
                 KeyNavigation.tab: sessionBox
@@ -134,7 +137,7 @@ Rectangle {
                 Text {
                     anchors.centerIn: parent
                     text: "Войти"
-                    color: "#0E0A24"; font.family: root.fontName; font.pixelSize: 16; font.bold: true
+                    color: root.base; font.family: root.fontName; font.pixelSize: 16; font.bold: true
                 }
                 MouseArea {
                     id: loginArea
@@ -154,11 +157,11 @@ Rectangle {
         textRole: "name"
         currentIndex: sessionModel.lastIndex
         onActivated: root.sessionIdx = currentIndex
-        background: Rectangle { radius: 20; color: "#33342676"; border.color: "#44A78BFA"; border.width: 1 }
+        background: Rectangle { radius: 20; color: root.a(root.lavender, 0.2); border.color: root.a(root.lavender, 0.27); border.width: 1 }
         contentItem: Text {
             leftPadding: 16
             text: sessionBox.displayText
-            color: "#C4B8F5"; font.family: root.fontName; font.pixelSize: 14
+            color: root.a(root.text, 0.85); font.family: root.fontName; font.pixelSize: 14
             verticalAlignment: Text.AlignVCenter
         }
         delegate: ItemDelegate {
@@ -168,7 +171,7 @@ Rectangle {
                 color: root.text; font.family: root.fontName; font.pixelSize: 14
                 verticalAlignment: Text.AlignVCenter
             }
-            background: Rectangle { color: parent.hovered ? "#34304F" : "#0E0A24" }
+            background: Rectangle { color: parent.hovered ? root.a(root.lavender, 0.25) : root.base }
         }
         popup: Popup {
             y: -height
@@ -179,7 +182,7 @@ Rectangle {
                 implicitHeight: contentHeight
                 model: sessionBox.popup.visible ? sessionBox.delegateModel : null
             }
-            background: Rectangle { color: "#0E0A24"; border.color: "#55A78BFA"; radius: 14 }
+            background: Rectangle { color: root.base; border.color: root.a(root.lavender, 0.33); radius: 14 }
         }
     }
 
@@ -196,8 +199,8 @@ Rectangle {
             delegate: Rectangle {
                 visible: modelData.ok
                 width: lbl.implicitWidth + 36; height: 40; radius: 20
-                color: ma.containsMouse ? "#55342676" : "#33342676"
-                border.color: ma.containsMouse ? (modelData.act === 2 ? "#F27A9C" : root.lavender) : "#44A78BFA"
+                color: ma.containsMouse ? root.a(root.lavender, 0.33) : root.a(root.lavender, 0.2)
+                border.color: ma.containsMouse ? (modelData.act === 2 ? "#F27A9C" : root.lavender) : root.a(root.lavender, 0.27)
                 border.width: 1
                 Behavior on color { ColorAnimation { duration: 150 } }
                 Text {

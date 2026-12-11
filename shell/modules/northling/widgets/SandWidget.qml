@@ -13,7 +13,7 @@ Column {
     readonly property int cell: 5
     readonly property int cols: Math.floor(wide / cell)
     property real room: 0
-    readonly property int rows: room > 0 ? Math.max(24, Math.min(220, Math.floor((room - 36) / cell))) : 40
+    readonly property int rows: room > 0 ? Math.max(24, Math.min(220, Math.floor((room - 74) / cell))) : 40
     // 0 пусто, 1-3 песок трёх цветов, 4 вода, 5 камень
     property var grid: []
     property string tool: "sand"

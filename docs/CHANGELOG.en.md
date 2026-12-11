@@ -1,5 +1,17 @@
 # north.OS Changelog
 
+## 0.10.0-beta.1: grid, light skins, calculator
+
+- Desktop cards now arrange themselves in a gapless grid by default (right column: weather, a stretchy sandbox, quotes at the bottom; Pomodoro and pop-it in a second column). "Free placement" in the north.OS settings or the right-click menu brings dragging back.
+- Space, Sea and Minimal have a light variant, Art has a dark one ("Light theme" switch in settings, `northling skin mode light|dark|toggle`). Classic has a single variant. The sea is always daytime in light mode.
+- Sandbox: stretches to fit its card, new "seeds" material: on sand next to water they sprout, branch and bloom.
+- Quotes: +18 (Gagarin, Bulgakov, Gorky, Chernomyrdin, Ranevskaya, Prutkov, proverbs and a bit of internet folklore).
+- A system-styled calculator on Super+= (libqalculate, keyboard input, history).
+- The SDDM login screen takes colours and font from the current skin: `northling sddm sync`.
+- Session menu: a lavender cat instead of the GIF (rc.6).
+
+Not in this build yet: file manager, configurable card sizes.
+
 ## 0.9.0-rc.6: update fix
 
 - Updating never installed the new shell: a package built earlier was left next to the PKGBUILD and got reinstalled instead of rebuilding. Stale build output is now cleaned, and the fast update offers to rebuild the shell.

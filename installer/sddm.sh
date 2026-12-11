@@ -104,7 +104,19 @@ sddm_sync() { # активные обои → фон экрана входа (SD
   [ -f "$src" ] || { warn "Активные обои не найдены"; return 1; }
   [ -d "$SDDM_DST" ] || { warn "Тема не установлена"; return 1; }
   run sudo install -m 644 "$src" "$SDDM_DST/background.png"
-  ok "Фон экрана входа обновлён из текущих обоев"
+  # цвета и шрифт из текущего скина
+  local conf; conf="$(mktemp)"
+  python3 - "$NL_CONF/northling.json" >"$conf" <<'PY' || { rm -f "$conf"; warn "Не удалось прочитать текущий скин"; return 1; }
+import json, sys
+d = json.load(open(sys.argv[1])); c = (d.get("active") or {}).get("colors") or {}
+print("[General]")
+for k in ("background", "text", "primary", "secondary", "tertiary"):
+    if c.get(k):
+        print(f"{k}={c[k] if c[k].startswith('#') else '#' + c[k]}")
+print("font=" + str((d.get("active") or {}).get("font") or "Nunito"))
+PY
+  run sudo install -m 644 "$conf" "$SDDM_DST/theme.conf"; rm -f "$conf"
+  ok "Экран входа обновлён: обои и цвета текущего скина"
 }
 
 sddm_installed_state() { [ -f "$SDDM_CONF" ]; }
@@ -115,6 +127,7 @@ sddm_install() {
   [ "$(id -u)" -eq 0 ] && [ "${NL_ALLOW_ROOT:-0}" != 1 ] && return 0
   sddm_files
   [ "$DRY_RUN" = 1 ] && return 0
+  sddm_sync >/dev/null 2>&1 || true   # цвета и фон по текущему скину
   if sddm_installed_state; then
     # уже включена: убедимся, что её никто не перебивает
     [ -n "$(sddm_conflicts)" ] && sddm_neutralize

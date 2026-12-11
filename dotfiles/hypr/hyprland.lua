@@ -154,6 +154,7 @@ hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("caelestia shell overview toggle"))
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("caelestia shell nexus open"))   -- настройки
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("caelestia shell wallpapers toggle"))   -- выбор обоев
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("caelestia shell player toggle"))   -- плеер
+hl.bind(mainMod .. " + equal", hl.dsp.exec_cmd("caelestia shell calculator toggle"))   -- калькулятор
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("caelestia shell cheatsheet toggle"))   -- шпаргалка по клавишам
 hl.bind(mainMod .. " + K", hl.dsp.global("caelestia:showall"))        -- все панели
 hl.bind(mainMod .. " + U", hl.dsp.global("caelestia:utilities"))      -- быстрые утилиты

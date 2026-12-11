@@ -12,15 +12,15 @@
   <img src="https://img.shields.io/badge/Arch%20Linux-supported-8686fe?style=flat-square&logo=archlinux&logoColor=white" alt="Arch Linux">
   <img src="https://img.shields.io/badge/Hyprland-0.57-ae86fe?style=flat-square" alt="Hyprland">
   <img src="https://img.shields.io/badge/shell-Quickshell%20%2F%20QML-86aefe?style=flat-square" alt="Quickshell / QML">
-  <img src="https://img.shields.io/badge/version-0.9.0--rc.6-8686fe?style=flat-square" alt="Version">
-  <img src="https://img.shields.io/badge/status-release%20candidate-ae86fe?style=flat-square" alt="Release candidate">
+  <img src="https://img.shields.io/badge/version-0.10.0--beta.1-8686fe?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/status-beta-ae86fe?style=flat-square" alt="Release candidate">
 </p>
 
 # north.OS
 
 An Arch Linux + Hyprland desktop built around **one** QML shell instead of a pile of separate panels, menus and widgets. Everything (panel, launcher, dashboard, notifications, lock screen, settings, overview, player, wallpaper picker, desktop cards) lives in a single process, shares one palette and moves with the same spring animations.
 
-> **Status:** release candidate. It has been tested on a real Arch + Hyprland machine and is moving towards 0.10.0. Expect rough edges; bug reports are welcome. The previous generation of the project (Waybar-based) is kept in the [`old`](../../tree/old) branch.
+> **Status:** beta. It has been tested on a real Arch + Hyprland machine and is moving towards 0.10.0. Expect rough edges; bug reports are welcome. The previous generation of the project (Waybar-based) is kept in the [`old`](../../tree/old) branch.
 
 ![north.OS desktop](docs/desktop.jpg)
 
