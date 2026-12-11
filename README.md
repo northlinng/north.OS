@@ -63,6 +63,7 @@ Update an existing installation from a TTY:
 
 | Shortcut | Action |
 |---|---|
+| Super+E | Files (neonexp; Super+Shift+E: Dolphin) |
 | Super+R | Launcher (`>pkg`, `>clip`, `>skin`, `>calc` actions) |
 | Super+I | Settings |
 | Super+Tab | Workspace overview |

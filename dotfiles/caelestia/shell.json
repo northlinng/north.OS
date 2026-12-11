@@ -38,7 +38,7 @@
                 "mpv"
             ],
             "explorer": [
-                "dolphin"
+                "caelestia", "shell", "neonexp", "open"
             ]
         },
         "idle": {

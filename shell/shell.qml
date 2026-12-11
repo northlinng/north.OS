@@ -15,6 +15,7 @@ import "modules/northling/cheatsheet"
 import "modules/northling/overview"
 import "modules/northling/player"
 import "modules/northling/calculator"
+import "modules/northling/neonexp"
 import "modules/northling/wallpapers"
 import QtQuick
 import Quickshell
@@ -42,6 +43,7 @@ ShellRoot {
     Overview {}
     Player {}
     Calculator {}
+    NeoNexp {}
     WallpaperPicker {}
     AreaPicker {}
     Lock {

@@ -12,7 +12,8 @@ local HOME = os.getenv("HOME")
 
 -- ── A. Программы ─────────────────────────────────────────────────────────────
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = "caelestia shell neonexp toggle"   -- neonexp, свой файловый менеджер
+local fileManagerFull = "dolphin"                       -- запасной (Super+Shift+E)
 local shot        = HOME .. "/.local/bin/northling-screenshot"
 local mainMod     = "SUPER"
 
@@ -142,7 +143,8 @@ hl.layer_rule({ match = { namespace = "caelestia-(drawers|background)" }, animat
 
 -- ── F. Горячие клавиши ───────────────────────────────────────────────────────
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))                  -- терминал
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))               -- файлы
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))               -- файлы (neonexp)
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(fileManagerFull))   -- запасной файловый менеджер
 hl.bind(mainMod .. " + C", hl.dsp.window.close())                      -- закрыть окно
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("caelestia shell northling open clip"))   -- буфер обмена
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(HOME .. "/.local/bin/northling-skin next")) -- следующий скин

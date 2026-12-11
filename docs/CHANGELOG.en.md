@@ -1,5 +1,11 @@
 # north.OS Changelog
 
+## 0.10.0-beta.2: neonexp
+
+- **neonexp** (Neo Northling Explorer): an own system-styled file manager on Super+E (Dolphin stays as fallback on Super+Shift+E). Breadcrumb path (click empty space or Ctrl+L to type one), places sidebar, grid and list views, search (just type), hidden files, copy/cut/paste, rename, new folder, move to trash, image previews. Spring animations throughout.
+- Keys: arrows, Enter (open), Backspace/Alt+Left (up/back), Space (mark), Ctrl+C/X/V, Ctrl+A, F2, Del, Ctrl+N, Ctrl+H, Ctrl+F, Esc.
+- The shell also opens folders through neonexp (`caelestia shell neonexp open <path>`).
+
 ## 0.10.0-beta.1: grid, light skins, calculator
 
 - Desktop cards now arrange themselves in a gapless grid by default (right column: weather, a stretchy sandbox, quotes at the bottom; Pomodoro and pop-it in a second column). "Free placement" in the north.OS settings or the right-click menu brings dragging back.

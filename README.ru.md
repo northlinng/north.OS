@@ -47,6 +47,7 @@
 
 | Клавиши | Что делает |
 |---|---|
+| Super+E | Файлы (neonexp; Super+Shift+E — Dolphin) |
 | Super+R | Лаунчер (действия `>pkg`, `>clip`, `>skin`, `>calc`) |
 | Super+I | Настройки |
 | Super+Tab | Обзор столов |
