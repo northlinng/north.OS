@@ -4,6 +4,7 @@
 
 - Updating never installed the new shell: a package built earlier was left next to the PKGBUILD and got reinstalled instead of rebuilding. Stale build output is now cleaned, and the fast update offers to rebuild the shell.
 - After the repository rename and history cleanup, `northling update` switches to the new address and resyncs on its own.
+- Session menu: the anime girl is replaced by a small lavender cat (breathes, blinks, wags its tail, hops on click).
 
 ## 0.9.0-rc.5: first test fixes
 
