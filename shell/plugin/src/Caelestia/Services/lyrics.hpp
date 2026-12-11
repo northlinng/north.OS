@@ -84,6 +84,7 @@ private:
 
     void tryLocal(int reqId);
     void tryLrclib(int reqId);
+    void tryLrclibSearch(int reqId);
     void tryNetEase(int reqId);
     void chainNext(LyricsBackend justFailed, int reqId);
 

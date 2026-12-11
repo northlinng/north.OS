@@ -1,5 +1,11 @@
 # north.OS Changelog
 
+## 0.10.0-beta.3 (in progress)
+
+- **neonexp is now a real app**: a standalone window (not an overlay). Drag and drop files out to other apps, in, onto folders, sidebar places and breadcrumbs.
+- **Media player** (`caelestia shell media open <file>`): mp3/flac/ogg via mpv with cover art, lyrics, folder playlist; images with zoom and paging; video opens in an mpv window. From neonexp on Enter.
+- **Lyrics fixed**: browser titles ("Artist - Track (Official Video)") are cleaned, and when lrclib has no exact match a loose search runs.
+
 ## 0.10.0-beta.2: neonexp
 
 - **neonexp** (Neo Northling Explorer): an own system-styled file manager on Super+E (Dolphin stays as fallback on Super+Shift+E). Breadcrumb path (click empty space or Ctrl+L to type one), places sidebar, grid and list views, search (just type), hidden files, copy/cut/paste, rename, new folder, move to trash, image previews. Spring animations throughout.

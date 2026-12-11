@@ -236,6 +236,12 @@ hl.window_rule({
     float = true,
 })
 
+hl.window_rule({
+    name  = "northling-float-neonexp",
+    match = { title = "^(neonexp)$" },
+    float = true,
+})
+
 -- ── H. Автозапуск ────────────────────────────────────────────────────────────
 -- Панель, уведомления, обои, блокировку и простой ведёт одна оболочка.
 hl.on("hyprland.start", function()

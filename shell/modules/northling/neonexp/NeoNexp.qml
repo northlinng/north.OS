@@ -6,7 +6,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Wayland
 import Caelestia.Config
 import Caelestia.Models
 import qs.components
@@ -109,8 +108,7 @@ Scope {
         if (entry.isDir) {
             go(entry.path);
         } else {
-            Quickshell.execDetached(["xdg-open", entry.path]);
-            shown = false;
+            Quickshell.execDetached(["caelestia", "shell", "media", "open", entry.path]);   // музыка/фото/видео: свой плеер; остальное: xdg-open
         }
     }
 
@@ -139,6 +137,27 @@ Scope {
         if (clip.cut)
             clip = { paths: [], cut: false };
     }
+
+    function urlToPath(u): string {
+        return decodeURIComponent(String(u).replace(/^file:\/\//, ""));
+    }
+
+    // перенос/копирование списка путей в папку (drag-and-drop внутри и между окнами)
+    function transfer(paths: var, dst: string, move: bool): void {
+        const list = paths.filter(p => p !== "" && p !== dst && p.slice(0, p.lastIndexOf("/")) !== dst);
+        if (list.length === 0)
+            return;
+        const script = 'dst="$1"; mode="$2"; shift 2; for f in "$@"; do b=$(basename "$f"); d="$dst/$b"; n=1; ' + 'while [ -e "$d" ]; do d="$dst/$b ($n)"; n=$((n+1)); done; ' + 'if [ "$mode" = mv ]; then mv -- "$f" "$d"; else cp -r -- "$f" "$d"; fi; done';
+        Quickshell.execDetached(["sh", "-c", script, "sh", dst, move ? "mv" : "cp"].concat(list));
+        say((move ? "Перенесено: " : "Скопировано: ") + list.length);
+    }
+
+    function dragUrls(path: string): string {
+        const ps = sel[path] ? selPaths : [path];
+        return ps.map(p => "file://" + encodeURI(p)).join("\r\n");
+    }
+
+    property bool dragging: false
 
     function trash(): void {
         if (selPaths.length === 0 || inTrash)
@@ -188,77 +207,33 @@ Scope {
     Variants {
         model: Quickshell.screens
 
-        PanelWindow {
+        FloatingWindow {
             id: win
 
             required property ShellScreen modelData
 
-            screen: modelData
+            title: "neonexp"
             visible: root.shown && modelData === Quickshell.screens[0]
-            color: "transparent"
-            exclusionMode: ExclusionMode.Ignore
-            WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.keyboardFocus: visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-            WlrLayershell.namespace: "northling-neonexp"
-            anchors {
-                top: true
-                bottom: true
-                left: true
-                right: true
-            }
-
+            color: Colours.palette.m3surface
+            implicitWidth: 1180
+            implicitHeight: 740
+            minimumSize: Qt.size(760, 480)
+            onClosed: root.shown = false
             onVisibleChanged: {
                 if (visible)
                     view.forceActiveFocus();
             }
 
-            Rectangle {
-                anchors.fill: parent
-                color: Qt.alpha(Colours.palette.m3scrim, 0.5)
-                opacity: win.visible ? 1 : 0
-
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: 200
-                    }
-                }
-            }
-            MouseArea {
-                anchors.fill: parent
-                onClicked: root.shown = false
-            }
-
-            Rectangle {
+            Item {
                 id: card
 
-                anchors.centerIn: parent
-                width: Math.min(1180, parent.width - 80)
-                height: Math.min(740, parent.height - 80)
-                radius: 34
-                color: Qt.alpha(Colours.palette.m3surface, 0.95)
-                border.width: 1
-                border.color: Qt.alpha(Colours.palette.m3onSurface, 0.12)
-                scale: win.visible ? 1 : 0.92
-                opacity: win.visible ? 1 : 0
-                clip: true
+                anchors.fill: parent
+                focus: true
 
-                Behavior on scale {
-                    NumberAnimation {
-                        duration: 300
-                        easing.type: Easing.OutBack
-                        easing.overshoot: 0.7
-                    }
-                }
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: 180
-                    }
-                }
-
-                MouseArea {
-                    anchors.fill: parent // клики по карточке не закрывают окно
-                    acceptedButtons: Qt.AllButtons
-                    onClicked: view.forceActiveFocus()
+                // фон окна на всю площадь
+                Rectangle {
+                    anchors.fill: parent
+                    color: Qt.alpha(Colours.palette.m3surface, 0.97)
                 }
 
                 // ───── шапка ─────
@@ -345,7 +320,19 @@ Scope {
                                         width: ct.implicitWidth + 18
                                         height: 30
                                         radius: 15
-                                        color: cm.containsMouse ? Qt.alpha(Colours.palette.m3primary, 0.18) : "transparent"
+                                        color: cm.containsMouse || crumbDrop.containsDrag ? Qt.alpha(Colours.palette.m3primary, 0.3) : "transparent"
+
+                                        DropArea {
+                                            id: crumbDrop
+
+                                            anchors.fill: parent
+                                            keys: ["text/uri-list"]
+                                            onDropped: drop => {
+                                                const internal = root.dragging;
+                                                root.transfer(drop.urls.map(u => root.urlToPath(u)), crumb.modelData.path, internal);
+                                                drop.accept(internal ? Qt.MoveAction : Qt.CopyAction);
+                                            }
+                                        }
 
                                         Behavior on color {
                                             ColorAnimation {
@@ -492,7 +479,7 @@ Scope {
                             width: side.width
                             height: 42
                             radius: cur ? 14 : 21
-                            color: cur ? Qt.alpha(Colours.palette.m3primary, 0.22) : pm.containsMouse ? Qt.alpha(Colours.palette.m3onSurface, 0.07) : "transparent"
+                            color: placeDrop.containsDrag ? Qt.alpha(Colours.palette.m3primary, 0.4) : cur ? Qt.alpha(Colours.palette.m3primary, 0.22) : pm.containsMouse ? Qt.alpha(Colours.palette.m3onSurface, 0.07) : "transparent"
 
                             Behavior on color {
                                 ColorAnimation {
@@ -503,6 +490,18 @@ Scope {
                                 NumberAnimation {
                                     duration: 200
                                     easing.type: Easing.OutBack
+                                }
+                            }
+
+                            DropArea {
+                                id: placeDrop
+
+                                anchors.fill: parent
+                                keys: ["text/uri-list"]
+                                onDropped: drop => {
+                                    const internal = root.dragging;
+                                    root.transfer(drop.urls.map(u => root.urlToPath(u)), place.modelData.p, internal);
+                                    drop.accept(internal ? Qt.MoveAction : Qt.CopyAction);
                                 }
                             }
 
@@ -564,6 +563,16 @@ Scope {
                         nameFilters: root.query !== "" ? [`*${root.query}*`] : []
                     }
 
+                    DropArea {
+                        anchors.fill: parent
+                        keys: ["text/uri-list"]
+                        onDropped: drop => {
+                            const internal = root.dragging;
+                            root.transfer(drop.urls.map(u => root.urlToPath(u)), root.cwd, internal);
+                            drop.accept(internal ? Qt.MoveAction : Qt.CopyAction);
+                        }
+                    }
+
                     // пусто
                     Column {
                         anchors.centerIn: parent
@@ -587,7 +596,7 @@ Scope {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: root.query !== "" ? "search_off" : "folder_off"
                             color: Qt.alpha(Colours.palette.m3onSurface, 0.35)
-                            font.pointSize: 56
+                            fontStyle: Tokens.font.icon.builders.extraLarge.scale(2.4).build()
                         }
                         StyledText {
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -634,8 +643,6 @@ Scope {
                                     root.dialog = "";
                                 else if (root.selPaths.length > 0)
                                     root.sel = ({});
-                                else
-                                    root.shown = false;
                             } else if (e.key === Qt.Key_Return || e.key === Qt.Key_Enter) {
                                 if (entry)
                                     root.open(entry);
@@ -693,6 +700,35 @@ Scope {
                             width: view.cellWidth
                             height: view.cellHeight
 
+                            Item {
+                                id: dragHandle
+
+                                Drag.active: ma.drag.active
+                                Drag.dragType: Drag.Automatic
+                                Drag.supportedActions: Qt.CopyAction | Qt.MoveAction
+                                Drag.proposedAction: Qt.MoveAction
+                                Drag.mimeData: ({ "text/uri-list": root.dragUrls(it.modelData.path) })
+                                Drag.onDragStarted: {
+                                    root.dragging = true;
+                                    if (!root.sel[it.modelData.path])
+                                        root.sel = Object.fromEntries([[it.modelData.path, true]]);
+                                }
+                                Drag.onDragFinished: root.dragging = false
+                            }
+
+                            DropArea {
+                                id: dropDir
+
+                                anchors.fill: parent
+                                enabled: it.modelData.isDir
+                                keys: ["text/uri-list"]
+                                onDropped: drop => {
+                                    const internal = root.dragging;
+                                    root.transfer(drop.urls.map(u => root.urlToPath(u)), it.modelData.path, internal);
+                                    drop.accept(internal ? Qt.MoveAction : Qt.CopyAction);
+                                }
+                            }
+
                             Stagger {
                                 id: ap
 
@@ -706,9 +742,9 @@ Scope {
                             Rectangle {
                                 anchors.fill: parent
                                 anchors.margins: 3
-                                radius: it.picked || ma.containsMouse ? 18 : 14
-                                color: it.picked ? Qt.alpha(Colours.palette.m3primary, 0.26) : ma.containsMouse ? Qt.alpha(Colours.palette.m3onSurface, 0.08) : "transparent"
-                                border.width: view.currentIndex === it.index && view.activeFocus ? 2 : 0
+                                radius: it.picked || ma.containsMouse || dropDir.containsDrag ? 18 : 14
+                                color: dropDir.containsDrag ? Qt.alpha(Colours.palette.m3primary, 0.4) : it.picked ? Qt.alpha(Colours.palette.m3primary, 0.26) : ma.containsMouse ? Qt.alpha(Colours.palette.m3onSurface, 0.08) : "transparent"
+                                border.width: dropDir.containsDrag ? 3 : view.currentIndex === it.index && view.activeFocus ? 2 : 0
                                 border.color: Colours.palette.m3primary
                                 opacity: ap.value * (it.cutting ? 0.45 : 1)
                                 scale: (0.85 + 0.15 * ap.value) * (ma.pressed ? 0.96 : 1)
@@ -776,6 +812,8 @@ Scope {
                                     hoverEnabled: true
                                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                                     cursorShape: Qt.PointingHandCursor
+                                    drag.target: dragHandle
+                                    drag.threshold: 12
                                     onPressed: {
                                         view.currentIndex = it.index;
                                         view.forceActiveFocus();
@@ -824,7 +862,7 @@ Scope {
                         elide: Text.ElideRight
                         color: Qt.alpha(Colours.palette.m3onSurface, 0.6)
                         font.pixelSize: 13
-                        text: root.toast !== "" ? root.toast : root.selPaths.length > 0 ? `Выбрано: ${root.selPaths.length} из ${view.count}` : `Элементов: ${view.count}  ·  Ctrl+C/X/V, F2, Del, Ctrl+N, Ctrl+L, печатай — это поиск`
+                        text: root.toast !== "" ? root.toast : root.selPaths.length > 0 ? `Выбрано: ${root.selPaths.length} из ${view.count}` : `Элементов: ${view.count}  ·  Ctrl+C/X/V, F2, Del, Ctrl+N, Ctrl+L · тащи файлы мышью`
                     }
 
                     Row {
