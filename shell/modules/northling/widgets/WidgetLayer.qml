@@ -140,13 +140,14 @@ Item {
                 NotesWidget {}
             }
         }
+        // правая колонка: погода сверху, песочница тянется между ней и цитатами, цитаты внизу
         Slot {
             id: quoteSlot
 
             widget: "quote"
-            cardX: area.width - 456
-            cardY: area.fromBottom(quoteSlot)
-            cardWidth: 440
+            cardX: area.width - 356
+            cardY: sandSlot.item ? area.fromBottom(quoteSlot) : area.below(weatherSlot, 12)
+            cardWidth: 340
             body: Component {
                 QuoteWidget {}
             }
@@ -156,7 +157,8 @@ Item {
 
             widget: "sand"
             cardX: area.width - 356
-            cardY: area.above(sandSlot, area.fromBottom(quoteSlot))
+            cardY: area.below(weatherSlot, 12)
+            fillBottom: quoteSlot.item ? area.height - (quoteSlot.item as Item).y + 8 : 10
             body: Component {
                 SandWidget {
                     running: !root.covered && !GameMode.enabled
@@ -167,9 +169,9 @@ Item {
             id: focusSlot
 
             widget: "focus"
-            cardX: area.width - 704
-            cardY: area.above(focusSlot, area.fromBottom(quoteSlot))
-            cardWidth: 300
+            cardX: area.width - 712
+            cardY: 12
+            cardWidth: 340
             body: Component {
                 PomodoroWidget {}
             }
@@ -178,8 +180,8 @@ Item {
             id: popSlot
 
             widget: "pop"
-            cardX: area.width - 1052
-            cardY: area.above(popSlot, area.fromBottom(quoteSlot))
+            cardX: area.width - 712
+            cardY: area.below(focusSlot, 12)
             body: Component {
                 PopWidget {}
             }

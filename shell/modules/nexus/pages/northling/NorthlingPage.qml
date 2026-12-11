@@ -69,6 +69,14 @@ PageBase {
 
         ToggleRow {
             first: true
+            visible: NorthConfig.hasVariants
+            text: "Светлая тема"
+            subtext: "Светлый вариант текущего скина"
+            checked: !NorthConfig.dark
+            onToggled: root.run("mode", checked ? "light" : "dark")
+        }
+        ToggleRow {
+            first: !NorthConfig.hasVariants
             text: "Стекло"
             subtext: "Полупрозрачные панели с размытием"
             checked: NorthConfig.glass
@@ -112,6 +120,14 @@ PageBase {
             text: "Карточки на рабочем столе"
         }
 
+        ToggleRow {
+            first: true
+            text: "Свободная расстановка"
+            subtext: "Выключено: карточки сами встают ровной сеткой. Включено: тащи куда хочешь"
+            checked: Store.layout === "free"
+            onToggled: Store.setLayout(checked ? "free" : "grid")
+        }
+
         Repeater {
             model: Store.catalog
 
@@ -119,7 +135,6 @@ PageBase {
                 required property var modelData
                 required property int index
 
-                first: index === 0
                 text: modelData.title
                 checked: Store.enabled(modelData.id)
                 onToggled: Store.setEnabled(modelData.id, checked)
@@ -130,6 +145,7 @@ PageBase {
             icon: "restart_alt"
             text: "Расставить заново"
             subtext: "Вернуть карточки на свои места"
+            visible: Store.layout === "free"
             onClicked: Store.resetPositions()
         }
 

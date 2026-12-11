@@ -121,10 +121,10 @@ Rectangle {
             onPicked: Quickshell.execDetached(["caelestia", "shell", "nexus", "open"])
         }
         Entry {
-            icon: "reset_wrench"
-            text: "Расставить заново"
+            icon: Store.layout === "free" ? "grid_view" : "open_with"
+            text: Store.layout === "free" ? "Расставить сеткой" : "Расставлять самому"
             onPicked: {
-                Store.resetPositions();
+                Store.setLayout(Store.layout === "free" ? "grid" : "free");
                 root.open = false;
             }
         }

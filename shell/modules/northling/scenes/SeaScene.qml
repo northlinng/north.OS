@@ -10,7 +10,7 @@ Scene {
     property real hour: new Date().getHours() + new Date().getMinutes() / 60
 
     // 0 ночь · 1 рассвет · 2 день · 3 закат
-    readonly property int part: hour < 5 || hour >= 21 ? 0 : hour < 9 ? 1 : hour < 17.5 ? 2 : 3
+    readonly property int part: !NorthConfig.dark ? 2 : hour < 5 || hour >= 21 ? 0 : hour < 9 ? 1 : hour < 17.5 ? 2 : 3
     readonly property var skies: [["#050b1f", "#10244a", "#24477a"], ["#33406e", "#b9799a", "#ffc58f"], ["#2f7fc4", "#74bce6", "#d3f0f4"], ["#2b2a60", "#c0597f", "#ffb36b"]]
     readonly property var waters: [["#10305a", "#04101f"], ["#3f6f8e", "#10304a"], ["#2f9fb4", "#0a4560"], ["#6a4f7c", "#171c40"]]
     readonly property var sunTints: ["#e8eefc", "#ffd9a0", "#fff3c4", "#ffc27a"]

@@ -6,7 +6,7 @@
   northling skin next                 следующий по кругу
   northling skin color <что> <#hex>   свои цвета «Минимализма»: background text primary secondary tertiary
   northling skin color reset          вернуть цвета «Минимализма»
-  northling skin mode dark|light      тёмный или светлый «Минимализм»
+  northling skin mode dark|light|toggle  светлый или тёмный вариант текущего скина (у Классики он один)
   northling skin motion soft|bouncy|jelly|auto
   northling skin live on|off          живой фон
   northling skin phrases on|off       «nya~» и прочие каомодзи
@@ -246,15 +246,16 @@ def effective(settings, skins):
     skin = skins.get(settings["skin"]) or skins.get("classic") or next(iter(skins.values()))
     colours = dict(skin["colors"])
     mode = skin.get("mode", "dark")
+    # светлый/тёмный вариант: скин описывает «variants» — какие цвета меняются при смене режима
+    wanted = (settings.get("modes") or {}).get(skin["id"])
+    if not wanted and skin["id"] == "minimal":
+        wanted = (settings.get("minimal") or {}).get("mode")
+    variants = skin.get("variants") or {}
+    if wanted in variants and wanted != mode:
+        colours.update(variants[wanted].get("colors", {}))
+        mode = wanted
     if skin["id"] == "minimal":
-        custom = settings.get("minimal") or {}
-        wanted = custom.get("mode", mode)
-        if wanted != mode:  # переворачиваем фон и текст, если их не задали вручную
-            colours["background"], colours["text"] = (
-                ("#f4f3f6", "#1f1e24") if wanted == "light" else ("#101114", "#ececf0")
-            )
-            mode = wanted
-        colours.update({k: v for k, v in custom.items() if k in COLOR_KEYS})
+        colours.update({k: v for k, v in (settings.get("minimal") or {}).items() if k in COLOR_KEYS})
     motion = settings.get("motion")
     if motion not in MOTION:
         motion = skin.get("motion", "bouncy")
@@ -401,7 +402,7 @@ def apply(settings, skins, wallpaper):
     settings["skin"] = skin["id"]
     settings["active"] = {
         "id": skin["id"], "title": skin["title"], "scene": skin.get("scene", "minimal"),
-        "mode": mode, "colors": colours,
+        "mode": mode, "colors": colours, "hasVariants": bool(skin.get("variants")),
     }
     settings["available"] = [
         {"id": s["id"], "title": s["title"], "tagline": s.get("tagline", ""), "icon": s.get("icon", "palette")}
@@ -457,9 +458,13 @@ def main(argv):
             die("что красить: " + " ".join(COLOR_KEYS))
         settings["minimal"] = {**(settings.get("minimal") or {}), args[0]: "#" + to_hex(parse_hex(args[1]))}
         settings["skin"] = "minimal"
-    elif cmd == "mode" and args and args[0] in ("dark", "light"):
-        settings["minimal"] = {**(settings.get("minimal") or {}), "mode": args[0]}
-        settings["skin"] = "minimal"
+    elif cmd == "mode" and args and args[0] in ("dark", "light", "toggle"):
+        cur = skins.get(settings["skin"]) or skins["classic"]
+        if not cur.get("variants"):
+            die(f"у скина «{cur['title']}» один вариант оформления")
+        now = effective(settings, skins)[2]
+        pick = ("light" if now == "dark" else "dark") if args[0] == "toggle" else args[0]
+        settings["modes"] = {**(settings.get("modes") or {}), cur["id"]: pick}
     elif cmd == "motion" and args and args[0] in (*MOTION, "auto"):
         settings["motion"] = args[0]
     elif cmd == "wall" and args:

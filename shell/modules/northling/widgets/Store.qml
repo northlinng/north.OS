@@ -91,7 +91,18 @@ Singleton {
         });
     }
 
+    // сетка (по умолчанию): карточки сами встают ровными колонками; свободно: тащи куда хочешь
+    readonly property string layout: data.layout ?? "grid"
+
+    function setLayout(mode: string): void {
+        patch({
+            layout: mode
+        });
+    }
+
     function position(id: string): var {
+        if (layout !== "free")
+            return null;
         return data.pos?.[id] ?? null;
     }
 

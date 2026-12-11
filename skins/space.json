@@ -3,5 +3,6 @@
   "title": "Космос", "tagline": "звёзды, планета и кометы по клику", "icon": "rocket_launch",
   "scene": "space", "mode": "dark", "motion": "soft",
   "font": "Nunito", "headingFont": "Unbounded", "rounding": 1.1,
-  "colors": { "background": "#070a1a", "text": "#e6ecff", "primary": "#9fb4ff", "secondary": "#6fe3e6", "tertiary": "#ffb48f" }
+  "colors": { "background": "#070a1a", "text": "#e6ecff", "primary": "#9fb4ff", "secondary": "#6fe3e6", "tertiary": "#ffb48f" },
+  "variants": { "light": { "colors": { "background": "#eceeff", "text": "#1b2140", "primary": "#4a5ee0", "secondary": "#0b8a96", "tertiary": "#d0622f" } } }
 }

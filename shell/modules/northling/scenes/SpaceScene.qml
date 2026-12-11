@@ -10,6 +10,7 @@ Scene {
     readonly property color blue: NorthConfig.color("primary", "#9fb4ff")
     readonly property color teal: NorthConfig.color("secondary", "#6fe3e6")
     readonly property color warm: NorthConfig.color("tertiary", "#ffb48f")
+    readonly property bool light: !NorthConfig.dark
     readonly property real ox: sx - width / 2
     readonly property real oy: sy - height / 2
 

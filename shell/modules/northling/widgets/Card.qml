@@ -42,6 +42,20 @@ Item {
     height: fillBottom >= 0 ? Math.max(150, Math.min(saved ? 300 : 9999, bounds.height - fillBottom - (saved?.[1] ?? defaultY))) : header.height + body.height + foot * 2
     x: homeX()
     y: homeY()
+    Behavior on x {
+        enabled: !drag.active
+        NumberAnimation {
+            duration: 380
+            easing.type: Easing.OutCubic
+        }
+    }
+    Behavior on y {
+        enabled: !drag.active
+        NumberAnimation {
+            duration: 380
+            easing.type: Easing.OutCubic
+        }
+    }
     z: drag.active ? 10 : 1
 
     // появление: по очереди, из ближайшего края экрана, с пружинным перелётом
@@ -216,7 +230,8 @@ Item {
             id: grip
 
             anchors.fill: parent
-            cursorShape: drag.active ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+            cursorShape: Store.layout !== "free" ? Qt.ArrowCursor : drag.active ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+            enabled: Store.layout === "free"
             drag.target: root
             drag.minimumX: 0
             drag.minimumY: 0

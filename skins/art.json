@@ -3,5 +3,6 @@
   "title": "Арт", "tagline": "бумага: рисуй прямо на столе", "icon": "brush",
   "scene": "art", "mode": "light", "motion": "bouncy",
   "font": "Nunito", "headingFont": "Caveat", "rounding": 1.2,
-  "colors": { "background": "#f6efe1", "text": "#2f2a3a", "primary": "#6a4fc4", "secondary": "#2f7d8c", "tertiary": "#c2486f" }
+  "colors": { "background": "#f6efe1", "text": "#2f2a3a", "primary": "#6a4fc4", "secondary": "#2f7d8c", "tertiary": "#c2486f" },
+  "variants": { "dark": { "colors": { "background": "#1f1b2b", "text": "#efe6d6", "primary": "#b9a1ff", "secondary": "#6fc7d6", "tertiary": "#ff8fb3" } } }
 }

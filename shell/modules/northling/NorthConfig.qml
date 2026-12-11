@@ -19,6 +19,7 @@ Singleton {
     readonly property string scene: data.active?.scene ?? "classic"
     readonly property var colors: data.active?.colors ?? ({})
     readonly property bool dark: (data.active?.mode ?? "dark") === "dark"
+    readonly property bool hasVariants: data.active?.hasVariants ?? false
     readonly property var available: data.available ?? []
     readonly property bool live: data.live ?? true
     readonly property bool pauseWhenCovered: data.pauseWhenCovered ?? true

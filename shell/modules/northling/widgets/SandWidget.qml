@@ -12,7 +12,8 @@ Column {
     readonly property real wide: parent?.width ?? 0
     readonly property int cell: 5
     readonly property int cols: Math.floor(wide / cell)
-    readonly property int rows: 40
+    property real room: 0
+    readonly property int rows: room > 0 ? Math.max(24, Math.min(220, Math.floor((room - 36) / cell))) : 40
     // 0 пусто, 1-3 песок трёх цветов, 4 вода, 5 камень
     property var grid: []
     property string tool: "sand"
@@ -41,7 +42,10 @@ Column {
                     grid[i] = 0;
                 else if (tool === "stone")
                     grid[i] = 5;
-                else if (grid[i] === 0 && Math.random() < 0.6)
+                else if (tool === "seed") {
+                    if (grid[i] === 0 && Math.random() < 0.18)
+                        grid[i] = 6;
+                } else if (grid[i] === 0 && Math.random() < 0.6)
                     grid[i] = tool === "water" ? 4 : 1 + Math.floor(hue / 14) % 3;
             }
         busy = true;
@@ -57,9 +61,9 @@ Column {
                 const x = flip ? n : w - 1 - n;
                 const i = y * w + x;
                 const v = g[i];
-                if (v === 0 || v === 5)
+                if (v === 0 || v === 5 || v === 7 || v === 8)
                     continue;
-                const sinks = j => g[j] === 0 || (v < 4 && g[j] === 4);
+                const sinks = j => g[j] === 0 || ((v < 4 || v === 6) && g[j] === 4);
                 const side = Math.random() < 0.5 ? -1 : 1;
                 let to = -1;
                 if (sinks(i + w))
@@ -74,9 +78,38 @@ Column {
                     g[i] = g[to];
                     g[to] = v;
                     moved = true;
+                } else if (v === 6) {
+                    // семечко лежит на песке: если рядом вода, оно прорастает
+                    moved = true;
+                    const onSand = i + w < g.length && g[i + w] >= 1 && g[i + w] <= 3;
+                    const wet = (x > 0 && g[i - 1] === 4) || (x < w - 1 && g[i + 1] === 4) || (y > 0 && g[i - w] === 4);
+                    if (onSand && wet && Math.random() < 0.05)
+                        g[i] = 7;
                 }
             }
         }
+        // рост: стебель тянется вверх до 18 клеток, иногда ветвится, наверху расцветает
+        for (let y = 1; y < rows; y++)
+            for (let x = 0; x < w; x++) {
+                const i = y * w + x;
+                if (g[i] !== 7 || (g[i - w] !== 0 && g[i - w] !== 4))
+                    continue;
+                let h = 1;
+                while (h < 20 && y + h < rows && g[i + h * w] === 7)
+                    h++;
+                moved = true;
+                if (Math.random() > 0.06)
+                    continue;
+                if (h >= 18 || (h >= 6 && Math.random() < 0.05)) {
+                    g[i - w] = 8;
+                } else if (h >= 4 && Math.random() < 0.12 && x > 0 && (g[i - w - 1] === 0 || g[i - w - 1] === 4)) {
+                    g[i - w - 1] = 7;
+                } else if (h >= 4 && Math.random() < 0.12 && x < w - 1 && (g[i - w + 1] === 0 || g[i - w + 1] === 4)) {
+                    g[i - w + 1] = 7;
+                } else {
+                    g[i - w] = 7;
+                }
+            }
         busy = moved;
         board.requestPaint();
     }
@@ -84,6 +117,7 @@ Column {
     spacing: 8
 
     onColsChanged: reset()
+    onRowsChanged: reset()
     Component.onCompleted: reset()
 
     Rectangle {
@@ -99,7 +133,7 @@ Column {
             onPaint: {
                 const ctx = getContext("2d");
                 ctx.reset();
-                const paints = [null, Colours.palette.m3tertiary, Colours.palette.m3primary, Colours.palette.m3secondary, "#5aa9ff", Colours.palette.m3outline];
+                const paints = [null, Colours.palette.m3tertiary, Colours.palette.m3primary, Colours.palette.m3secondary, "#5aa9ff", Colours.palette.m3outline, "#c9a066", "#5fbf6a", "#ff8fb8"];
                 for (let v = 1; v < paints.length; v++) {
                     ctx.fillStyle = paints[v];
                     ctx.beginPath();
@@ -123,7 +157,7 @@ Column {
         Label {
             anchors.centerIn: parent
             visible: !root.busy && !root.grid.some(v => v)
-            text: "зажми и сыпь"
+            text: "зажми и сыпь: песок, вода, семена"
             color: Qt.alpha(Colours.palette.m3onSurface, 0.84)
         }
     }
@@ -139,11 +173,12 @@ Column {
         }
     }
 
-    Row {
+    Flow {
+        width: root.wide
         spacing: 6
 
         Repeater {
-            model: [["sand", "песок"], ["water", "вода"], ["stone", "камень"], ["erase", "ластик"], ["clear", "смыть"]]
+            model: [["sand", "песок"], ["water", "вода"], ["stone", "камень"], ["seed", "семена"], ["erase", "ластик"], ["clear", "смыть"]]
 
             Rectangle {
                 id: chip
