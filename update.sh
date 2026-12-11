@@ -44,14 +44,22 @@ ask "Начать обновление ($MODE)? Сначала сохраню с
 if [ "${NL_UPDATED:-0}" != 1 ] && [ "$NO_PULL" != 1 ] && [ -d "$NL_ROOT/.git" ] && have git; then
   if ask "Скачать свежую версию Northling Arch из GitHub?" y; then
     before="$(git -C "$NL_ROOT" rev-parse HEAD 2>/dev/null)"
-    if run git -C "$NL_ROOT" pull --ff-only; then
-      after="$(git -C "$NL_ROOT" rev-parse HEAD 2>/dev/null)"
-      if [ "$DRY_RUN" != 1 ] && [ "$before" != "$after" ]; then
-        ok "Получена новая версия — перезапускаю обновление уже с ней"
-        NL_UPDATED=1 exec bash "$NL_ROOT/update.sh" "$@"
-      fi
+    # Репозиторий переехал (nyarch → north.OS): обновляем адрес, старый тоже работает через редирект
+    url="$(git -C "$NL_ROOT" remote get-url origin 2>/dev/null)"
+    case "$url" in *northlinng/nyarch*) run git -C "$NL_ROOT" remote set-url origin "${url//northlinng\/nyarch/northlinng\/north.OS}" ;; esac
+    run git -C "$NL_ROOT" fetch origin || warn "Не удалось связаться с GitHub."
+    if run git -C "$NL_ROOT" merge --ff-only '@{u}'; then
+      :
+    elif [ -z "$(git -C "$NL_ROOT" status --porcelain 2>/dev/null)" ] && \
+         ask "История проекта на GitHub была переписана (чистка). Синхронизироваться с ней? Локальных правок нет, ничего не потеряется." y; then
+      run git -C "$NL_ROOT" reset --hard '@{u}'
     else
-      warn "git pull не прошёл (в папке проекта есть локальные правки?). Продолжаю с текущей версией; напиши мне вывод ошибки."
+      warn "Не удалось обновить папку проекта (локальные правки?). Продолжаю с текущей версией; напиши мне вывод ошибки."
+    fi
+    after="$(git -C "$NL_ROOT" rev-parse HEAD 2>/dev/null)"
+    if [ "$DRY_RUN" != 1 ] && [ "$before" != "$after" ]; then
+      ok "Получена новая версия — перезапускаю обновление уже с ней"
+      NL_UPDATED=1 exec bash "$NL_ROOT/update.sh" "$@"
     fi
   fi
 fi
@@ -63,7 +71,13 @@ if [ "$MODE" != full ] && [ "$DRY_RUN" != 1 ]; then
     warn "Пока ничего не меняю. Прежняя версия проекта лежит в ветке old."
     exit 1
   fi
-  shell_current || warn "Исходники оболочки изменились. Пересобрать:  northling shell rebuild"
+  if ! shell_current; then
+    warn "Исходники оболочки изменились, а на компе стоит старая сборка. Без пересборки новый дизайн не появится."
+    if ask "Пересобрать оболочку сейчас? (несколько минут; панель на это время не отключается)" y; then
+      shell_build || { err "Оболочка не собралась. Прежняя осталась как была."; exit 1; }
+      SHELL_REBUILT=1
+    fi
+  fi
 fi
 
 # 2. Снимок
@@ -95,5 +109,6 @@ say ""; say "${C_B}Обновление конфигов проекта${C_RESET
 args=(--update --yes --no-upgrade --in-session); [ "$MODE" != full ] && args+=(--fast); [ "$DRY_RUN" = 1 ] && args+=(--dry-run)
 bash "$NL_ROOT/install.sh" "${args[@]}"
 rc=$?
+[ "${SHELL_REBUILT:-0}" = 1 ] && [ "$DRY_RUN" != 1 ] && { info "Перезапускаю оболочку…"; northling shell restart 2>/dev/null || true; }
 [ "$MODE" = full ] && [ ! -d "/usr/lib/modules/$(uname -r)" ] && warn "Обновилось ядро — перезагрузись."
 exit $rc

@@ -28,6 +28,9 @@ shell_build() {
   info "Собираю Northling Shell. Первый раз это долго (компилируется Quickshell)."
   pacman -Qq caelestia-shell >/dev/null 2>&1 &&
     warn "Стоит caelestia-shell из AUR. Pacman спросит, удалить ли его: ответь «y»."
+  # Старый собранный пакет лежит рядом с PKGBUILD (папка не чистится сама): makepkg видит
+  # «пакет уже собран» и ставит СТАРУЮ версию, не собирая новую. Убираем следы прошлых сборок.
+  rm -rf "$SHELL_PKGDIR/src" "$SHELL_PKGDIR/pkg" "$SHELL_PKGDIR"/*.pkg.tar.* 2>/dev/null
   # --noconfirm здесь не передаём: на вопрос о конфликте он ответил бы «нет»
   # shellcheck disable=SC2046
   run paru -Bi $(pkg_skipreview) "$SHELL_PKGDIR" || return 1

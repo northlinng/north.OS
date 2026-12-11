@@ -1,5 +1,10 @@
 # north.OS Changelog
 
+## 0.9.0-rc.6: update fix
+
+- Updating never installed the new shell: a package built earlier was left next to the PKGBUILD and got reinstalled instead of rebuilding. Stale build output is now cleaned, and the fast update offers to rebuild the shell.
+- After the repository rename and history cleanup, `northling update` switches to the new address and resyncs on its own.
+
 ## 0.9.0-rc.5: first test fixes
 
 - The "n." logo is now centred in its tile. Active workspace: deep-violet pill with a white digit instead of black on lavender.
