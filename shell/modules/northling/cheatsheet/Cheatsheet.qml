@@ -20,7 +20,7 @@ Scope {
         {
             title: "Программы",
             icon: "apps",
-            keys: [["Super + Q", "терминал"], ["Super + E", "файлы (neonexp)"], ["Super + Shift + E", "Dolphin"], ["Super + R", "лаунчер и действия (>)"], ["Super + V", "буфер обмена"], ["Super + T", "следующий скин"], ["Super + I", "настройки"], ["Super + W", "выбор обоев"], ["Super + B", "большой плеер"], ["Super + =", "калькулятор"]]
+            keys: [["Super + Q", "терминал"], ["Super + E", "файлы (neonexp)"], ["Super + Shift + E", "Dolphin"], ["Super + R", "лаунчер и действия (>)"], ["Super + V", "буфер обмена"], ["Super + T", "следующий скин"], ["Super + I", "настройки"], ["Super + W", "выбор обоев"], ["Super + B", "большой плеер"], ["Super + =", "калькулятор"], ["Super + Ctrl + Esc", "монитор системы"], ["Super + Ctrl + P", "пакеты"], ["Super + Ctrl + C", "редактор конфигов"]]
         },
         {
             title: "Окна",

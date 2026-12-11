@@ -1,13 +1,12 @@
 // Универсальный медиаплеер north.OS: музыка (mp3/flac/ogg…), картинки, видео.
 // Музыка играет через mpv (IPC-сокет) с обложкой, лирикс и плейлистом папки; картинки: просмотр с зумом;
-// видео открывается в окне mpv. IPC: `caelestia shell media open <путь>`, `caelestia shell media toggle`.
+// видео открывается в окне mpv. IPC: `caelestia shell media open <файл>`.
 pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
-import Quickshell.Wayland
 import Caelestia.Config
 import Caelestia.Services
 import qs.components
@@ -280,80 +279,24 @@ Scope {
     Variants {
         model: Quickshell.screens
 
-        PanelWindow {
+        FloatingWindow {
             id: win
 
             required property ShellScreen modelData
 
-            screen: modelData
+            title: "neonexp media"
             visible: root.shown && modelData === Quickshell.screens[0]
-            color: "transparent"
-            exclusionMode: ExclusionMode.Ignore
-            WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.keyboardFocus: visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-            WlrLayershell.namespace: "northling-media"
-            anchors {
-                top: true
-                bottom: true
-                left: true
-                right: true
-            }
+            color: Colours.palette.m3surface
+            implicitWidth: root.mode === "audio" ? 980 : 1240
+            implicitHeight: root.mode === "audio" ? 600 : 780
+            minimumSize: Qt.size(720, 460)
+            onClosed: root.shown = false
 
-            Rectangle {
-                anchors.fill: parent
-                color: Qt.alpha(Colours.palette.m3scrim, 0.55)
-                opacity: win.visible ? 1 : 0
-
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: 220
-                    }
-                }
-            }
-            MouseArea {
-                anchors.fill: parent
-                onClicked: root.shown = false
-            }
-
-            Rectangle {
+            Item {
                 id: card
 
-                anchors.centerIn: parent
-                width: root.mode === "audio" ? Math.min(980, parent.width - 80) : Math.min(1240, parent.width - 80)
-                height: root.mode === "audio" ? Math.min(600, parent.height - 80) : Math.min(780, parent.height - 80)
-                radius: 36
-                color: Qt.alpha(Colours.palette.m3surface, 0.96)
-                border.width: 1
-                border.color: Qt.alpha(Colours.palette.m3onSurface, 0.12)
-                scale: win.visible ? 1 : 0.9
-                opacity: win.visible ? 1 : 0
+                anchors.fill: parent
                 focus: win.visible
-                clip: true
-
-                Behavior on width {
-                    NumberAnimation {
-                        duration: 320
-                        easing.type: Easing.OutCubic
-                    }
-                }
-                Behavior on height {
-                    NumberAnimation {
-                        duration: 320
-                        easing.type: Easing.OutCubic
-                    }
-                }
-                Behavior on scale {
-                    NumberAnimation {
-                        duration: 320
-                        easing.type: Easing.OutBack
-                        easing.overshoot: 0.7
-                    }
-                }
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: 180
-                    }
-                }
 
                 Keys.onPressed: e => {
                     if (e.key === Qt.Key_Escape)
@@ -379,10 +322,6 @@ Scope {
                     else
                         return;
                     e.accepted = true;
-                }
-
-                MouseArea {
-                    anchors.fill: parent
                 }
 
                 // ═════ музыка ═════
