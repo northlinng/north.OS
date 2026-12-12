@@ -12,8 +12,8 @@
   <img src="https://img.shields.io/badge/Arch%20Linux-supported-8686fe?style=flat-square&logo=archlinux&logoColor=white" alt="Arch Linux">
   <img src="https://img.shields.io/badge/Hyprland-0.57-ae86fe?style=flat-square" alt="Hyprland">
   <img src="https://img.shields.io/badge/shell-Quickshell%20%2F%20QML-86aefe?style=flat-square" alt="Quickshell / QML">
-  <img src="https://img.shields.io/badge/version-0.10.0--beta.1-8686fe?style=flat-square" alt="Version">
-  <img src="https://img.shields.io/badge/status-beta-ae86fe?style=flat-square" alt="Release candidate">
+  <img src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnorthlinng%2Fnorth.OS%2Fmain%2FVERSION&search=%5B%5E%5Cs%5D%2B&label=version&color=8686fe&style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/status-beta-ae86fe?style=flat-square" alt="Beta">
 </p>
 
 # north.OS
